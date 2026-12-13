@@ -2,7 +2,7 @@ import XyeorexaFormalization.Basic
 import XyeorexaFormalization.Axial
 import XyeorexaFormalization.Dilation
 import XyeorexaFormalization.Paired
-/-! The first variation is unconditional. Three remaining premises suffice for both conclusions. -/
+/-! The first variation is unconditional. Three additional premises suffice for both conclusions. -/
 noncomputable section
 open MeasureTheory Set
 namespace Xyeorexa
@@ -34,7 +34,7 @@ theorem interior_rigidity (j : ℕ)
     (hnz : Nonvanishing (j+1)) (hv : SecondVariation (j+1)) : Rigidity j :=
   rigidity_reduction j hk hnz hv (stationarity _)
 
-/-- This is a conditional reduction. The premises are the three open parts. -/
+/-- The conditional reduction is instantiated without hypotheses in DoubleCap. -/
 theorem full_reduction
     (hk : ∀ j, IsCompactOperator ((funk (j+1)).comp (funk (j+1))))
     (hnz : ∀ j, Nonvanishing (j+1)) (hv : ∀ j, SecondVariation (j+1)) :

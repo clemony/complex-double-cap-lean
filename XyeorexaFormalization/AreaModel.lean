@@ -18,7 +18,7 @@ theorem massFn_apply {d : ℕ} [NeZero d] (A : Set (Ray d))
   let D : ℝ := ∫ x, ‖T x.val‖⁻¹ ^ (2*d) ∂σ d
   have hdet : LinearMap.det (T : Vec d →ₗ[ℂ] Vec d) =
       (T.toLinearEquiv.det : ℂ) := by
-    simpa using (LinearEquiv.coe_det T.toLinearEquiv).symm
+    simp
   have hc : c ≠ 0 := by
     dsimp [c]
     apply pow_ne_zero

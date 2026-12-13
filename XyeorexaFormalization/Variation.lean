@@ -15,7 +15,7 @@ structure Contact (n : ℕ) (h : ℝ → ℝ) (A B : Set (Ray (n+2))) : Prop whe
   smooth : ContDiffAt ℝ 2 h ((μ (n+2)).real A)
   increasing : 0 < deriv h ((μ (n+2)).real A)
 
-/-- The nonzero-gradient argument of §§06–07A. Open. -/
+/-- The nonzero-gradient condition of §§06–07A, proved in Nonvanishing. -/
 def Nonvanishing (n : ℕ) : Prop :=
   ∀ h A B, Contact n h A B → ∃ z, axisMoment A z ≠ 0
 
@@ -25,7 +25,7 @@ def Stationarity (n : ℕ) : Prop :=
     deriv h ((μ (n+2)).real A) * axisMoment A z
 
 /-- Only the restriction of the Hessian contraction to a most negative
-gradient eigendirection is needed. Open. -/
+gradient eigendirection is needed here. See SecondVariation for the full test. -/
 def SecondVariation (n : ℕ) : Prop :=
   ∀ h A B, Contact n h A B → ∀ z, (∀ w, axisMoment A w ≤ axisMoment A z) →
     let a := (μ (n+2)).real A

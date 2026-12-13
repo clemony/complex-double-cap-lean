@@ -12,3 +12,4 @@ import XyeorexaFormalization.DimensionThree
 import XyeorexaFormalization.ContactOrder
 import XyeorexaFormalization.AxialContinuation
 import XyeorexaFormalization.MovingVolumes
+import XyeorexaFormalization.DoubleCap

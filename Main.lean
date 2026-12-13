@@ -153,3 +153,58 @@ example : Xyeorexa.MontinaConjecture → DoubleCapSpec.sphere := Xyeorexa.sphere
 #print axioms Xyeorexa.contact_order
 #print axioms Xyeorexa.along_gain
 #print axioms Xyeorexa.area_not_flat
+
+example : ∀ j, Xyeorexa.Nonvanishing (j+1) := fun j => Xyeorexa.nonvanishing (Nat.succ_pos j)
+example : Xyeorexa.FullProjectiveClaim ∧ Xyeorexa.MontinaConjecture := Xyeorexa.projective_and_montina
+example : Xyeorexa.Theorem3 := Xyeorexa.theorem3
+example : ∀ j, Xyeorexa.Rigidity j := Xyeorexa.rigidity
+example : Xyeorexa.MontinaConjecture := Xyeorexa.montina
+example : DoubleCapSpec.twoSets := Xyeorexa.theorem3_direct
+example : DoubleCapSpec.sphere := Xyeorexa.montina_original
+
+#check Xyeorexa.nonvanishing
+#check Xyeorexa.projective_and_montina
+#check Xyeorexa.theorem3
+#check Xyeorexa.rigidity
+#check Xyeorexa.montina
+#check Xyeorexa.theorem3_direct
+#check Xyeorexa.montina_original
+#print axioms Xyeorexa.massFn_analytic
+#print axioms Xyeorexa.HermitianAlgebra.tangent_decomposition
+#print axioms Xyeorexa.HermitianAlgebra.tracelessHermitian_eq_direction
+#print axioms Xyeorexa.HermitianAlgebra.firstMass_vanish
+#print axioms Xyeorexa.moment_order
+#print axioms Xyeorexa.nonvanishing
+#print axioms Xyeorexa.projective_and_montina
+#print axioms Xyeorexa.theorem3
+#print axioms Xyeorexa.rigidity
+#print axioms Xyeorexa.montina
+#print axioms Xyeorexa.theorem3_direct
+#print axioms Xyeorexa.montina_original
+
+open Lean in
+set_option maxHeartbeats 6000000 in
+run_cmd do
+  let env ← getEnv
+  let mut localNames : NameSet := {}
+  for name in env.header.moduleNames, data in env.header.moduleData do
+    if (`XyeorexaFormalization).isPrefixOf name then
+      for c in data.constNames do localNames := localNames.insert c
+  let mut seen : NameSet := {}
+  let mut pending : List Name := [``Xyeorexa.projective_and_montina]
+  while !pending.isEmpty do
+    let c := pending.head!
+    pending := pending.tail!
+    if seen.contains c then continue
+    seen := seen.insert c
+    let some info := env.find? c | throwError "Cannot inspect {c}"
+    for d in info.getUsedConstantsAsSet do
+      if localNames.contains d then pending := d :: pending
+  for c in [``Xyeorexa.full_reduction, ``Xyeorexa.square_compact, ``Xyeorexa.nonvanishing,
+            ``Xyeorexa.second_variation, ``Xyeorexa.HermitianAlgebra.contact_psd,
+            ``Xyeorexa.HermitianAlgebra.firstMass_vanish, ``Xyeorexa.massFn_analytic,
+            ``Xyeorexa.montina_of_theorem3, ``Xyeorexa.interior_rigidity] do
+    unless seen.contains c do throwError "Missing expected dependency {c}"
+  for c in [``Xyeorexa.theorem2, ``Xyeorexa.commonMass, ``Xyeorexa.FixedMass] do
+    if seen.contains c then throwError "Unexpected dependence on {c}"
+  logInfo m!"DOUBLE-CAP DEPENDENCY CHECK PASSED for {seen.toList.length} project declarations"

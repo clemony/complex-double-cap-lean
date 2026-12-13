@@ -1,6 +1,6 @@
 # Mathematical dependencies and trust boundary
 
-The diagrams follow **proof dependencies**. Imported modules can contain other results that a given proof never uses. A question mark denotes an unproved mathematical step. The [status table](PROOF_STATUS.md) links the declarations.
+The diagrams follow **proof dependencies**. Imported modules can contain other results that a given proof never uses. The [status table](PROOF_STATUS.md) links the declarations.
 
 ## Complex orthogonality
 
@@ -11,7 +11,7 @@ Statement + OtherStatements + Basic
    │                       ├─ Montina → upper bound given TwoSet
    │                       └─ coupling + L² → actual symmetric contraction F
    │                                            │
-   │                        compact F²   ───────┘ → compact F
+   │                 CompactSquare → compact F² ┘ → compact F
    │                                                    │
    │         weak limits + positive supports ←───────────┘
    │             → closed downward mass region → maximizer given a violation
@@ -31,15 +31,31 @@ HermitianAlgebra + FrameDual + HermitianPositive → Generators → Integrated
 HermitianFlow + IntegratedVariation → PairedHessian → contact_psd
 GradientAxis + EigenEvaluation + stationarity + contact_psd → second_variation
 
-maximizer + nonzero moment ? + second variation + moment bound + strict tilt
-   → twoSet_reduction → TwoSet above dimension two, conditionally
-   + stationarity + moment saturation → interior_rigidity, conditionally
+SamplePairing + GramLaw → two-step law
+FiberLaw + RayOrbit + PairOrbit + RadialDensity → WeightedPair + TwoStepRadial
+   → kernel identity → Cutoff + ZonalCompactness → CompactSquare
+                       └─ separate failure of L² in DimensionThree
+
+AreaModel + AnalyticArea + Chart → analytic f and U
+HaarMean + MeanOrder + maximality + second-order remainder → ContactOrder
+Orders + MovingDerivatives + MovingVolumes + paired flows → two derivative bounds
+FrameIntegrals + OrderContraction → isolate the first moment of the moved set
+Tangent + FlatDirections → all directional derivatives → MomentOrder
+Nonconstant + AxialContinuation + induction on order → Nonvanishing
+
+maximizer + nonvanishing + second variation + moment bound + strict tilt
+   → twoSet_reduction → TwoSet above dimension two
+   + stationarity + moment saturation → interior_rigidity
    + dimension two + cap examples + sphere comparison → full_reduction
+   + all three supplied arguments → projective_and_montina
+   + DoubleCapComparison → theorem3_direct and montina_original
 ```
 
 The comparison uses F on real-valued L² functions. The underlying space and all orthogonality tests are complex. The off-diagonal law is singular with respect to the product of the marginals. Its realization via the orthogonal component of a second independent sphere point does not discard the incidence condition. The latter is imposed **after** Gram–Schmidt. This distinction is needed for both the operator and the paired change of measure.
 
-The two logical entry points for conditional statements are [Attainment.lean](XyeorexaFormalization/Attainment.lean) and [Stationary.lean](XyeorexaFormalization/Stationary.lean). The older `rigidity_reduction` takes an explicit stationarity hypothesis. The later `interior_rigidity` supplies its proof. Both the inequality and the rigidity conclusion now use the same open premise after applying square_compact and second_variation. The upper bound on the original sphere requires only the two-set inequality once the quotient and cap work are in place.
+The implication [`full_reduction`](XyeorexaFormalization/Stationary.lean) remains a useful boundary for review. [DoubleCap.lean](XyeorexaFormalization/DoubleCap.lean) supplies its arguments without additional hypotheses. Without compactness the maximizer construction would be unavailable. Without nonvanishing the necessary inequality permits β = 0. Without the full second variation the sharp moment inequality alone supplies no contradiction at a tilted maximum. These are dependencies of this proof. No logical necessity claim for other possible proofs is intended.
+
+[Main.lean](Main.lean) traverses the project constants reachable from `projective_and_montina`. It checks that all three supplied arguments, the reduction, the Hermitian positivity and order arguments, analytic volume, the sphere implication and rigidity occur. It rejects reachability of `theorem2`, `commonMass` or `FixedMass`. The reverse traversal from `theorem2` is described below. Both checks are syntactic. The two results share useful constructions including the cap law.
 
 ## Geometric volume
 
@@ -81,8 +97,9 @@ The `--volume` entry point discovers the import closure of [Volume.lean](Volume.
 * **`Classical.choice`** obtains an element from a nonempty type. Representative choices, existential constructions, orthonormal bases and much of classical real analysis use choice. It supplies no regularity for an arbitrarily selected function.
 * **`Quot.sound`** identifies classes of related representatives. Quotients are foundational for standard constructions in the library, including almost-everywhere equality classes used by L². The ray space itself is modeled by projector arrays.
 * **Dependency checks.** `#print axioms` records named proof dependencies. In addition `Lean.collectAxioms` checks all declarations reported by the imported project modules against exactly the above three names. The Python driver compares the module list to every library source on disk. It checks the imports-only root, snapshots the sources and lock files and runs a supplementary text search. These are audit mechanisms, separate from kernel typechecking. An implication can pass every check while a hypothesis remains unproved.
-* **Replay.** During development, invoking `leanchecker` once on the entire package on this Apple Silicon host exited with a segmentation fault (shell status 139), including a serial attempt. This is a checker execution failure. I used a fresh `leanchecker --verbose XyeorexaFormalization.<module>` process for each mathematical module with one Lean thread and at most two simultaneous processes. The driver requires a successful exit and a replay line naming the requested module. The root is an imports-only file. `Main.lean` and `Comparator.lean` are separately elaborated review entry points. The [record](verification/verified.log) captures the module results.
-* **Remaining trust.** Replay uses the pinned Lean implementation and imported environments. It is not an independently implemented kernel or a rebuild of every Mathlib declaration from source. This run used standard Mathlib cache artifacts for the locked revisions. The compiler, kernel binary, dependencies, caches and host remain part of the operational trust base. The log and SHA-256 digests document what was run and detect source changes. They are not independent mathematical proofs.
+* **Replay.** During development, invoking `leanchecker` once on the entire package on this Apple Silicon host exited with a segmentation fault (shell status 139), including a serial attempt. This is a checker execution failure. I used a fresh `leanchecker --verbose XyeorexaFormalization.<module>` process for each mathematical module with one Lean thread and at most two simultaneous processes. The driver requires a successful exit and a replay line naming the requested module. The root is an imports-only file. `Main.lean` and `Comparator.lean` are separately elaborated review entry points. The [Phase I record](verification/verified.log) and [Phase II record](verification/phase-ii.log) capture the module results. The later audit also checks [Volume.lean](Volume.lean).
+* **Independent implementation.** [scripts/nanoda.py](scripts/nanoda.py) runs the pinned toolchain’s `leanexport` on an explicit list of closed theorem declarations, then [Nanoda](https://arena.lean-lang.org/checker/nanoda/), a separate Rust checker. This path checks the transitive exported terms, including reachable dependencies from Mathlib and Lean. It allows only the three foundational axioms, rejects unknown requested names, prints each theorem, verifies the reported axiom set and checks the export hash before and after replay. It uses the standard natural-number and string extensions. The [standalone run](verification/volume-nanoda.log) and [full run](verification/phase-ii-nanoda.log) include checker binary digests and the precise roots. The script expects the binaries in the selected toolchain’s bin directory. Binary hashes depend on the host architecture.
+* **Remaining trust.** The module replay uses the same Lean kernel implementation with imported environments. The independent Rust run checks an export, so faithfulness of the exported terms to the source is still a consideration. The two paths share the toolchain, compiled dependencies and host. This verification uses the pinned Mathlib cache. It does not rebuild all external dependencies from their sources, verify unrelated Mathlib declarations, formally verify either checker or provide sandboxed third-party attestation. Logs and digests document the runs and detect changes.
 * **Specification review.** The targets import no proof modules. Their correspondence to Xyeoréxa and Montina is reviewed by reading the original formulas and [STATEMENTS.md](STATEMENTS.md). The comparator is local and shares definitions with the implementation. No external comparator service certified the translation.
 
 The third-party proof sources and adaptations are listed in [third_party/LeanShadow](third_party/LeanShadow/README.md). The [Mathlib dependency](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/LICENSE) is used under its upstream license. The Lean toolchain and Lake packages are installed dependencies, excluded from the source archive.

@@ -49,8 +49,8 @@ private theorem restrictScalarsRingHom_smul (r : ℝ) (A : Vec d →L[ℂ] Vec d
 private theorem complexExp_apply_realFlow (H : CMat d) (t : ℝ) (x : Vec d) :
     (NormedSpace.exp (t • complexGen H)) x =
       ShadowVerification.Projective.flow (realGen H) x t := by
-  letI : NormedAlgebra ℚ (Vec d →L[ℂ] Vec d) := .restrictScalars ℚ ℂ _
-  letI : NormedAlgebra ℚ (Vec d →L[ℝ] Vec d) := .restrictScalars ℚ ℝ _
+  let : NormedAlgebra ℚ (Vec d →L[ℂ] Vec d) := .restrictScalars ℚ ℂ _
+  let : NormedAlgebra ℚ (Vec d →L[ℝ] Vec d) := .restrictScalars ℚ ℝ _
   have hf : Continuous (restrictScalarsRingHom (d := d)) := by
     exact (ContinuousLinearMap.restrictScalarsIsometry ℂ (Vec d) (Vec d) ℝ ℝ).continuous
   have he := NormedSpace.map_exp (restrictScalarsRingHom (d := d)) hf
@@ -111,7 +111,7 @@ private theorem complexGen_selfAdjoint (H : CMat d) (h : H.IsHermitian) :
 
 private theorem complexExp_mul_neg (A : Vec d →L[ℂ] Vec d) :
     NormedSpace.exp A * NormedSpace.exp (-A) = 1 := by
-  letI : NormedAlgebra ℚ (Vec d →L[ℂ] Vec d) := .restrictScalars ℚ ℂ _
+  let : NormedAlgebra ℚ (Vec d →L[ℂ] Vec d) := .restrictScalars ℚ ℂ _
   have h := NormedSpace.exp_add_of_commute_of_mem_ball (𝕂 := ℂ)
     (Commute.refl A).neg_right
     (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _)
@@ -120,7 +120,7 @@ private theorem complexExp_mul_neg (A : Vec d →L[ℂ] Vec d) :
 
 theorem hermFlow_dual (H : CMat d) (h : H.IsHermitian) (t : ℝ) (x y : Vec d) :
     inner ℂ (hermFlow H t x) (hermFlow H (-t) y) = inner ℂ x y := by
-  letI : NormedAlgebra ℚ (Vec d →L[ℂ] Vec d) := .restrictScalars ℚ ℂ _
+  let : NormedAlgebra ℚ (Vec d →L[ℂ] Vec d) := .restrictScalars ℚ ℂ _
   have hstarA : star (t • complexGen H) = t • complexGen H := by
     calc
       star (t • complexGen H) = star (t : ℂ) • star (complexGen H) := by
@@ -150,7 +150,7 @@ private theorem power_apply_eigenvector (A : Vec d →L[ℂ] Vec d) (x : Vec d)
 private theorem exponential_apply_eigenvector (A : Vec d →L[ℂ] Vec d) (x : Vec d)
     (lam : ℂ) (hx : A x = lam • x) :
     (NormedSpace.exp A) x = Complex.exp lam • x := by
-  letI : NormedAlgebra ℚ (Vec d →L[ℂ] Vec d) := .restrictScalars ℚ ℂ _
+  let : NormedAlgebra ℚ (Vec d →L[ℂ] Vec d) := .restrictScalars ℚ ℂ _
   have h1 := (ContinuousLinearMap.apply ℂ (Vec d) x).hasSum
     (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) A)
   have h2 := (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) lam).smul_const x

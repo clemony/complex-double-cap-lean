@@ -1,0 +1,317 @@
+def Xyeorexa.Vec (n : Nat) : Type 0 := EuclideanSpace Complex (Fin n)
+
+def Xyeorexa.UnitVec (n : Nat) : Type 0 := Set.Elem (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1))
+
+def Xyeorexa.σ (d : Nat) : MeasureTheory.Measure (Xyeorexa.UnitVec d) :=
+  let S : MeasureTheory.Measure (Set.Elem (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1))) :=
+    MeasureTheory.Measure.toSphere MeasureTheory.MeasureSpace.volume;
+  HSMul.hSMul (Inv.inv (DFunLike.coe S Set.univ)) S
+
+def Xyeorexa.projector :
+  forall {d : Nat}, Xyeorexa.UnitVec d → Fin d → Fin d → Complex :=
+  fun {d : Nat} (x : Xyeorexa.UnitVec d) (i j : Fin d) =>
+  HMul.hMul (WithLp.ofLp (Subtype.val x) i) (Star.star (WithLp.ofLp (Subtype.val x) j))
+
+def Xyeorexa.Ray (n : Nat) : Type 0 := Set.Elem (Set.range Xyeorexa.projector)
+
+def Xyeorexa.ray :
+  forall {d : Nat}, Xyeorexa.UnitVec d → Xyeorexa.Ray d :=
+  fun {d : Nat} (x : Xyeorexa.UnitVec d) => Subtype.mk (Xyeorexa.projector x) _
+
+def Xyeorexa.μ (d : Nat) : MeasureTheory.Measure (Xyeorexa.Ray d) :=
+  MeasureTheory.Measure.map Xyeorexa.ray (Xyeorexa.σ d)
+
+def Xyeorexa.Frame (d : Nat) : Submonoid (ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec d) (Xyeorexa.Vec d)) :=
+  unitary (ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec d) (Xyeorexa.Vec d))
+
+def Xyeorexa.haar (d : Nat) :
+  forall [inst._@.XyeorexaFormalization.Statement.800456719._hygCtx._hyg.5 : NeZero d],
+  MeasureTheory.Measure
+    (Subtype
+      (fun (x : ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec d) (Xyeorexa.Vec d)) =>
+      Membership.mem (Xyeorexa.Frame d) x)) :=
+  fun [inst._@.XyeorexaFormalization.Statement.800456719._hygCtx._hyg.5 : NeZero d] =>
+  MeasureTheory.Measure.haarMeasure Top.top
+
+def Xyeorexa.basisPoint :
+  forall {d : Nat}, Fin d → Xyeorexa.UnitVec d :=
+  fun {d : Nat} (i : Fin d) => Subtype.mk (EuclideanSpace.single i (OfNat.ofNat 1)) _
+
+def Xyeorexa.act :
+  forall {d : Nat},
+  Subtype
+      (fun (x : ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec d) (Xyeorexa.Vec d)) =>
+      Membership.mem (Xyeorexa.Frame d) x) →
+  Xyeorexa.UnitVec d → Xyeorexa.UnitVec d :=
+  fun {d : Nat}
+    (U :
+      Subtype
+        (fun (x : ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec d) (Xyeorexa.Vec d)) =>
+        Membership.mem (Xyeorexa.Frame d) x)) (x : Xyeorexa.UnitVec d) =>
+  Subtype.mk (DFunLike.coe (Subtype.val U) (Subtype.val x)) _
+
+def Xyeorexa.column :
+  forall {d : Nat},
+  Fin d → Subtype
+      (fun (x : ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec d) (Xyeorexa.Vec d)) =>
+      Membership.mem (Xyeorexa.Frame d) x) →
+  Xyeorexa.Ray d :=
+  fun {d : Nat} (i : Fin d)
+    (U :
+      Subtype
+        (fun (x : ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec d) (Xyeorexa.Vec d)) =>
+        Membership.mem (Xyeorexa.Frame d) x)) =>
+  Xyeorexa.ray (Xyeorexa.act U (Xyeorexa.basisPoint i))
+
+def Xyeorexa.pair (n : Nat)
+  (U :
+    Subtype
+      (fun (x :
+          ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec (HAdd.hAdd n (OfNat.ofNat 2)))
+            (Xyeorexa.Vec (HAdd.hAdd n (OfNat.ofNat 2)))) =>
+      Membership.mem (Xyeorexa.Frame (HAdd.hAdd n (OfNat.ofNat 2))) x)) :
+  Prod (Xyeorexa.Ray (HAdd.hAdd n (OfNat.ofNat 2))) (Xyeorexa.Ray (HAdd.hAdd n (OfNat.ofNat 2))) :=
+  Prod.mk (Xyeorexa.column (OfNat.ofNat 0) U) (Xyeorexa.column (OfNat.ofNat 1) U)
+
+def Xyeorexa.ν (n : Nat) :
+  MeasureTheory.Measure
+    (Prod (Xyeorexa.Ray (HAdd.hAdd n (OfNat.ofNat 2))) (Xyeorexa.Ray (HAdd.hAdd n (OfNat.ofNat 2)))) :=
+  MeasureTheory.Measure.map (Xyeorexa.pair n) (Xyeorexa.haar (HAdd.hAdd n (OfNat.ofNat 2)))
+
+def Xyeorexa.TwoSet (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (A B : Set (Xyeorexa.Ray (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)))),
+  MeasureTheory.NullMeasurableSet A (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) →
+  MeasureTheory.NullMeasurableSet B (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) → Eq
+      (DFunLike.coe (Xyeorexa.ν a._@._internal._hyg.0) (SProd.sprod A B)) (OfNat.ofNat 0) →
+  LE.le
+    (HAdd.hAdd
+      (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) A)
+        (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 1))))
+      (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) B)
+        (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 1))))) (OfNat.ofNat 1)
+
+def Xyeorexa.Theorem3 : Sort 0 := forall (n : Nat), Xyeorexa.TwoSet n
+
+def Xyeorexa.rayCap :
+  forall {d : Nat}, Xyeorexa.UnitVec d → Real → Set (Xyeorexa.Ray d) :=
+  fun {d : Nat} (z : Xyeorexa.UnitVec d) (r : Real) =>
+  Set.image Xyeorexa.ray
+    (Set.ofPred
+      (fun (x : Xyeorexa.UnitVec d) =>
+      LT.lt (HSub.hSub (OfNat.ofNat 1) r)
+        (HPow.hPow (Norm.norm (Inner.inner Complex (Subtype.val z) (Subtype.val x))) (OfNat.ofNat 2))))
+
+def Xyeorexa.SharpPair (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (z : Xyeorexa.UnitVec (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) (r : Real),
+  Membership.mem (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) r → And (IsOpen (Xyeorexa.rayCap z r))
+    (And (IsOpen (Xyeorexa.rayCap z (HSub.hSub (OfNat.ofNat 1) r)))
+      (And
+        (Eq
+          (DFunLike.coe (Xyeorexa.ν a._@._internal._hyg.0)
+            (SProd.sprod (Xyeorexa.rayCap z r) (Xyeorexa.rayCap z (HSub.hSub (OfNat.ofNat 1) r)))) (OfNat.ofNat 0))
+        (And
+          (Eq
+            (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)))
+              (Xyeorexa.rayCap z r)) (HPow.hPow r (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))))
+          (Eq
+            (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)))
+              (Xyeorexa.rayCap z (HSub.hSub (OfNat.ofNat 1) r)))
+            (HPow.hPow (HSub.hSub (OfNat.ofNat 1) r) (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)))))))
+
+def Xyeorexa.Rigidity (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (A B : Set (Xyeorexa.Ray (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3)))),
+  MeasureTheory.NullMeasurableSet A (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) →
+  MeasureTheory.NullMeasurableSet B (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) → Eq
+      (DFunLike.coe (Xyeorexa.ν (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))) (SProd.sprod A B))
+      (OfNat.ofNat 0) →
+  Membership.mem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+      (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) A) →
+  Membership.mem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+      (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) B) →
+  Eq
+      (HAdd.hAdd
+        (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) A)
+          (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 2))))
+        (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) B)
+          (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 2))))) (OfNat.ofNat 1) →
+  Exists
+    (fun (z : Xyeorexa.UnitVec (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) =>
+    Exists
+      (fun (r : Real) =>
+      And (Membership.mem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1)) r)
+        (And
+          (Filter.EventuallyEqSet (MeasureTheory.ae (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3)))) A
+            (Xyeorexa.rayCap z r))
+          (Filter.EventuallyEqSet (MeasureTheory.ae (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3)))) B
+            (Xyeorexa.rayCap z (HSub.hSub (OfNat.ofNat 1) r))))))
+
+def Xyeorexa.FullProjectiveClaim :
+  Sort 0 :=
+  And Xyeorexa.Theorem3 (And (forall (n : Nat), Xyeorexa.SharpPair n) (forall (j : Nat), Xyeorexa.Rigidity j))
+
+def Xyeorexa.Avoids :
+  forall {d : Nat}, Set (Xyeorexa.UnitVec d) → Sort 0 :=
+  fun {d : Nat} (S : Set (Xyeorexa.UnitVec d)) =>
+  forall (x : Xyeorexa.UnitVec d) (a._@._internal._hyg.0 : Membership.mem S x) (y : Xyeorexa.UnitVec d),
+  Membership.mem S y → Ne (Inner.inner Complex (Subtype.val x) (Subtype.val y)) (OfNat.ofNat 0)
+
+def Xyeorexa.Montina (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  IsGreatest
+    (Set.ofPred
+      (fun (a : Real) =>
+      Exists
+        (fun (S : Set (Xyeorexa.UnitVec (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)))) =>
+        And (MeasureTheory.NullMeasurableSet S (Xyeorexa.σ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))))
+          (And (Xyeorexa.Avoids S)
+            (Eq (MeasureTheory.Measure.real (Xyeorexa.σ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))) S) a)))))
+    (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) a._@._internal._hyg.0)
+
+def Xyeorexa.MontinaConjecture : Sort 0 := forall (k : Nat), Xyeorexa.Montina k
+
+def DoubleCapSpec.twoSets :
+  Sort 0 :=
+  forall (d : Nat) (hd : LE.le (OfNat.ofNat 2) d) (A B : Set (Xyeorexa.Ray d)),
+  MeasureTheory.NullMeasurableSet A (Xyeorexa.μ d) → MeasureTheory.NullMeasurableSet B (Xyeorexa.μ d) → Eq
+      (DFunLike.coe (Xyeorexa.haar d)
+        (Set.ofPred
+          (fun (U :
+              Subtype
+                (fun (x : ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec d) (Xyeorexa.Vec d)) =>
+                Membership.mem (Xyeorexa.Frame d) x)) =>
+          And (Membership.mem A (Xyeorexa.ray (Xyeorexa.act U (Xyeorexa.basisPoint (Fin.mk (OfNat.ofNat 0) _)))))
+            (Membership.mem B (Xyeorexa.ray (Xyeorexa.act U (Xyeorexa.basisPoint (Fin.mk (OfNat.ofNat 1) _))))))))
+      (OfNat.ofNat 0) →
+  LE.le
+    (HAdd.hAdd
+      (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ d) A)
+        (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (Nat.cast d) (OfNat.ofNat 1))))
+      (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ d) B)
+        (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (Nat.cast d) (OfNat.ofNat 1))))) (OfNat.ofNat 1)
+
+def DoubleCapSpec.sphere :
+  Sort 0 :=
+  forall (N : Nat),
+  LE.le (OfNat.ofNat 1) N → (forall (z : Xyeorexa.UnitVec N),
+  let C : Set (Xyeorexa.UnitVec N) :=
+    Set.ofPred
+      (fun (x : Xyeorexa.UnitVec N) =>
+      LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+        (HPow.hPow (Norm.norm (Inner.inner Complex (Subtype.val z) (Subtype.val x))) (OfNat.ofNat 2)));
+  let volumes : Set Real :=
+    Set.ofPred
+      (fun (a : Real) =>
+      Exists
+        (fun (S : Set (Xyeorexa.UnitVec N)) =>
+        And (MeasureTheory.NullMeasurableSet S (Xyeorexa.σ N))
+          (And
+            (forall (x : Xyeorexa.UnitVec N) (a._@._internal._hyg.0 : Membership.mem S x) (y : Xyeorexa.UnitVec N),
+            Membership.mem S y → Ne (Inner.inner Complex (Subtype.val x) (Subtype.val y)) (OfNat.ofNat 0))
+            (Eq (MeasureTheory.Measure.real (Xyeorexa.σ N) S) a))));
+  And (IsOpen C)
+    (And
+      (forall (x : Xyeorexa.UnitVec N) (a._@._internal._hyg.0 : Membership.mem C x) (y : Xyeorexa.UnitVec N),
+      Membership.mem C y → Ne (Inner.inner Complex (Subtype.val x) (Subtype.val y)) (OfNat.ofNat 0))
+      (And (Eq (SupSet.sSup volumes) (MeasureTheory.Measure.real (Xyeorexa.σ N) C))
+        (Eq (MeasureTheory.Measure.real (Xyeorexa.σ N) C)
+          (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HSub.hSub N (OfNat.ofNat 1)))))))
+
+def Xyeorexa.born :
+  forall {d : Nat}, Xyeorexa.Ray d → Xyeorexa.Mat d → Real :=
+  fun {d : Nat} (x : Xyeorexa.Ray d) (E : Xyeorexa.Mat d) =>
+  Complex.re (Matrix.trace (HMul.hMul E (DFunLike.coe Matrix.of (Subtype.val x))))
+
+def Xyeorexa.isPOVM :
+  forall {d k : Nat}, (Fin k → Xyeorexa.Mat d) → Sort 0 :=
+  fun {d k : Nat} (E : Fin k → Xyeorexa.Mat d) =>
+  And (forall (i : Fin k), Matrix.PosSemidef (E i))
+    (Eq (Finset.sum Finset.univ (fun (i : Fin k) => E i)) (OfNat.ofNat 1))
+
+def Xyeorexa.massValues :
+  forall {d : Nat}, Set (Xyeorexa.Ray d) → Set Real :=
+  fun {d : Nat} (S : Set (Xyeorexa.Ray d)) =>
+  Set.ofPred
+    (fun (a : Real) =>
+    Exists
+      (fun (k : Nat) =>
+      Exists
+        (fun (E : Fin k → Xyeorexa.Mat d) =>
+        And (Xyeorexa.isPOVM E)
+          (Eq a
+            (Finset.sum Finset.univ
+              (fun (i : Fin k) => InfSet.sInf (Set.image (fun (x : Xyeorexa.Ray d) => Xyeorexa.born x (E i)) S)))))))
+
+def Xyeorexa.commonMass :
+  forall {d : Nat}, Set (Xyeorexa.Ray d) → Real :=
+  fun {d : Nat} (S : Set (Xyeorexa.Ray d)) => InfSet.sInf (Xyeorexa.massValues S)
+
+def Xyeorexa.finitePositive :
+  forall {d : Nat}, Set (Xyeorexa.Ray d) → Sort 0 :=
+  fun {d : Nat} (S : Set (Xyeorexa.Ray d)) =>
+  forall (F : Set (Xyeorexa.Ray d)),
+  LE.le F S → Set.Finite F → Set.Nonempty F → LT.lt (OfNat.ofNat 0) (Xyeorexa.commonMass F)
+
+def Xyeorexa.radiusSq (n : Nat) (a._@._internal._hyg.0 : Real) : Real :=
+  HPow.hPow
+    (HDiv.hDiv
+      (HSub.hSub (Real.sqrt (HSub.hSub (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)) a._@._internal._hyg.0))
+        (Real.sqrt (HMul.hMul (Nat.cast n) a._@._internal._hyg.0))) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 1)))
+    (OfNat.ofNat 2)
+
+def Xyeorexa.closedRayCap :
+  forall {d : Nat}, Xyeorexa.UnitVec d → Real → Set (Xyeorexa.Ray d) :=
+  fun {d : Nat} (z : Xyeorexa.UnitVec d) (r : Real) =>
+  Set.image Xyeorexa.ray
+    (Set.ofPred
+      (fun (x : Xyeorexa.UnitVec d) =>
+      LE.le (HSub.hSub (OfNat.ofNat 1) r)
+        (HPow.hPow (Norm.norm (Inner.inner Complex (Subtype.val z) (Subtype.val x))) (OfNat.ofNat 2))))
+
+def Xyeorexa.FixedMass (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (m : Real),
+  Membership.mem (Set.Ioc (OfNat.ofNat 0) (OfNat.ofNat 1)) m → And
+    (forall (S : Set (Xyeorexa.Ray (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)))),
+    Set.Nonempty S → LE.le m (Xyeorexa.commonMass S) → LE.le
+      (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) S)
+      (HPow.hPow (Xyeorexa.radiusSq (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)) m)
+        (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))))
+    (forall (z : Xyeorexa.UnitVec (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))),
+    let C : Set (Xyeorexa.Ray (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) :=
+      Xyeorexa.closedRayCap z (Xyeorexa.radiusSq (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)) m);
+    And (Set.Nonempty C)
+      (And (Eq (Xyeorexa.commonMass C) m)
+        (Eq (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) C)
+          (HPow.hPow (Xyeorexa.radiusSq (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)) m)
+            (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))))))
+
+def Xyeorexa.FiniteEndpoint (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And
+    (forall (S : Set (Xyeorexa.Ray (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)))),
+    Xyeorexa.finitePositive S → LE.le
+      (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) S)
+      (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 2)))
+        (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))))
+    (forall (z : Xyeorexa.UnitVec (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))),
+    let C : Set (Xyeorexa.Ray (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) :=
+      Xyeorexa.rayCap z (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 2)));
+    And (Xyeorexa.finitePositive C)
+      (Eq (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) C)
+        (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 2)))
+          (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)))))
+
+def Xyeorexa.Theorem2 : Sort 0 := forall (n : Nat), And (Xyeorexa.FixedMass n) (Xyeorexa.FiniteEndpoint n)
+
+theorem Xyeorexa.theorem2 : Xyeorexa.Theorem2 := _
+
+theorem Xyeorexa.projective_and_montina : And Xyeorexa.FullProjectiveClaim Xyeorexa.MontinaConjecture := _
+
+theorem Xyeorexa.theorem3_direct : DoubleCapSpec.twoSets := _
+
+theorem Xyeorexa.montina_original : DoubleCapSpec.sphere := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 70657 declarations with no errors

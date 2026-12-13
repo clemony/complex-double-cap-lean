@@ -83,9 +83,9 @@ private theorem gradTerm_hermitian (x : UnitVec d) : (gradTerm x).IsHermitian :=
 theorem grad_hermitian (A : Set (Ray d)) : (grad A).IsHermitian := by
   let S := ray ⁻¹' A
   let μS := (σ d).restrict S
-  letI : NormedAddCommGroup (CMat d) := Matrix.normedAddCommGroup
-  letI : NormedSpace ℂ (CMat d) := Matrix.normedSpace
-  letI : ContinuousENorm (CMat d) := ⟨by
+  let : NormedAddCommGroup (CMat d) := Matrix.normedAddCommGroup
+  let : NormedSpace ℂ (CMat d) := Matrix.normedSpace
+  let : ContinuousENorm (CMat d) := ⟨by
       change Continuous (fun M : CMat d => (‖M‖₊ : ENNReal))
       fun_prop⟩
   have hI : Integrable (gradTerm (d := d)) μS :=
@@ -116,9 +116,9 @@ theorem grad_eval (A : Set (Ray d)) (ha : MeasurableSet A) (z : UnitVec d) :
       ((-axisMoment A z : ℝ) : ℂ) := by
   let S := ray ⁻¹' A
   let μS := (σ d).restrict S
-  letI : NormedAddCommGroup (CMat d) := Matrix.normedAddCommGroup
-  letI : NormedSpace ℂ (CMat d) := Matrix.normedSpace
-  letI : ContinuousENorm (CMat d) := ⟨by
+  let : NormedAddCommGroup (CMat d) := Matrix.normedAddCommGroup
+  let : NormedSpace ℂ (CMat d) := Matrix.normedSpace
+  let : ContinuousENorm (CMat d) := ⟨by
       change Continuous (fun M : CMat d => (‖M‖₊ : ENNReal))
       fun_prop⟩
   have hI : Integrable (gradTerm (d := d)) μS :=

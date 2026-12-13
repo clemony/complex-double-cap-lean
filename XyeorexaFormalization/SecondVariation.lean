@@ -2,7 +2,7 @@ import XyeorexaFormalization.PairedHessian
 import XyeorexaFormalization.GradientAxis
 import XyeorexaFormalization.CompactSquare
 
-/-! The full Hessian test and the compactness theorem leave one premise. -/
+/-! The full Hessian test and the compactness theorem reduce the problem to nonvanishing. -/
 noncomputable section
 open MeasureTheory
 namespace Xyeorexa

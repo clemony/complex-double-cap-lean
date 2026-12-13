@@ -1,0 +1,62 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897  leanexport
+85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c  nanoda_bin
+Building XyeorexaFormalization.ExactDual
+Build completed successfully (18307 jobs).
+Exporting the transitive dependencies of Xyeorexa.theorem2, Xyeorexa.fixed_mass, Xyeorexa.finite_endpoint, Xyeorexa.critical_mass_zero, Xyeorexa.finite_dual_max
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+f9ea66282e2540b3415955878c48f9622b28e718be0015eaff9e0bd3b724ac71  volume.ndjson  (468844107 bytes)
+Running Nanoda with {
+  "use_stdin": false,
+  "export_file_path": ".lake/replay/volume.ndjson",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "num_threads": 4,
+  "print_success_message": true,
+  "print_axioms": true,
+  "pp_declars": [
+    "Xyeorexa.theorem2",
+    "Xyeorexa.fixed_mass",
+    "Xyeorexa.finite_endpoint",
+    "Xyeorexa.critical_mass_zero",
+    "Xyeorexa.finite_dual_max"
+  ],
+  "pp_to_stdout": true,
+  "unknown_pp_declar_hard_error": true,
+  "pp_options": {
+    "proofs": false
+  }
+}
+
+theorem Xyeorexa.theorem2 : Xyeorexa.Theorem2 := _
+
+theorem Xyeorexa.fixed_mass (n : Nat) : Xyeorexa.FixedMass n := _
+
+theorem Xyeorexa.finite_endpoint (n : Nat) : Xyeorexa.FiniteEndpoint n := _
+
+theorem Xyeorexa.critical_mass_zero :
+  forall {n : Nat} (z : Xyeorexa.UnitVec (HAdd.hAdd n (OfNat.ofNat 2))),
+  Eq (Xyeorexa.commonMass (Xyeorexa.rayCap z (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 2)))))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem Xyeorexa.finite_dual_max :
+  forall {d : Nat} [inst._@.XyeorexaFormalization.ExactDual.2869999754._hygCtx._hyg.5 : NeZero d]
+    {F : Set (Xyeorexa.Ray d)},
+  Set.Finite F → Set.Nonempty F → IsGreatest (Xyeorexa.dualTraces F) (Xyeorexa.commonMass F) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 64171 declarations with no errors
+NANODA REPLAY PASSED for 5 named results and their dependencies

@@ -1,0 +1,115 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897  leanexport
+85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c  nanoda_bin
+Building XyeorexaFormalization
+Build completed successfully (18476 jobs).
+Exporting the transitive dependencies of Xyeorexa.theorem2, Xyeorexa.fixed_mass, Xyeorexa.finite_endpoint, Xyeorexa.critical_mass_zero, Xyeorexa.finite_dual_max, Xyeorexa.twoStep_density, Xyeorexa.square_cutoff_error, Xyeorexa.square_compact, Xyeorexa.nonvanishing, Xyeorexa.second_variation, Xyeorexa.projective_and_montina, Xyeorexa.theorem3, Xyeorexa.rigidity, Xyeorexa.montina, Xyeorexa.theorem3_direct, Xyeorexa.montina_original
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+74e7faea42520da5eec78805b6a8a2c441317a79c4b696db191b0ab597197fc5  all.ndjson  (547755222 bytes)
+Running Nanoda with {
+  "use_stdin": false,
+  "export_file_path": ".lake/replay/all.ndjson",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "num_threads": 4,
+  "print_success_message": true,
+  "print_axioms": true,
+  "pp_declars": [
+    "Xyeorexa.theorem2",
+    "Xyeorexa.fixed_mass",
+    "Xyeorexa.finite_endpoint",
+    "Xyeorexa.critical_mass_zero",
+    "Xyeorexa.finite_dual_max",
+    "Xyeorexa.twoStep_density",
+    "Xyeorexa.square_cutoff_error",
+    "Xyeorexa.square_compact",
+    "Xyeorexa.nonvanishing",
+    "Xyeorexa.second_variation",
+    "Xyeorexa.projective_and_montina",
+    "Xyeorexa.theorem3",
+    "Xyeorexa.rigidity",
+    "Xyeorexa.montina",
+    "Xyeorexa.theorem3_direct",
+    "Xyeorexa.montina_original"
+  ],
+  "pp_to_stdout": true,
+  "unknown_pp_declar_hard_error": true,
+  "pp_options": {
+    "proofs": false
+  }
+}
+
+theorem Xyeorexa.theorem2 : Xyeorexa.Theorem2 := _
+
+theorem Xyeorexa.fixed_mass (n : Nat) : Xyeorexa.FixedMass n := _
+
+theorem Xyeorexa.finite_endpoint (n : Nat) : Xyeorexa.FiniteEndpoint n := _
+
+theorem Xyeorexa.critical_mass_zero :
+  forall {n : Nat} (z : Xyeorexa.UnitVec (HAdd.hAdd n (OfNat.ofNat 2))),
+  Eq (Xyeorexa.commonMass (Xyeorexa.rayCap z (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast n) (OfNat.ofNat 2)))))
+    (OfNat.ofNat 0) :=
+  _
+
+theorem Xyeorexa.finite_dual_max :
+  forall {d : Nat} [inst._@.XyeorexaFormalization.ExactDual.2869999754._hygCtx._hyg.5 : NeZero d]
+    {F : Set (Xyeorexa.Ray d)},
+  Set.Finite F → Set.Nonempty F → IsGreatest (Xyeorexa.dualTraces F) (Xyeorexa.commonMass F) :=
+  _
+
+theorem Xyeorexa.twoStep_density (j : Nat) :
+  Eq (Xyeorexa.twoStep (HAdd.hAdd j (OfNat.ofNat 1)))
+    (MeasureTheory.Measure.withDensity
+      (MeasureTheory.Measure.prod (Xyeorexa.μ (HAdd.hAdd j (OfNat.ofNat 3)))
+        (Xyeorexa.μ (HAdd.hAdd j (OfNat.ofNat 3))))
+      (fun (z : Prod (Xyeorexa.Ray (HAdd.hAdd j (OfNat.ofNat 3))) (Xyeorexa.Ray (HAdd.hAdd j (OfNat.ofNat 3)))) =>
+      ENNReal.ofReal (Xyeorexa.radialKernel j (Xyeorexa.rayDist z)))) :=
+  _
+
+theorem Xyeorexa.square_cutoff_error (j : Nat) :
+  forall {δ : Real} (hδ : LT.lt (OfNat.ofNat 0) δ),
+  LE.le δ (OfNat.ofNat 1) → LE.le
+    (Norm.norm
+      (HSub.hSub
+        (ContinuousLinearMap.comp (Xyeorexa.funk (HAdd.hAdd j (OfNat.ofNat 1)))
+          (Xyeorexa.funk (HAdd.hAdd j (OfNat.ofNat 1)))) (Xyeorexa.cutOperator j _)))
+    (HPow.hPow δ (HAdd.hAdd j (OfNat.ofNat 1))) :=
+  _
+
+theorem Xyeorexa.square_compact (j : Nat) :
+  IsCompactOperator
+    (DFunLike.coe
+      (ContinuousLinearMap.comp (Xyeorexa.funk (HAdd.hAdd j (OfNat.ofNat 1)))
+        (Xyeorexa.funk (HAdd.hAdd j (OfNat.ofNat 1))))) :=
+  _
+
+theorem Xyeorexa.nonvanishing : forall {n : Nat}, LT.lt (OfNat.ofNat 0) n → Xyeorexa.Nonvanishing n := _
+
+theorem Xyeorexa.second_variation (n : Nat) : Xyeorexa.SecondVariation n := _
+
+theorem Xyeorexa.projective_and_montina : And Xyeorexa.FullProjectiveClaim Xyeorexa.MontinaConjecture := _
+
+theorem Xyeorexa.theorem3 : Xyeorexa.Theorem3 := _
+
+theorem Xyeorexa.rigidity : forall (j : Nat), Xyeorexa.Rigidity j := _
+
+theorem Xyeorexa.montina : Xyeorexa.MontinaConjecture := _
+
+theorem Xyeorexa.theorem3_direct : DoubleCapSpec.twoSets := _
+
+theorem Xyeorexa.montina_original : DoubleCapSpec.sphere := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 70657 declarations with no errors
+NANODA REPLAY PASSED for 16 named results and their dependencies

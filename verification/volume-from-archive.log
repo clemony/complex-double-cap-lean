@@ -1,0 +1,213 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking the library with Lake
+⚠ [18250/18309] Built XyeorexaFormalization.Statement (2.4s)
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Constructions.HaarToSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Topology.Algebra.Star.Unitary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18309] Ran XyeorexaFormalization.Statement:irArts
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Constructions.HaarToSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Topology.Algebra.Star.Unitary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18309] Built XyeorexaFormalization.OtherStatements (1.9s)
+warning: XyeorexaFormalization/OtherStatements.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/OtherStatements.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18309] Built XyeorexaFormalization.Rays (2.4s)
+warning: XyeorexaFormalization/Rays.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18309] Ran XyeorexaFormalization.Rays:irArts
+warning: XyeorexaFormalization/Rays.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18309] Ran XyeorexaFormalization.OtherStatements:irArts
+warning: XyeorexaFormalization/OtherStatements.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/OtherStatements.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18309] Built XyeorexaFormalization.VolumeSpec (1.7s)
+warning: XyeorexaFormalization/VolumeSpec.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/VolumeSpec.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18309] Ran XyeorexaFormalization.VolumeSpec:irArts
+warning: XyeorexaFormalization/VolumeSpec.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/VolumeSpec.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18309] Built XyeorexaFormalization.CellMass (2.4s)
+warning: XyeorexaFormalization/CellMass.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/CellMass.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18309] Ran XyeorexaFormalization.CellMass:irArts
+warning: XyeorexaFormalization/CellMass.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/CellMass.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18309] Built XyeorexaFormalization.CapLaw (9.5s)
+warning: XyeorexaFormalization/CapLaw.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18309] Ran XyeorexaFormalization.CapLaw:irArts
+warning: XyeorexaFormalization/CapLaw.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18309] Built XyeorexaFormalization.CellScalar (10s)
+warning: XyeorexaFormalization/CellScalar.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18309] Ran XyeorexaFormalization.CellScalar:irArts
+warning: XyeorexaFormalization/CellScalar.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18264/18309] Built XyeorexaFormalization.FrameLaw (6.0s)
+✔ [18266/18309] Built XyeorexaFormalization.Incidence (2.0s)
+✔ [18268/18309] Built XyeorexaFormalization.Montina (2.1s)
+✔ [18270/18309] Built XyeorexaFormalization.Caps (2.0s)
+⚠ [18272/18309] Built XyeorexaFormalization.Coordinates (4.1s)
+warning: XyeorexaFormalization/Coordinates.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18273/18309] Ran XyeorexaFormalization.Coordinates:irArts
+warning: XyeorexaFormalization/Coordinates.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18274/18309] Built XyeorexaFormalization.CapQuadratic (2.4s)
+✔ [18276/18309] Built XyeorexaFormalization.Diagonal (3.8s)
+✔ [18278/18309] Built XyeorexaFormalization.CapProbability (3.9s)
+✔ [18280/18309] Built XyeorexaFormalization.ClosedCaps (3.6s)
+✔ [18282/18309] Built XyeorexaFormalization.Ellipsoid (3.0s)
+✔ [18284/18309] Built XyeorexaFormalization.OuterVolume (3.8s)
+✔ [18286/18309] Built XyeorexaFormalization.Schur (3.7s)
+✔ [18288/18309] Built XyeorexaFormalization.Witness (4.0s)
+✔ [18290/18309] Built XyeorexaFormalization.WitnessCompact (6.8s)
+⚠ [18292/18309] Built XyeorexaFormalization.BornBound (3.5s)
+warning: XyeorexaFormalization/BornBound.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18293/18309] Ran XyeorexaFormalization.BornBound:irArts
+warning: XyeorexaFormalization/BornBound.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18294/18309] Built XyeorexaFormalization.SharpCell (4.3s)
+✔ [18296/18309] Built XyeorexaFormalization.Spectral (4.5s)
+⚠ [18298/18309] Built XyeorexaFormalization.ExclusionCone (3.7s)
+warning: XyeorexaFormalization/ExclusionCone.lean: imports `Mathlib.Analysis.Convex.Cone.Extension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18299/18309] Ran XyeorexaFormalization.ExclusionCone:irArts
+warning: XyeorexaFormalization/ExclusionCone.lean: imports `Mathlib.Analysis.Convex.Cone.Extension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18300/18309] Built XyeorexaFormalization.Exclusion (4.1s)
+⚠ [18302/18309] Built XyeorexaFormalization.CellRepresentation (4.1s)
+warning: XyeorexaFormalization/CellRepresentation.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18303/18309] Ran XyeorexaFormalization.CellRepresentation:irArts
+warning: XyeorexaFormalization/CellRepresentation.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18304/18309] Built XyeorexaFormalization.Duality (3.4s)
+✔ [18306/18309] Built XyeorexaFormalization.Theorem2 (3.2s)
+✔ [18308/18309] Built XyeorexaFormalization.ExactDual (3.4s)
+Build completed successfully (18309 jobs).
+def VolumeSpec.mass : {d : ℕ} → Set (Ray d) → ℝ :=
+fun {d} S =>
+  sInf
+    {p |
+      ∃ k E,
+        ((∀ (i : Fin k), (E i).PosSemidef) ∧ ∑ i, E i = 1) ∧
+          p = ∑ i, sInf ((fun q => (E i * Matrix.of ↑q).trace.re) '' S)}
+def VolumeSpec.positiveOnFinite : {d : ℕ} → Set (Ray d) → Prop :=
+fun {d} S => ∀ F ⊆ S, F.Finite → F.Nonempty → 0 < VolumeSpec.mass F
+def VolumeSpec.v : ℕ → ℝ → ℝ :=
+fun n m => ((√(↑n + 1 - m) - √(↑n * m)) / (↑n + 1)) ^ 2
+def VolumeSpec.fixed : ℕ → Prop :=
+fun k =>
+  ∀ m ∈ Set.Ioc 0 1,
+    (∀ (S : Set (Ray (k + 2))),
+        S.Nonempty → m ≤ VolumeSpec.mass S → (μ (k + 2)).real S ≤ VolumeSpec.v (k + 1) m ^ (k + 1)) ∧
+      ∀ (z : UnitVec (k + 2)),
+        have C := ray '' {x | 1 - VolumeSpec.v (k + 1) m ≤ ‖inner ℂ ↑z ↑x‖ ^ 2};
+        C.Nonempty ∧ VolumeSpec.mass C = m ∧ (μ (k + 2)).real C = VolumeSpec.v (k + 1) m ^ (k + 1)
+def VolumeSpec.endpoint : ℕ → Prop :=
+fun k =>
+  (∀ (S : Set (Ray (k + 2))), VolumeSpec.positiveOnFinite S → (μ (k + 2)).real S ≤ (1 / (↑k + 2)) ^ (k + 1)) ∧
+    ∀ (z : UnitVec (k + 2)),
+      have C := ray '' {x | 1 - 1 / (↑k + 2) < ‖inner ℂ ↑z ↑x‖ ^ 2};
+      VolumeSpec.positiveOnFinite C ∧ (μ (k + 2)).real C = (1 / (↑k + 2)) ^ (k + 1)
+def VolumeSpec.target : Prop :=
+∀ (k : ℕ), VolumeSpec.fixed k ∧ VolumeSpec.endpoint k
+'volume_statement_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'volume_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'volume_closed_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'volume_open_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.finite_dual_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.critical_mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Volume module XyeorexaFormalization.Statement
+Volume module XyeorexaFormalization.VolumeSpec
+Volume module XyeorexaFormalization.CapLaw
+Volume module XyeorexaFormalization.Rays
+Volume module XyeorexaFormalization.FrameLaw
+Volume module XyeorexaFormalization.Incidence
+Volume module XyeorexaFormalization.Montina
+Volume module XyeorexaFormalization.Coordinates
+Volume module XyeorexaFormalization.Diagonal
+Volume module XyeorexaFormalization.Ellipsoid
+Volume module XyeorexaFormalization.OtherStatements
+Volume module XyeorexaFormalization.Caps
+Volume module XyeorexaFormalization.CapProbability
+Volume module XyeorexaFormalization.CellScalar
+Volume module XyeorexaFormalization.OuterVolume
+Volume module XyeorexaFormalization.Schur
+Volume module XyeorexaFormalization.Witness
+Volume module XyeorexaFormalization.WitnessCompact
+Volume module XyeorexaFormalization.CellMass
+Volume module XyeorexaFormalization.BornBound
+Volume module XyeorexaFormalization.Spectral
+Volume module XyeorexaFormalization.ExclusionCone
+Volume module XyeorexaFormalization.Exclusion
+Volume module XyeorexaFormalization.ClosedCaps
+Volume module XyeorexaFormalization.SharpCell
+Volume module XyeorexaFormalization.Duality
+Volume module XyeorexaFormalization.CellRepresentation
+Volume module XyeorexaFormalization.CapQuadratic
+Volume module XyeorexaFormalization.Theorem2
+Volume module XyeorexaFormalization.ExactDual
+VOLUME AUDIT PASSED for 441 imported project declarations
+Kernel replay passed for XyeorexaFormalization.BornBound
+Kernel replay passed for XyeorexaFormalization.CapLaw
+Kernel replay passed for XyeorexaFormalization.CapProbability
+Kernel replay passed for XyeorexaFormalization.CapQuadratic
+Kernel replay passed for XyeorexaFormalization.Caps
+Kernel replay passed for XyeorexaFormalization.CellMass
+Kernel replay passed for XyeorexaFormalization.CellRepresentation
+Kernel replay passed for XyeorexaFormalization.CellScalar
+Kernel replay passed for XyeorexaFormalization.ClosedCaps
+Kernel replay passed for XyeorexaFormalization.Coordinates
+Kernel replay passed for XyeorexaFormalization.Diagonal
+Kernel replay passed for XyeorexaFormalization.Duality
+Kernel replay passed for XyeorexaFormalization.Ellipsoid
+Kernel replay passed for XyeorexaFormalization.ExactDual
+Kernel replay passed for XyeorexaFormalization.Exclusion
+Kernel replay passed for XyeorexaFormalization.ExclusionCone
+Kernel replay passed for XyeorexaFormalization.FrameLaw
+Kernel replay passed for XyeorexaFormalization.Incidence
+Kernel replay passed for XyeorexaFormalization.Montina
+Kernel replay passed for XyeorexaFormalization.OtherStatements
+Kernel replay passed for XyeorexaFormalization.OuterVolume
+Kernel replay passed for XyeorexaFormalization.Rays
+Kernel replay passed for XyeorexaFormalization.Schur
+Kernel replay passed for XyeorexaFormalization.SharpCell
+Kernel replay passed for XyeorexaFormalization.Spectral
+Kernel replay passed for XyeorexaFormalization.Statement
+Kernel replay passed for XyeorexaFormalization.Theorem2
+Kernel replay passed for XyeorexaFormalization.VolumeSpec
+Kernel replay passed for XyeorexaFormalization.Witness
+Kernel replay passed for XyeorexaFormalization.WitnessCompact
+REPLAY PASSED for 30 mathematical modules
+Verified source hashes (SHA-256)
+0f2e7184a33851d2a6476309d73c8f3cd916e2ecd17a97b125826427d1871cad  Volume.lean
+ef00006a9506ef0b45415bfab3980fdd151e21f61f91015011603ae1e7596835  XyeorexaFormalization/BornBound.lean
+6c4babb5a495faa5954aaddcddbdd1d92234fbb8b937668797c82f547d86f1e4  XyeorexaFormalization/CapLaw.lean
+d3234d9dee0c608f364874d23fc49368fb708e172315607e91931cf9a23f5f38  XyeorexaFormalization/CapProbability.lean
+b8140bcade860ed86499d6de90a832cf8a219f6b43419d98c19ebd325257ef55  XyeorexaFormalization/CapQuadratic.lean
+a9f20fcd201be43e6a6790fa41290ad48251838f57a3d23ab8f6d02b390fff6f  XyeorexaFormalization/Caps.lean
+f47fad279240800af36b05fe041759bfea968c5b7abc71578e6c81d9b9d27934  XyeorexaFormalization/CellMass.lean
+51f10760ddf74cc6cb503773822589f40e8ecd2c85d0cea5ddb114e33fbb55f6  XyeorexaFormalization/CellRepresentation.lean
+073a68dab8deb8d38fa01dc7f168b80d3b19b83db82c2e6fc1941cc9cdab6adb  XyeorexaFormalization/CellScalar.lean
+4dec053243347c354447f684a1a759aec2bab38f9a5dae8c01a85df3cca3ed60  XyeorexaFormalization/ClosedCaps.lean
+9cb277f41757225958d94168f00ae821f0c1c7ef7f074be4f8545f26614a4ea3  XyeorexaFormalization/Coordinates.lean
+a0ed113d7806883ce9301419c1b714071bbc8eb5c090ffd3048b825c873a0ee6  XyeorexaFormalization/Diagonal.lean
+05cfd6b19ef4d145e335a3c8b91a1c1c46653d66559c3a43193daff144060fa2  XyeorexaFormalization/Duality.lean
+37000cb9a0bc04b839513c87119b82387c1f6432baa7808d677c4a0504e309e3  XyeorexaFormalization/Ellipsoid.lean
+5127e70e816422e84d441bab2b23a027b488ba7cc1104ad4b720ba87cf7a8df5  XyeorexaFormalization/ExactDual.lean
+7e80a6709d52b17c3ff3aa2210d8b25069b357ec81791e616a89320442d545ce  XyeorexaFormalization/Exclusion.lean
+5a54b6ded4116c06c103f75152caa30420a51599dc608252173888be0fadb9c4  XyeorexaFormalization/ExclusionCone.lean
+09af8b15cff0e1f65a591c467a14207b3399bac105cd26f6bf21cce932e9c28e  XyeorexaFormalization/FrameLaw.lean
+ae407d760ec6b3837e8fbdb50eeaa492dfef78d17ddd9e769ea874c685802941  XyeorexaFormalization/Incidence.lean
+6dd23b77428b9a76049fdfb671517880e202c6cfed87f4c90a9b4c6aaf60b62f  XyeorexaFormalization/Montina.lean
+016cd7640a1c74272f7a0628802774b16b65d7a90294577ae2295bee172f53a1  XyeorexaFormalization/OtherStatements.lean
+c095b415422d3a7413ec702123a6ee3254a33673626e687277e2cfa9afe250f1  XyeorexaFormalization/OuterVolume.lean
+8b7d772b33680f41163ebdadfd99e3ddf7dfd764e5146af99896e19db34f8717  XyeorexaFormalization/Rays.lean
+513413d25d9f462b30e6a76fe8bd5476fbbfbebb74a7d0657dcdf2aacb6bb47e  XyeorexaFormalization/Schur.lean
+61abe2519126007ebc650700c6770dc61b418eb1f1402b9980f93396015d9700  XyeorexaFormalization/SharpCell.lean
+7c946315e9a84a4809db4dbec252d77e2f83791f8376bb1d4d4508b0f7ea393e  XyeorexaFormalization/Spectral.lean
+2918b6535c4a32dfb11f964b6eaf51ff641fc1505d99e71c511ea265260cc62a  XyeorexaFormalization/Statement.lean
+b760d53a2f06a25cc8764c7be7973925c0fd2ae6dab8ba17d1008fe01881fa2d  XyeorexaFormalization/Theorem2.lean
+e6a31f72aa99e7ba003cb2bce1f10b05a486ad970f460d789116be3f3a6d5eec  XyeorexaFormalization/VolumeSpec.lean
+42077b1e713153347c1a6e8d7cce901793e387908a1ddbb6025a59f29fa8a2c4  XyeorexaFormalization/Witness.lean
+e625aec954a1ccb3aca7877ae75f6ef5d53466cf639957fe126eabdaba061b8d  XyeorexaFormalization/WitnessCompact.lean
+88d0a24e089d5f6afe9ad43bdedf243651655ff5db4c407c63f841379a8bb412  lake-manifest.json
+3fae77fefa9779d67fe9f6c6b739c045d4bc95407cd39ea012d2a729acedb449  lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+129a91968fdbc0ec23d7d718d636395da6adaed30172d082ee173f3c9170f8e0  scripts/verify.py

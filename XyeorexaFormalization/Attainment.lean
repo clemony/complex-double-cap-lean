@@ -43,7 +43,7 @@ theorem sharp_moment_equality {n : ℕ} (A : Set (Ray (n+2)))
     A =ᵐ[μ (n+2)] rayCap z (root n ((μ (n+2)).real A)) :=
   moment_rigidity (cap_distribution n) A hA z he
 
-/-- Three open mathematical premises in dimensions d ≥ 3. -/
+/-- Three sufficient premises for the inequality in dimensions d ≥ 3. -/
 theorem twoSet_reduction (j : ℕ)
     (hk : IsCompactOperator ((funk (j+1)).comp (funk (j+1))))
     (hnz : Nonvanishing (j+1)) (hv : SecondVariation (j+1)) : TwoSet (j+1) :=
