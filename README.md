@@ -1,4 +1,4 @@
-# Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
+# Complex Double-Cap Conjecture — Lean 4 Formalization
 
 **How large can a set of complex unit vectors be if it contains no orthogonal pair?** In complex dimension $N \ge 1$, the Lean theorem gives the greatest normalized surface measure as $2^{1-N}$. For any unit vector $z$, the open cap $|\langle z,x\rangle|^2 > 1/2$ attains it. The set may be measurable in the completion and need not be invariant under phase rotations.
 
@@ -61,4 +61,4 @@ To build that source subset, use `python3 scripts/package_volume.py complex-doub
 
 Use [CITATION.cff](CITATION.cff) and identify the Git revision inspected. Cite the manuscript and [LeanShadow](third_party/LeanShadow/README.md) separately. See the [release record](RELEASE.md) for checkpoint IDs, inventory boundaries and archive differences. The historical library `XyeorexaFormalization` and namespace `Xyeorexa` retain their names.
 
-[Apache 2.0](LICENSE) applies to the project's original contributions where rights permit. The [Opus 5.5 audit authorization](LICENSING.md#opus-55-redistribution) permits public redistribution within applicable rights. See [LICENSING.md](LICENSING.md) and [NOTICE](NOTICE) for the scope, credits and other materials.
+[Apache 2.0](LICENSE) applies to the project's original contributions where rights permit. Separate permissions cover the [original informal audit](LICENSING.md#original-informal-audit) and the [Opus 5.5 formalization audit](LICENSING.md#opus-55-redistribution). Preserve attribution and respect third-party rights. See [LICENSING.md](LICENSING.md) and [NOTICE](NOTICE) for the scope, credits and other materials.

@@ -1,4 +1,4 @@
-Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
+Complex Double-Cap Conjecture — Lean 4 Formalization
 complex-double-cap-lean
 
 Caitlin initiated and supervised this independent project and maintains
@@ -8,7 +8,11 @@ coordination and review design. Opus 5.5 performed a separate AI audit.
 These credits imply no human peer review or institutional endorsement.
 Caitlin authorizes public redistribution of the Opus 5.5 audit and its
 accompanying verification artifacts to the extent permitted by applicable
-rights. See LICENSING.md for this separate authorization.
+rights. Caitlin also authorizes distribution of the original informal
+AI-generated audit, subject to applicable rights and preservation of
+attribution. The original report credits Codex in its PDF metadata.
+The project credits Astra 6.3 and the specialist AI reviewers for the
+informal audit. See LICENSING.md for both separate authorizations.
 
 The development adapts material from LeanShadow by Allen Ibiapina,
 Carlos Gomes, Alan Pio, Samuel Belo and Ernandes Ferreira, revision

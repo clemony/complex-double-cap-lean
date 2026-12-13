@@ -1,4 +1,4 @@
-# Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
+# Complex Double-Cap Conjecture — Lean 4 Formalization
 
 Independent review packet for `complex-double-cap-lean`. The source directory uses the verified proof tree with a three-line attribution notice. It retains the historical README, module names and declaration names.
 
@@ -44,4 +44,4 @@ python3 -u independent-audit/replay.py
 
 The packet's [license scope](../LICENSING.md) distinguishes the project's eligible original work from the reference PDF, archival audits, adapted code and fonts. The historical proof files retain their own notices.
 
-The earlier audit’s numerical work is optional. Its instructions cover a separate third-party research archive. None of those programs is needed to reproduce a theorem here. Please identify the revision and distinguish a failed build, a formal statement discrepancy, an objection to an informal argument and a claim about the literature.
+The [original informal audit](../LICENSING.md#original-informal-audit) may be distributed subject to applicable rights and preservation of attribution. Its numerical work is optional. Its instructions cover a separate third-party research archive. None of those programs is needed to reproduce a theorem here. Please identify the revision and distinguish a failed build, a formal statement discrepancy, an objection to an informal argument and a claim about the literature.

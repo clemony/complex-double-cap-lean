@@ -1,6 +1,6 @@
 # Attribution, versions and limits
 
-The independent project is *Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds* (`complex-double-cap-lean`). Its Lean namespace, historical checkpoints and earlier reports retain their original identifiers.
+The independent project is *Complex Double-Cap Conjecture — Lean 4 Formalization* (`complex-double-cap-lean`). Its Lean namespace, historical checkpoints and earlier reports retain their original identifiers.
 
 ## Sources of record
 
@@ -51,5 +51,6 @@ Two details in §5 of that report deserve care. **F1** calls the cutoff error an
 
 * **Reference PDF.** The included unmodified file comes from [Zenodo record 25132741](https://zenodo.org/records/25132741), attributed above, which lists [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The separate publisher card supplies no reuse license. We rely only on the Zenodo record for that exact file. Its license does not extend to this project by inclusion.
 * **Third-party code.** The adapted LeanShadow files retain their [Apache 2.0 license](../third_party/LeanShadow/LICENSE) and source notices. [Mathlib](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/LICENSE), Lean and transitive packages retain their own terms and are fetched separately.
-* **Project work.** The project licenses its original contributions under [Apache 2.0](../LICENSE) to the extent it has the relevant rights. Read the [scope and exclusions](../LICENSING.md) and [attributions](../NOTICE). The integration guide and replay driver are project work. The archival informal audit remains outside the grant. The review brief embeds DejaVu font subsets with [separate terms](../third_party/DejaVu/LICENSE).
+* **Project work.** The project licenses its original contributions under [Apache 2.0](../LICENSE) to the extent it has the relevant rights. Read the [scope and exclusions](../LICENSING.md) and [attributions](../NOTICE). The integration guide and replay driver are project work. The original informal audit has its own permission below. The review brief embeds DejaVu font subsets with [separate terms](../third_party/DejaVu/LICENSE).
+* **Original mathematical audit.** On 13 December 2026, Caitlin [authorized distribution](../LICENSING.md#original-informal-audit) of this AI-generated audit, subject to applicable rights and preservation of attribution. The report retains the “Codex” PDF author field. The project credits Astra 6.3 and the specialist AI reviewers described above. The original report and its supporting files retain their historical titles and contents.
 * **Opus 5.5 audit.** On 13 December 2026, Caitlin [authorized public redistribution](../LICENSING.md#opus-55-redistribution) of the audit and its accompanying verification artifacts to the extent permitted by applicable rights. Opus 5.5 retains the original AI audit credit. This permission is separate from the Apache grant and does not extend to the earlier informal audit.

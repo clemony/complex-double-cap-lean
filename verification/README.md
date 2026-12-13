@@ -13,7 +13,7 @@ The reports in this directory concern the source files in the parent directory. 
 | `548188d` | Direct specification checks, dimension-three divergence and supporting analytic estimates. |
 | `phase-ii-verified` | Complete instantiation, second kernel and reproducibility files. The original statements and the [dependency lock](../lake-manifest.json) are unchanged from Phase I. |
 
-The tags are local. [Full commit IDs and archive boundaries](../RELEASE.md) allow historical checkout when the objects are available. The current repository has two inventories, both relative to its root. Check both with `python3 scripts/check_release.py` or use `shasum -a 256 -c verification/SHA256SUMS` followed by `shasum -a 256 -c review/SHA256SUMS`. The standalone and private archives have their own instructions. A checksum detects changes relative to an inventory and does not establish authorship.
+The three annotated checkpoint tags are available in the Git repository. Use `git fetch origin --tags` in a clone if the tags are missing. [Full commit IDs and archive boundaries](../RELEASE.md) allow historical checkout when the objects are available. The current repository has two inventories, both relative to its root. Check both with `python3 scripts/check_release.py` or use `shasum -a 256 -c verification/SHA256SUMS` followed by `shasum -a 256 -c review/SHA256SUMS`. The standalone and private archives have their own instructions. A checksum detects changes relative to an inventory and does not establish authorship.
 
 ## Replay after attribution
 

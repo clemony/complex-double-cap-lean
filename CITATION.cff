@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-title: Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
+title: Complex Double-Cap Conjecture — Lean 4 Formalization
 message: >-
   Cite this independent Lean project with the Git revision used. The verified
   proof checkpoint is 0354011b89200cdd1c90bb1fe3227a9b18cd484b. Cite the

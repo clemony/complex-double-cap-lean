@@ -2,6 +2,8 @@
 
 Prepared 13 December 2026 for independent review. This record identifies the checked inputs and the local distribution candidates. It makes no claim of publication or human peer review.
 
+The project name is **Complex Double-Cap Conjecture — Lean 4 Formalization**. The repository slug is `complex-double-cap-lean`. This presentation follows the proof and attribution revision `4db39a4ff8ddb15bd1051e0715a85b827e41d48f`. The proof sources, dependency pins, audit originals and earlier verification records retain their bytes. The [review PDF](review/complex-double-cap-lean-review.pdf) uses the new project title. Its proof reference remains the historical Phase II checkpoint.
+
 ## Proof checkpoints
 
 | Milestone | Commit | What the record identifies |
@@ -13,7 +15,7 @@ Prepared 13 December 2026 for independent review. This record identifies the che
 | Before license preparation | `f5b82a3a09e27c3004b2ddfb772847908868788a` | Descriptive project title and archive names. |
 | Initial licensing candidate | `8b906d29e4b6abffe70273e3dfc3d6a91c16dc7a` | Original licensing record, prior inventories and pre-notice release instructions. The 120 proof inputs at that revision matched Phase II byte for byte. |
 
-The annotated tags are local. Use full commit IDs when a clone contains the history. A source archive can be checked without tags. For a citation of the current distribution, also record `git rev-parse HEAD` or the archive digest. The proof checkpoint alone does not identify later documentation.
+The three annotated checkpoint tags are available from the Git remote. The commit IDs above identify their exact targets. A source archive can be checked without tags. For a citation of the current distribution, also record `git rev-parse HEAD` or the archive digest. The proof checkpoint alone does not identify later documentation.
 
 ## Reproduction and evidence
 
@@ -34,7 +36,7 @@ These checks used the installed Lean toolchain and compiled Mathlib dependencies
 
 The [GitHub workflow](.github/workflows/lean_action_ci.yml) is a build check. The previous successful jobs used the action revisions now pinned in the workflow. The current workflow requests read-only repository access and disables persistence of the checkout credential. Historical jobs do not test these edits or establish the local Lean and Nanoda replay claims.
 
-The four Linux Actions caches were disposable build products. A separate fetch resolved the pinned packages and retrieved compiled Mathlib dependencies without the Actions caches. Both distinct project versions, Phase I and Phase II, built from uncompiled project sources on Apple Silicon. The other two recorded commits had the same 120 Phase II inputs and passed `lake build` using that new local build. Removing the four remote caches preserved the runs and their logs. A future CI run may rebuild the caches. The local checks do not claim byte-for-byte reproduction of Linux binaries.
+The first four Linux Actions caches were disposable build products. A separate fetch resolved the pinned packages and retrieved compiled Mathlib dependencies without the Actions caches. Both distinct project versions, Phase I and Phase II, built from uncompiled project sources on Apple Silicon. The other two recorded commits had the same 120 Phase II inputs and passed `lake build` using that new local build. Removing the four remote caches preserved the runs and their logs. New CI runs can create new caches. The local checks do not claim byte-for-byte reproduction of Linux binaries.
 
 ## Files and hashes
 
@@ -44,13 +46,23 @@ The original Phase II inventory is preserved at `0354011:verification/SHA256SUMS
 
 ## Distribution history
 
-The [Opus 5.5 authorization](LICENSING.md#opus-55-redistribution) records Caitlin’s permission for public redistribution of the audit and accompanying verification artifacts to the extent permitted by applicable rights. The archived Opus materials and the integration log remain unchanged. The permission is separate from the project's Apache 2.0 grant. It does not extend to the earlier informal audit in the private packet.
+The [Opus 5.5 authorization](LICENSING.md#opus-55-redistribution) records Caitlin’s permission for public redistribution of the audit and accompanying verification artifacts to the extent permitted by applicable rights. The archived Opus materials and the integration log remain unchanged. The permission is separate from the project's Apache 2.0 grant. Caitlin separately [authorized distribution of the original informal audit](LICENSING.md#original-informal-audit), subject to applicable rights and preservation of attribution.
 
-The [standalone volume archive](VOLUME.md) contains 49 files. The new authorization changes only `LICENSING.md`, `NOTICE` and the archive inventory. The annotated file is outside the volume import closure.
+The [standalone volume archive](VOLUME.md) contains 49 files. The current revision updates the title in the citation and standalone README, the permission and attribution documents, and the archive inventory. The annotated file is outside the volume import closure.
 
 The [private review packet](review/README.md) is built from the historical proof and audit commits. The packager verifies the historical inventory, checks the three-line addition against the original source and updates only the corresponding digest in the inner proof inventory. It includes both the original inventory and the new replay record. All files under `audit/` and `Reference/` remain unchanged. The same two private report copies withhold the historical repository URL. The repository preserves their original text.
 
 Both archives reproduced byte for byte on two builds here. For the complete source archive, the Git revision and digest are recorded in the accompanying candidate inventory. The release checker also compares the combined digest of the 120 current input rows with the annotated replay record.
+
+The retitled packet preserves the previous packet’s `Source/`, `Reference/` and `audit/` files byte for byte. The outer inventory includes updated presentation and permission records. Earlier release records remain available through the Git history.
+
+| Current artifact | SHA-256 |
+|---|---|
+| `complex-double-cap-lean-volume.zip` | `04ec5d6a47e8351f4e576eef5ca9ce3c6c66b821734a304c9e84317fea9dd8a8` |
+| `complex-double-cap-lean-review.zip` | `a7cf2704780572918cc1ecce1fb3f1133d60a3237e6f7f983d3fb22ae9b2ff1e` |
+| `review/complex-double-cap-lean-review.pdf` | `7102367362bdb246a58c5f10604ba33a14e2816cb915fa5d024721998837063f` |
+
+### Historical candidate hashes
 
 | Archive | Attribution revision SHA-256 |
 |---|---|

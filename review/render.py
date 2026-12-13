@@ -102,10 +102,10 @@ def draw_page(i, chunk, settings):
     label(R,H-38,["TECHNICAL INTRODUCTION    /    1 OF 2","TECHNICAL INTRODUCTION    /    2 OF 2",
                  "SPECIALIST GUIDE"][i-1], "Sans",8.3,quiet,True)
     line(H-48)
-    lines = title.replace("Double-Cap Conjecture", "Double-Cap\nConjecture").splitlines()
+    lines = title.replace(" — ", "\n— ").splitlines()
     size = min(23.3, width / max(pdfmetrics.stringWidth(s, "Text", 1) for s in lines))
     for row, part in enumerate(lines):
-        label(L, H-84-25*row, part, "Text", size, ink)
+        label(L, H-84-25*row, part, "Text", size if row == 0 else 18.5, ink if row == 0 else teal)
     y = H-100-25*(len(lines)-1)
     for j, row in enumerate(body(chunk, *settings)):
         if len(row)==2:

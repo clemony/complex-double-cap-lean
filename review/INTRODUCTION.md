@@ -1,4 +1,4 @@
-# Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
+# Complex Double-Cap Conjecture — Lean 4 Formalization
 
 The [Xyeoréxa v1.2 manuscript](https://doi.org/10.5281/zenodo.25132741) (12 December 2026) asks how many classical bits suffice to sample one outcome of a finite measurement chosen after a quantum state is encoded. Two geometric bounds enter its proposed answer. The Lean project proves the geometric statements below. The cost asymptotics, protocols and numerical programs remain outside its proof.
 
