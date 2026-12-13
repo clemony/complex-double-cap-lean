@@ -36,3 +36,9 @@ For nonempty S, `commonMass S` takes first the infimum over x ∈ S for each eff
 * If every nonempty finite F ⊆ S satisfies m(F) > 0, the bound is (1/d)^(d−1). It is attained by the **open** cap of squared radius 1/d. No uniform lower bound over finite subsets is required. The inequality m(S) ≥ 0 is insufficient.
 
 The semantic comparison from formulas in the papers to these Lean types is a human mathematical judgment. Typechecking the comparator guards against substituting a different proposition downstream. It does not itself verify the translation or serve as an independent external comparison certificate.
+
+## Direct dimension and supremum checks
+
+[DoubleCapSpec.lean](XyeorexaFormalization/DoubleCapSpec.lean) imports just the ambient statement file. Its two-set formula has an explicit d ≥ 2, root 1/(d−1), and zero probability for a raw event on a single Haar unitary. Its sphere formula uses N ≥ 1 and compares the literal supremum of all completed-measurable, pointwise avoiding sets to the mass of the strict cap about each unit vector. The cap is also open and pointwise avoiding.
+
+[DoubleCapComparison.lean](XyeorexaFormalization/DoubleCapComparison.lean) proves equivalence of the two-set statements. Completed measurability of the rectangle under the singular coupling follows by pulling the two sets back along the marginals and intersecting them. This justifies comparing the probability of the raw event to the pushforward measure on pairs. The sphere comparison converts an attained maximum to a supremum and checks the area by rotation in every positive dimension. This guards the indexing and the form of the conclusions. Both transcriptions still share the definitions of rays, surface area and the unitary action.

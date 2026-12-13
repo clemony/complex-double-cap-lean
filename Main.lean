@@ -139,3 +139,17 @@ run_cmd do
 #print axioms Xyeorexa.second_variation
 #print axioms Xyeorexa.reduction_nonvanishing
 #check Xyeorexa.reduction_nonvanishing
+
+example : Xyeorexa.Theorem3 ↔ DoubleCapSpec.twoSets := Xyeorexa.double_cap_comparison
+example : Xyeorexa.MontinaConjecture → DoubleCapSpec.sphere := Xyeorexa.sphere_comparison
+#print axioms Xyeorexa.double_cap_comparison
+#print axioms Xyeorexa.sphere_comparison
+#print axioms Xyeorexa.dimension_three_not_L2
+#print axioms Xyeorexa.massFn_apply
+#print axioms Xyeorexa.Orders.derivative
+#print axioms Xyeorexa.Orders.raise_moving
+#print axioms Xyeorexa.Orders.mean_order
+#print axioms Xyeorexa.linearGain_mean
+#print axioms Xyeorexa.contact_order
+#print axioms Xyeorexa.along_gain
+#print axioms Xyeorexa.area_not_flat

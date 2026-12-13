@@ -7,3 +7,8 @@ import XyeorexaFormalization.VolumeSpec
 import XyeorexaFormalization.CompactSquare
 import XyeorexaFormalization.Nonconstant
 import XyeorexaFormalization.SecondVariation
+import XyeorexaFormalization.DoubleCapComparison
+import XyeorexaFormalization.DimensionThree
+import XyeorexaFormalization.ContactOrder
+import XyeorexaFormalization.AxialContinuation
+import XyeorexaFormalization.MovingVolumes

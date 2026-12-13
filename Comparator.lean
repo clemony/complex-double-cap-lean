@@ -1,4 +1,5 @@
 import XyeorexaFormalization.Basic
+import XyeorexaFormalization.DoubleCapSpec
 /-! Specification only. This file does not import solution modules. -/
 open Xyeorexa
 #print Xyeorexa.σ
@@ -14,6 +15,8 @@ open Xyeorexa
 #print Xyeorexa.Montina
 #print Xyeorexa.MontinaConjecture
 #print Xyeorexa.SphereComparison
+#print DoubleCapSpec.twoSets
+#print DoubleCapSpec.sphere
 #print Xyeorexa.isPOVM
 #print Xyeorexa.born
 #print Xyeorexa.massValues
