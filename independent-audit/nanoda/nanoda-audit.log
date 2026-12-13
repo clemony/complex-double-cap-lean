@@ -1,0 +1,509 @@
+def Audit.MontinaRaw :
+  Sort 0 :=
+  forall (N : Nat) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 1) N) (ℓ : MeasureTheory.Measure (Audit.V N)),
+  MeasureTheory.Measure.IsAddHaarMeasure ℓ → And
+    (forall (M : Set (Audit.V N)),
+    MeasurableSet M → LE.le M (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1)) → (forall (x : Audit.V N)
+        (a._@._internal._hyg.0 : Membership.mem M x) (y : Audit.V N),
+      Membership.mem M y → Ne (Inner.inner Complex x y) (OfNat.ofNat 0)) →
+    LE.le (DFunLike.coe ℓ (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1)) M))
+      (HMul.hMul (ENNReal.ofReal (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HSub.hSub N (OfNat.ofNat 1))))
+        (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+    (forall (s : Audit.V N),
+    Eq (Norm.norm s) (OfNat.ofNat 1) → And
+      (MeasurableSet
+        (Set.ofPred
+          (fun (x : Audit.V N) =>
+          And (Eq (Norm.norm x) (OfNat.ofNat 1))
+            (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+              (HPow.hPow (Norm.norm (Inner.inner Complex s x)) (OfNat.ofNat 2))))))
+      (And
+        (forall (x : Audit.V N)
+          (a._@._internal._hyg.0 :
+            Membership.mem
+              (Set.ofPred
+                (fun (x : Audit.V N) =>
+                And (Eq (Norm.norm x) (OfNat.ofNat 1))
+                  (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+                    (HPow.hPow (Norm.norm (Inner.inner Complex s x)) (OfNat.ofNat 2))))) x) (y : Audit.V N),
+        Membership.mem
+            (Set.ofPred
+              (fun (x : Audit.V N) =>
+              And (Eq (Norm.norm x) (OfNat.ofNat 1))
+                (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+                  (HPow.hPow (Norm.norm (Inner.inner Complex s x)) (OfNat.ofNat 2))))) y →
+        Ne (Inner.inner Complex x y) (OfNat.ofNat 0))
+        (Eq
+          (DFunLike.coe ℓ
+            (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+              (Set.ofPred
+                (fun (x : Audit.V N) =>
+                And (Eq (Norm.norm x) (OfNat.ofNat 1))
+                  (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+                    (HPow.hPow (Norm.norm (Inner.inner Complex s x)) (OfNat.ofNat 2)))))))
+          (HMul.hMul
+            (ENNReal.ofReal (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HSub.hSub N (OfNat.ofNat 1))))
+            (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))))
+
+theorem Audit.montinaRaw : Audit.MontinaRaw := _
+
+def Audit.TwoSetRaw :
+  Sort 0 :=
+  forall (n : Nat) (ℓ : MeasureTheory.Measure (Audit.V (HAdd.hAdd n (OfNat.ofNat 2))))
+    (a._@._internal._hyg.0 : MeasureTheory.Measure.IsAddHaarMeasure ℓ)
+    (η :
+      MeasureTheory.Measure
+        (Subtype
+          (fun (x : Matrix (Fin (HAdd.hAdd n (OfNat.ofNat 2))) (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex) =>
+          Membership.mem (Matrix.unitaryGroup (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex) x))),
+  MeasureTheory.IsProbabilityMeasure η → MeasureTheory.Measure.IsMulLeftInvariant η → (forall (A B :
+      Set (Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex)),
+  MeasurableSet A → MeasurableSet B → Eq
+      (DFunLike.coe η
+        (Set.ofPred
+          (fun (U :
+              Subtype
+                (fun (x : Matrix (Fin (HAdd.hAdd n (OfNat.ofNat 2))) (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex) =>
+                Membership.mem (Matrix.unitaryGroup (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex) x)) =>
+          And (Membership.mem A (Audit.proj (Audit.col (OfNat.ofNat 0) U)))
+            (Membership.mem B (Audit.proj (Audit.col (OfNat.ofNat 1) U)))))) (OfNat.ofNat 0) →
+  LE.le
+    (HAdd.hAdd
+      (HPow.hPow
+        (ENNReal.toReal
+          (HDiv.hDiv
+            (DFunLike.coe ℓ
+              (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                (Set.ofPred
+                  (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+                  And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem A (Audit.proj x))))))
+            (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+        (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2))) (OfNat.ofNat 1))))
+      (HPow.hPow
+        (ENNReal.toReal
+          (HDiv.hDiv
+            (DFunLike.coe ℓ
+              (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                (Set.ofPred
+                  (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+                  And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem B (Audit.proj x))))))
+            (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+        (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2))) (OfNat.ofNat 1)))))
+    (OfNat.ofNat 1))
+
+theorem Audit.twoSetRaw : Audit.TwoSetRaw := _
+
+def Audit.RigidityRaw :
+  Sort 0 :=
+  forall (j : Nat) (ℓ : MeasureTheory.Measure (Audit.V (HAdd.hAdd j (OfNat.ofNat 3))))
+    (a._@._internal._hyg.0 : MeasureTheory.Measure.IsAddHaarMeasure ℓ)
+    (η :
+      MeasureTheory.Measure
+        (Subtype
+          (fun (x : Matrix (Fin (HAdd.hAdd j (OfNat.ofNat 3))) (Fin (HAdd.hAdd j (OfNat.ofNat 3))) Complex) =>
+          Membership.mem (Matrix.unitaryGroup (Fin (HAdd.hAdd j (OfNat.ofNat 3))) Complex) x)))
+    (a._@._internal._hyg.0 : MeasureTheory.IsProbabilityMeasure η)
+    (a._@._internal._hyg.0 : MeasureTheory.Measure.IsMulLeftInvariant η)
+    (A B : Set (Fin (HAdd.hAdd j (OfNat.ofNat 3)) → Fin (HAdd.hAdd j (OfNat.ofNat 3)) → Complex)),
+  MeasurableSet A → MeasurableSet B → Eq
+      (DFunLike.coe η
+        (Set.ofPred
+          (fun (U :
+              Subtype
+                (fun (x : Matrix (Fin (HAdd.hAdd j (OfNat.ofNat 3))) (Fin (HAdd.hAdd j (OfNat.ofNat 3))) Complex) =>
+                Membership.mem (Matrix.unitaryGroup (Fin (HAdd.hAdd j (OfNat.ofNat 3))) Complex) x)) =>
+          And (Membership.mem A (Audit.proj (Audit.col (OfNat.ofNat 0) U)))
+            (Membership.mem B (Audit.proj (Audit.col (OfNat.ofNat 1) U)))))) (OfNat.ofNat 0) →
+  Membership.mem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+      (ENNReal.toReal
+        (HDiv.hDiv
+          (DFunLike.coe ℓ
+            (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+              (Set.ofPred
+                (fun (x : Audit.V (HAdd.hAdd j (OfNat.ofNat 3))) =>
+                And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem A (Audit.proj x))))))
+          (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1))))) →
+  Membership.mem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+      (ENNReal.toReal
+        (HDiv.hDiv
+          (DFunLike.coe ℓ
+            (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+              (Set.ofPred
+                (fun (x : Audit.V (HAdd.hAdd j (OfNat.ofNat 3))) =>
+                And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem B (Audit.proj x))))))
+          (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1))))) →
+  Eq
+      (HAdd.hAdd
+        (HPow.hPow
+          (ENNReal.toReal
+            (HDiv.hDiv
+              (DFunLike.coe ℓ
+                (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                  (Set.ofPred
+                    (fun (x : Audit.V (HAdd.hAdd j (OfNat.ofNat 3))) =>
+                    And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem A (Audit.proj x))))))
+              (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+          (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (Nat.cast (HAdd.hAdd j (OfNat.ofNat 3))) (OfNat.ofNat 1))))
+        (HPow.hPow
+          (ENNReal.toReal
+            (HDiv.hDiv
+              (DFunLike.coe ℓ
+                (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                  (Set.ofPred
+                    (fun (x : Audit.V (HAdd.hAdd j (OfNat.ofNat 3))) =>
+                    And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem B (Audit.proj x))))))
+              (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+          (HDiv.hDiv (OfNat.ofNat 1) (HSub.hSub (Nat.cast (HAdd.hAdd j (OfNat.ofNat 3))) (OfNat.ofNat 1)))))
+      (OfNat.ofNat 1) →
+  Exists
+    (fun (z : Audit.V (HAdd.hAdd j (OfNat.ofNat 3))) =>
+    And (Eq (Norm.norm z) (OfNat.ofNat 1))
+      (Exists
+        (fun (r : Real) =>
+        And (Membership.mem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1)) r)
+          (And
+            (Eq
+              (DFunLike.coe ℓ
+                (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                  (symmDiff
+                    (Set.ofPred
+                      (fun (x : Audit.V (HAdd.hAdd j (OfNat.ofNat 3))) =>
+                      And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem A (Audit.proj x))))
+                    (Set.ofPred
+                      (fun (x : Audit.V (HAdd.hAdd j (OfNat.ofNat 3))) =>
+                      And (Eq (Norm.norm x) (OfNat.ofNat 1))
+                        (LT.lt (HSub.hSub (OfNat.ofNat 1) r)
+                          (HPow.hPow (Norm.norm (Inner.inner Complex z x)) (OfNat.ofNat 2)))))))) (OfNat.ofNat 0))
+            (Eq
+              (DFunLike.coe ℓ
+                (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                  (symmDiff
+                    (Set.ofPred
+                      (fun (x : Audit.V (HAdd.hAdd j (OfNat.ofNat 3))) =>
+                      And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem B (Audit.proj x))))
+                    (Set.ofPred
+                      (fun (x : Audit.V (HAdd.hAdd j (OfNat.ofNat 3))) =>
+                      And (Eq (Norm.norm x) (OfNat.ofNat 1))
+                        (LT.lt r (HPow.hPow (Norm.norm (Inner.inner Complex z x)) (OfNat.ofNat 2))))))))
+              (OfNat.ofNat 0))))))
+
+theorem Audit.rigidityRaw : Audit.RigidityRaw := _
+
+def Audit.Theorem2RawUpper :
+  Sort 0 :=
+  forall (n : Nat) (ℓ : MeasureTheory.Measure (Audit.V (HAdd.hAdd n (OfNat.ofNat 2)))),
+  MeasureTheory.Measure.IsAddHaarMeasure ℓ → And
+    (forall (m : Real),
+    Membership.mem (Set.Ioc (OfNat.ofNat 0) (OfNat.ofNat 1)) m → (forall (S :
+        Set (Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex)),
+    LE.le S
+        (Set.ofPred
+          (fun (P : Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex) =>
+          Exists
+            (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+            And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Eq (Audit.proj x) P)))) →
+    Set.Nonempty S → (forall (k : Nat)
+        (E : Fin k → Matrix (Fin (HAdd.hAdd n (OfNat.ofNat 2))) (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex),
+      (forall (i : Fin k), Matrix.PosSemidef (E i)) → Eq (Finset.sum Finset.univ (fun (i : Fin k) => E i))
+          (OfNat.ofNat 1) →
+      (forall (f : Fin k → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex),
+      (forall (i : Fin k), Membership.mem S (f i)) → LE.le m
+        (Finset.sum Finset.univ
+          (fun (i : Fin k) => Complex.re (Matrix.trace (HMul.hMul (E i) (DFunLike.coe Matrix.of (f i)))))))) →
+    Exists
+      (fun (T : Set (Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex)) =>
+      And (MeasurableSet T)
+        (And (LE.le S T)
+          (LE.le
+            (ENNReal.toReal
+              (HDiv.hDiv
+                (DFunLike.coe ℓ
+                  (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                    (Set.ofPred
+                      (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+                      And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem T (Audit.proj x))))))
+                (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+            (HPow.hPow
+              (HPow.hPow
+                (HDiv.hDiv
+                  (HSub.hSub (Real.sqrt (HSub.hSub (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2))) m))
+                    (Real.sqrt (HMul.hMul (HSub.hSub (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2))) (OfNat.ofNat 1)) m)))
+                  (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2)))) (OfNat.ofNat 2)) (HAdd.hAdd n (OfNat.ofNat 1))))))))
+    (forall (S : Set (Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex)),
+    LE.le S
+        (Set.ofPred
+          (fun (P : Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex) =>
+          Exists
+            (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+            And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Eq (Audit.proj x) P)))) →
+    (forall (F : Set (Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex)),
+      LE.le F S → Set.Finite F → Set.Nonempty F → Exists
+        (fun (ε : Real) =>
+        And (GT.gt ε (OfNat.ofNat 0))
+          (forall (k : Nat)
+            (E : Fin k → Matrix (Fin (HAdd.hAdd n (OfNat.ofNat 2))) (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex),
+          (forall (i : Fin k), Matrix.PosSemidef (E i)) → Eq (Finset.sum Finset.univ (fun (i : Fin k) => E i))
+              (OfNat.ofNat 1) →
+          (forall (f : Fin k → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex),
+          (forall (i : Fin k), Membership.mem F (f i)) → LE.le ε
+            (Finset.sum Finset.univ
+              (fun (i : Fin k) => Complex.re (Matrix.trace (HMul.hMul (E i) (DFunLike.coe Matrix.of (f i)))))))))) →
+    Exists
+      (fun (T : Set (Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex)) =>
+      And (MeasurableSet T)
+        (And (LE.le S T)
+          (LE.le
+            (ENNReal.toReal
+              (HDiv.hDiv
+                (DFunLike.coe ℓ
+                  (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                    (Set.ofPred
+                      (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+                      And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem T (Audit.proj x))))))
+                (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+            (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2))))
+              (HAdd.hAdd n (OfNat.ofNat 1)))))))
+
+theorem Audit.theorem2RawUpper : Audit.Theorem2RawUpper := _
+
+def Audit.Theorem2RawAttain :
+  Sort 0 :=
+  forall (n : Nat) (ℓ : MeasureTheory.Measure (Audit.V (HAdd.hAdd n (OfNat.ofNat 2)))),
+  MeasureTheory.Measure.IsAddHaarMeasure ℓ → And
+    (forall (m : Real) (a._@._internal._hyg.0 : Membership.mem (Set.Ioc (OfNat.ofNat 0) (OfNat.ofNat 1)) m)
+      (z : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))),
+    Eq (Norm.norm z) (OfNat.ofNat 1) → And
+      (MeasurableSet (Audit.closedCapRaw z (Audit.vRaw (HAdd.hAdd n (OfNat.ofNat 2)) m)))
+      (And (Set.Nonempty (Audit.closedCapRaw z (Audit.vRaw (HAdd.hAdd n (OfNat.ofNat 2)) m)))
+        (And
+          (forall (k : Nat)
+            (E : Fin k → Matrix (Fin (HAdd.hAdd n (OfNat.ofNat 2))) (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex),
+          (forall (i : Fin k), Matrix.PosSemidef (E i)) → Eq (Finset.sum Finset.univ (fun (i : Fin k) => E i))
+              (OfNat.ofNat 1) →
+          (forall (f : Fin k → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex),
+          (forall (i : Fin k),
+            Membership.mem (Audit.closedCapRaw z (Audit.vRaw (HAdd.hAdd n (OfNat.ofNat 2)) m)) (f i)) →
+          LE.le m
+            (Finset.sum Finset.univ
+              (fun (i : Fin k) => Complex.re (Matrix.trace (HMul.hMul (E i) (DFunLike.coe Matrix.of (f i))))))))
+          (And
+            (forall (m' : Real),
+            GT.gt m' m → Exists
+              (fun (k : Nat) =>
+              Exists
+                (fun (E :
+                    Fin k → Matrix (Fin (HAdd.hAdd n (OfNat.ofNat 2))) (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex) =>
+                And (forall (i : Fin k), Matrix.PosSemidef (E i))
+                  (And (Eq (Finset.sum Finset.univ (fun (i : Fin k) => E i)) (OfNat.ofNat 1))
+                    (Exists
+                      (fun (f :
+                          Fin k → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) →
+                          Complex) =>
+                      And
+                        (forall (i : Fin k),
+                        Membership.mem (Audit.closedCapRaw z (Audit.vRaw (HAdd.hAdd n (OfNat.ofNat 2)) m)) (f i))
+                        (LT.lt
+                          (Finset.sum Finset.univ
+                            (fun (i : Fin k) =>
+                            Complex.re (Matrix.trace (HMul.hMul (E i) (DFunLike.coe Matrix.of (f i)))))) m')))))))
+            (Eq
+              (ENNReal.toReal
+                (HDiv.hDiv
+                  (DFunLike.coe ℓ
+                    (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                      (Set.ofPred
+                        (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+                        And (Eq (Norm.norm x) (OfNat.ofNat 1))
+                          (Membership.mem (Audit.closedCapRaw z (Audit.vRaw (HAdd.hAdd n (OfNat.ofNat 2)) m))
+                            (Audit.proj x)))))) (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+              (HPow.hPow (Audit.vRaw (HAdd.hAdd n (OfNat.ofNat 2)) m) (HAdd.hAdd n (OfNat.ofNat 1))))))))
+    (forall (z : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))),
+    Eq (Norm.norm z) (OfNat.ofNat 1) → And
+      (MeasurableSet (Audit.openCapRaw z (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2))))))
+      (And
+        (forall (F : Set (Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex)),
+        LE.le F (Audit.openCapRaw z (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2))))) → Set.Finite
+            F →
+        Set.Nonempty F → Exists
+          (fun (ε : Real) =>
+          And (GT.gt ε (OfNat.ofNat 0))
+            (forall (k : Nat)
+              (E : Fin k → Matrix (Fin (HAdd.hAdd n (OfNat.ofNat 2))) (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex),
+            (forall (i : Fin k), Matrix.PosSemidef (E i)) → Eq (Finset.sum Finset.univ (fun (i : Fin k) => E i))
+                (OfNat.ofNat 1) →
+            (forall (f : Fin k → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Fin (HAdd.hAdd n (OfNat.ofNat 2)) → Complex),
+            (forall (i : Fin k), Membership.mem F (f i)) → LE.le ε
+              (Finset.sum Finset.univ
+                (fun (i : Fin k) => Complex.re (Matrix.trace (HMul.hMul (E i) (DFunLike.coe Matrix.of (f i))))))))))
+        (Eq
+          (ENNReal.toReal
+            (HDiv.hDiv
+              (DFunLike.coe ℓ
+                (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                  (Set.ofPred
+                    (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+                    And (Eq (Norm.norm x) (OfNat.ofNat 1))
+                      (Membership.mem
+                        (Audit.openCapRaw z (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2)))))
+                        (Audit.proj x)))))) (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+          (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast (HAdd.hAdd n (OfNat.ofNat 2))))
+            (HAdd.hAdd n (OfNat.ofNat 1))))))
+
+theorem Audit.theorem2RawAttain : Audit.Theorem2RawAttain := _
+
+def Audit.SharpPairRaw :
+  Sort 0 :=
+  forall (n : Nat) (ℓ : MeasureTheory.Measure (Audit.V (HAdd.hAdd n (OfNat.ofNat 2)))),
+  MeasureTheory.Measure.IsAddHaarMeasure ℓ → (forall (η :
+      MeasureTheory.Measure
+        (Subtype
+          (fun (x : Matrix (Fin (HAdd.hAdd n (OfNat.ofNat 2))) (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex) =>
+          Membership.mem (Matrix.unitaryGroup (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex) x)))
+    (a._@._internal._hyg.0 : MeasureTheory.IsProbabilityMeasure η)
+    (a._@._internal._hyg.0 : MeasureTheory.Measure.IsMulLeftInvariant η) (z : Audit.V (HAdd.hAdd n (OfNat.ofNat 2)))
+    (a._@._internal._hyg.0 : Eq (Norm.norm z) (OfNat.ofNat 1)) (r : Real),
+  Membership.mem (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) r → And
+    (Eq
+      (DFunLike.coe η
+        (Set.ofPred
+          (fun (U :
+              Subtype
+                (fun (x : Matrix (Fin (HAdd.hAdd n (OfNat.ofNat 2))) (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex) =>
+                Membership.mem (Matrix.unitaryGroup (Fin (HAdd.hAdd n (OfNat.ofNat 2))) Complex) x)) =>
+          And (Membership.mem (Audit.openCapRaw z r) (Audit.proj (Audit.col (OfNat.ofNat 0) U)))
+            (Membership.mem (Audit.openCapRaw z (HSub.hSub (OfNat.ofNat 1) r))
+              (Audit.proj (Audit.col (OfNat.ofNat 1) U)))))) (OfNat.ofNat 0))
+    (And
+      (Eq
+        (ENNReal.toReal
+          (HDiv.hDiv
+            (DFunLike.coe ℓ
+              (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                (Set.ofPred
+                  (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+                  And (Eq (Norm.norm x) (OfNat.ofNat 1)) (Membership.mem (Audit.openCapRaw z r) (Audit.proj x))))))
+            (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+        (HPow.hPow r (HAdd.hAdd n (OfNat.ofNat 1))))
+      (Eq
+        (ENNReal.toReal
+          (HDiv.hDiv
+            (DFunLike.coe ℓ
+              (HSMul.hSMul (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+                (Set.ofPred
+                  (fun (x : Audit.V (HAdd.hAdd n (OfNat.ofNat 2))) =>
+                  And (Eq (Norm.norm x) (OfNat.ofNat 1))
+                    (Membership.mem (Audit.openCapRaw z (HSub.hSub (OfNat.ofNat 1) r)) (Audit.proj x))))))
+            (DFunLike.coe ℓ (Metric.ball (OfNat.ofNat 0) (OfNat.ofNat 1)))))
+        (HPow.hPow (HSub.hSub (OfNat.ofNat 1) r) (HAdd.hAdd n (OfNat.ofNat 1))))))
+
+theorem Audit.sharpPairRaw : Audit.SharpPairRaw := _
+
+theorem Xyeorexa.projective_and_montina : And Xyeorexa.FullProjectiveClaim Xyeorexa.MontinaConjecture := _
+
+theorem Xyeorexa.theorem3 : Xyeorexa.Theorem3 := _
+
+theorem Xyeorexa.rigidity : forall (j : Nat), Xyeorexa.Rigidity j := _
+
+theorem Xyeorexa.montina : Xyeorexa.MontinaConjecture := _
+
+theorem Xyeorexa.theorem3_direct : DoubleCapSpec.twoSets := _
+
+theorem Xyeorexa.montina_original : DoubleCapSpec.sphere := _
+
+theorem Xyeorexa.theorem2 : Xyeorexa.Theorem2 := _
+
+theorem Xyeorexa.fixed_mass (n : Nat) : Xyeorexa.FixedMass n := _
+
+theorem Xyeorexa.finite_endpoint (n : Nat) : Xyeorexa.FiniteEndpoint n := _
+
+theorem Xyeorexa.sharp_pair (n : Nat) : Xyeorexa.SharpPair n := _
+
+theorem Xyeorexa.square_compact (j : Nat) :
+  IsCompactOperator
+    (DFunLike.coe
+      (ContinuousLinearMap.comp (Xyeorexa.funk (HAdd.hAdd j (OfNat.ofNat 1)))
+        (Xyeorexa.funk (HAdd.hAdd j (OfNat.ofNat 1))))) :=
+  _
+
+theorem Xyeorexa.nonvanishing : forall {n : Nat}, LT.lt (OfNat.ofNat 0) n → Xyeorexa.Nonvanishing n := _
+
+theorem Xyeorexa.second_variation (n : Nat) : Xyeorexa.SecondVariation n := _
+
+def Xyeorexa.Montina (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  IsGreatest
+    (Set.ofPred
+      (fun (a : Real) =>
+      Exists
+        (fun (S : Set (Xyeorexa.UnitVec (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)))) =>
+        And (MeasureTheory.NullMeasurableSet S (Xyeorexa.σ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))))
+          (And (Xyeorexa.Avoids S)
+            (Eq (MeasureTheory.Measure.real (Xyeorexa.σ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))) S) a)))))
+    (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) a._@._internal._hyg.0)
+
+def Xyeorexa.TwoSet (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (A B : Set (Xyeorexa.Ray (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)))),
+  MeasureTheory.NullMeasurableSet A (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) →
+  MeasureTheory.NullMeasurableSet B (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) → Eq
+      (DFunLike.coe (Xyeorexa.ν a._@._internal._hyg.0) (SProd.sprod A B)) (OfNat.ofNat 0) →
+  LE.le
+    (HAdd.hAdd
+      (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) A)
+        (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 1))))
+      (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2))) B)
+        (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 1))))) (OfNat.ofNat 1)
+
+def Xyeorexa.Rigidity (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (A B : Set (Xyeorexa.Ray (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3)))),
+  MeasureTheory.NullMeasurableSet A (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) →
+  MeasureTheory.NullMeasurableSet B (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) → Eq
+      (DFunLike.coe (Xyeorexa.ν (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1))) (SProd.sprod A B))
+      (OfNat.ofNat 0) →
+  Membership.mem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+      (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) A) →
+  Membership.mem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1))
+      (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) B) →
+  Eq
+      (HAdd.hAdd
+        (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) A)
+          (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 2))))
+        (HPow.hPow (MeasureTheory.Measure.real (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) B)
+          (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast a._@._internal._hyg.0) (OfNat.ofNat 2))))) (OfNat.ofNat 1) →
+  Exists
+    (fun (z : Xyeorexa.UnitVec (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3))) =>
+    Exists
+      (fun (r : Real) =>
+      And (Membership.mem (Set.Ioo (OfNat.ofNat 0) (OfNat.ofNat 1)) r)
+        (And
+          (Filter.EventuallyEqSet (MeasureTheory.ae (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3)))) A
+            (Xyeorexa.rayCap z r))
+          (Filter.EventuallyEqSet (MeasureTheory.ae (Xyeorexa.μ (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 3)))) B
+            (Xyeorexa.rayCap z (HSub.hSub (OfNat.ofNat 1) r))))))
+
+def Xyeorexa.haar (d : Nat) :
+  forall [inst._@.XyeorexaFormalization.Statement.800456719._hygCtx._hyg.5 : NeZero d],
+  MeasureTheory.Measure
+    (Subtype
+      (fun (x : ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec d) (Xyeorexa.Vec d)) =>
+      Membership.mem (Xyeorexa.Frame d) x)) :=
+  fun [inst._@.XyeorexaFormalization.Statement.800456719._hygCtx._hyg.5 : NeZero d] =>
+  MeasureTheory.Measure.haarMeasure Top.top
+
+def Xyeorexa.pair (n : Nat)
+  (U :
+    Subtype
+      (fun (x :
+          ContinuousLinearMap (RingHom.id Complex) (Xyeorexa.Vec (HAdd.hAdd n (OfNat.ofNat 2)))
+            (Xyeorexa.Vec (HAdd.hAdd n (OfNat.ofNat 2)))) =>
+      Membership.mem (Xyeorexa.Frame (HAdd.hAdd n (OfNat.ofNat 2))) x)) :
+  Prod (Xyeorexa.Ray (HAdd.hAdd n (OfNat.ofNat 2))) (Xyeorexa.Ray (HAdd.hAdd n (OfNat.ofNat 2))) :=
+  Prod.mk (Xyeorexa.column (OfNat.ofNat 0) U) (Xyeorexa.column (OfNat.ofNat 1) U)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 70788 declarations with no errors
+$B/nanoda_bin audit-config.json > nanoda-audit.log 2>&1  42.78s user 0.37s system 524% cpu 8.232 total
+EXIT 0

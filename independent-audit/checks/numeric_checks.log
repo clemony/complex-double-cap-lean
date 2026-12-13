@@ -1,0 +1,31 @@
+Check 1: identity (1), Psi(Q_x) = -(d-2) G_x with G_x = 2(I - d P_x)
+  d=3: max |Psi(Q_x) - 2(d-2)(dP_x - I)| = 3.11e-15
+  d=4: max |Psi(Q_x) - 2(d-2)(dP_x - I)| = 8.89e-15
+  d=5: max |Psi(Q_x) - 2(d-2)(dP_x - I)| = 1.07e-14
+  d=6: max |Psi(Q_x) - 2(d-2)(dP_x - I)| = 3.20e-14
+  d=7: max |Psi(Q_x) - 2(d-2)(dP_x - I)| = 1.46e-14
+Check 2: finite-difference gradient/Hessian of J(H)=||e^H x||^(-2d) vs G_x, Q_x
+  d=3: grad fd=+2.030602 formula=+2.030608 | hess fd=-3.26185 formula=-3.26185
+  d=4: grad fd=-7.777712 formula=-7.778208 | hess fd=-78.27243 formula=-78.27343
+  d=5: grad fd=+2.654163 formula=+2.654287 | hess fd=-70.63086 formula=-70.63201
+Check 3: law of t=|<x,z>|^2 (N=40000); KS distances
+  d=3: two-step vs Beta(1,d-2) KS=0.0029  (vs Beta(1,d-1) KS=0.2513); independent vs Beta(1,d-1) KS=0.0032
+  d=4: two-step vs Beta(1,d-2) KS=0.0035  (vs Beta(1,d-1) KS=0.1482); independent vs Beta(1,d-1) KS=0.0037
+  d=5: two-step vs Beta(1,d-2) KS=0.0056  (vs Beta(1,d-1) KS=0.1022); independent vs Beta(1,d-1) KS=0.0043
+  (95% KS critical value ~ 0.0068)
+Check 4: kernel k(s)=(d-2)/((d-1)s) against rho_{d}(ds)=(d-1)s^(d-2)ds
+  d=3: L1 mass = 1.0000; L2 mass = diverges (int ds/s)
+  d=4: L1 mass = 1.0000; L2 mass = 1.3333
+  d=5: L1 mass = 1.0000; L2 mass = 1.1250
+  d=6: L1 mass = 1.0000; L2 mass = 1.0667
+  truncation error int_{s<=delta} k drho_d = delta^(d-2) (matches Lean cutoff_error)
+Check 5: Monte Carlo cap masses (N=200000)
+  d=2: P(|x1|^2>1/2)=0.49985 vs 2^(1-d)=0.50000;  P(|x1|^2>1-r)=0.29901 vs r^(d-1)=0.30000 (r=0.3)
+  d=3: P(|x1|^2>1/2)=0.25088 vs 2^(1-d)=0.25000;  P(|x1|^2>1-r)=0.09133 vs r^(d-1)=0.09000 (r=0.3)
+  d=4: P(|x1|^2>1/2)=0.12532 vs 2^(1-d)=0.12500;  P(|x1|^2>1-r)=0.02680 vs r^(d-1)=0.02700 (r=0.3)
+  d=5: P(|x1|^2>1/2)=0.06342 vs 2^(1-d)=0.06250;  P(|x1|^2>1-r)=0.00822 vs r^(d-1)=0.00810 (r=0.3)
+  d=6: P(|x1|^2>1/2)=0.03117 vs 2^(1-d)=0.03125;  P(|x1|^2>1-r)=0.00248 vs r^(d-1)=0.00243 (r=0.3)
+Check 6: v(m) is the inverse of the tilted-POVM score of the closed cap
+  max |score(v(m)) - m| over d in {2,3,4,6,9}, 5 masses: 1.02e-13
+  endpoint v(0+) = 1/d check: d=4 -> 0.250000 (1/4); v(1) = 0.00e+00
+  manuscript example d=4: double cap 2^(1-4) = 0.125, finite endpoint (1/4)^3 = 0.015625

@@ -24,6 +24,10 @@ Xyeorexa.theorem2 : Xyeorexa.Theorem2
 
 All arguments of [`full_reduction`](XyeorexaFormalization/Stationary.lean) are supplied. The [status table](PROOF_STATUS.md) links individual lemmas. [DECISIONS.md](DECISIONS.md) explains where the proof uses a different argument, especially for nonvanishing. [DEPENDENCIES.md](DEPENDENCIES.md) records the dependency graph and trust assumptions. [ROADMAP.md](ROADMAP.md) records the milestones.
 
+## Independent audit and expert review
+
+The [Opus 5.5 audit](independent-audit/AUDIT_REPORT.md) examined the Phase II checkpoint `0354011`. Its [six Lean comparisons](independent-audit/independent-lean/IndependentSpec.lean) express the results in terms of cone volume, columns of unitary matrices and finite measurement assignments. Their proofs use the project theorems. The [review guide](independent-audit/README.md) lists the questions for a human reader, corrections to the report and instructions for replaying the comparisons. The audit is AI-generated and separate from the proof library.
+
 ## Reproduce from a fresh checkout or source archive
 
 Use a machine with Python 3, Git, elan, network access for the first dependency fetch and disk space for the Lean and Mathlib caches. Run these commands in the directory containing `lakefile.toml`.

@@ -1,0 +1,25 @@
+import XyeorexaFormalization
+open MeasureTheory Set Metric
+
+set_option pp.explicit false
+-- Which instances are used for the measures in the specification?
+#synth MeasureSpace (EuclideanSpace ℂ (Fin 3))
+#synth MeasurableSpace (Xyeorexa.Ray 3)
+#synth MeasurableSpace (Xyeorexa.UnitVec 3)
+#synth MeasurableSpace (Xyeorexa.Frame 3)
+#synth TopologicalSpace (Xyeorexa.Frame 3)
+#synth IsTopologicalGroup (Xyeorexa.Frame 3)
+#synth (volume : Measure (EuclideanSpace ℂ (Fin 3))).IsAddHaarMeasure
+#synth TopologicalSpace (Matrix.unitaryGroup (Fin 3) ℂ)
+#synth IsTopologicalGroup (Matrix.unitaryGroup (Fin 3) ℂ)
+#synth MeasurableSpace (Fin 3 → Fin 3 → ℂ)
+#check @Matrix.toEuclideanCLM
+#check @MeasureTheory.Measure.isMulLeftInvariant_eq_smul
+#check @MeasureTheory.Measure.isAddLeftInvariant_eq_smul
+#check @MeasureTheory.Measure.haarScalarFactor
+#check @Matrix.toEuclideanCLM_toLp
+#check @Matrix.piLp_equiv_toEuclideanCLM
+set_option pp.all true in
+#print Xyeorexa.σ
+set_option pp.explicit true in
+#print Xyeorexa.haar

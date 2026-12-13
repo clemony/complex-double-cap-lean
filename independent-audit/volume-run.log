@@ -1,0 +1,64 @@
+def VolumeSpec.mass : {d : ℕ} → Set (Ray d) → ℝ :=
+fun {d} S =>
+  sInf
+    {p |
+      ∃ k E,
+        ((∀ (i : Fin k), (E i).PosSemidef) ∧ ∑ i, E i = 1) ∧
+          p = ∑ i, sInf ((fun q => (E i * Matrix.of ↑q).trace.re) '' S)}
+def VolumeSpec.positiveOnFinite : {d : ℕ} → Set (Ray d) → Prop :=
+fun {d} S => ∀ F ⊆ S, F.Finite → F.Nonempty → 0 < VolumeSpec.mass F
+def VolumeSpec.v : ℕ → ℝ → ℝ :=
+fun n m => ((√(↑n + 1 - m) - √(↑n * m)) / (↑n + 1)) ^ 2
+def VolumeSpec.fixed : ℕ → Prop :=
+fun k =>
+  ∀ m ∈ Set.Ioc 0 1,
+    (∀ (S : Set (Ray (k + 2))),
+        S.Nonempty → m ≤ VolumeSpec.mass S → (μ (k + 2)).real S ≤ VolumeSpec.v (k + 1) m ^ (k + 1)) ∧
+      ∀ (z : UnitVec (k + 2)),
+        have C := ray '' {x | 1 - VolumeSpec.v (k + 1) m ≤ ‖inner ℂ ↑z ↑x‖ ^ 2};
+        C.Nonempty ∧ VolumeSpec.mass C = m ∧ (μ (k + 2)).real C = VolumeSpec.v (k + 1) m ^ (k + 1)
+def VolumeSpec.endpoint : ℕ → Prop :=
+fun k =>
+  (∀ (S : Set (Ray (k + 2))), VolumeSpec.positiveOnFinite S → (μ (k + 2)).real S ≤ (1 / (↑k + 2)) ^ (k + 1)) ∧
+    ∀ (z : UnitVec (k + 2)),
+      have C := ray '' {x | 1 - 1 / (↑k + 2) < ‖inner ℂ ↑z ↑x‖ ^ 2};
+      VolumeSpec.positiveOnFinite C ∧ (μ (k + 2)).real C = (1 / (↑k + 2)) ^ (k + 1)
+def VolumeSpec.target : Prop :=
+∀ (k : ℕ), VolumeSpec.fixed k ∧ VolumeSpec.endpoint k
+'volume_statement_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'volume_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'volume_closed_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'volume_open_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.finite_dual_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.critical_mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Volume module XyeorexaFormalization.Statement
+Volume module XyeorexaFormalization.VolumeSpec
+Volume module XyeorexaFormalization.CapLaw
+Volume module XyeorexaFormalization.Rays
+Volume module XyeorexaFormalization.FrameLaw
+Volume module XyeorexaFormalization.Incidence
+Volume module XyeorexaFormalization.Montina
+Volume module XyeorexaFormalization.Coordinates
+Volume module XyeorexaFormalization.Diagonal
+Volume module XyeorexaFormalization.Ellipsoid
+Volume module XyeorexaFormalization.OtherStatements
+Volume module XyeorexaFormalization.Caps
+Volume module XyeorexaFormalization.CapProbability
+Volume module XyeorexaFormalization.CellScalar
+Volume module XyeorexaFormalization.OuterVolume
+Volume module XyeorexaFormalization.Schur
+Volume module XyeorexaFormalization.Witness
+Volume module XyeorexaFormalization.WitnessCompact
+Volume module XyeorexaFormalization.CellMass
+Volume module XyeorexaFormalization.BornBound
+Volume module XyeorexaFormalization.Spectral
+Volume module XyeorexaFormalization.ExclusionCone
+Volume module XyeorexaFormalization.Exclusion
+Volume module XyeorexaFormalization.ClosedCaps
+Volume module XyeorexaFormalization.SharpCell
+Volume module XyeorexaFormalization.Duality
+Volume module XyeorexaFormalization.CellRepresentation
+Volume module XyeorexaFormalization.CapQuadratic
+Volume module XyeorexaFormalization.Theorem2
+Volume module XyeorexaFormalization.ExactDual
+VOLUME AUDIT PASSED for 441 imported project declarations

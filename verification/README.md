@@ -15,6 +15,10 @@ The reports in this directory concern the source files in the parent directory. 
 
 These are local Git references. The source ZIP contains the files of the final revision. A Git clone with these references is required for historical checkout. Use `shasum -a 256 -c verification/SHA256SUMS` from the package root to check the contents of the current tree against the release inventory. A checksum detects changes relative to this inventory and does not establish authorship.
 
+## Independent audit of Phase II
+
+The [Opus 5.5 report](../independent-audit/AUDIT_REPORT.md) refers to `0354011`. The [integration replay](opus-replay.log) records a separate local run of `python3 -u independent-audit/replay.py` against that proof tree. It includes the Lean warnings and axiom reports. The comparison export matched the auditor’s file byte for byte. The [guide](../independent-audit/README.md) documents the additional results, their scope and the archived files. This revision’s inventory includes these additions. The original inventory remains at `phase-ii-verified:verification/SHA256SUMS`.
+
 ## What was checked
 
 * The Phase II [clean project log](phase-ii.log) records rebuilding project modules with the previously compiled local project removed from the search path. External dependencies were cached. The nine dependency checkouts matched the lock file and had no tracked changes. The axiom audit covers 1,628 project declarations in 113 modules including the import-only library root. All 112 mathematical modules passed individual kernel replay. The two declaration traversals reached 270 project declarations from the volume theorem and 1,116 from the combined projective and sphere theorem.

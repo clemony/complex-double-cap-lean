@@ -1,0 +1,343 @@
+⚠ [18250/18476] Built XyeorexaFormalization.Upstream.CompactParametricIntegral (6.9s)
+warning: XyeorexaFormalization/Upstream/CompactParametricIntegral.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/CompactParametricIntegral.lean: imports `Mathlib.MeasureTheory.Function.LocallyIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/CompactParametricIntegral.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18476] Ran XyeorexaFormalization.Upstream.CompactParametricIntegral:irArts
+warning: XyeorexaFormalization/Upstream/CompactParametricIntegral.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/CompactParametricIntegral.lean: imports `Mathlib.MeasureTheory.Function.LocallyIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/CompactParametricIntegral.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18476] Built XyeorexaFormalization.SecondTest (7.1s)
+warning: XyeorexaFormalization/SecondTest.lean: imports `Mathlib.Analysis.Calculus.DerivativeTest` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/SecondTest.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/SecondTest.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/SecondTest.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18476] Ran XyeorexaFormalization.SecondTest:irArts
+warning: XyeorexaFormalization/SecondTest.lean: imports `Mathlib.Analysis.Calculus.DerivativeTest` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/SecondTest.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/SecondTest.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/SecondTest.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18476] Built XyeorexaFormalization.Upstream.SphericalProjective (7.2s)
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.MeasureTheory.Constructions.HaarToSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.Analysis.Normed.Module.Normalize` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18476] Ran XyeorexaFormalization.Upstream.SphericalProjective:irArts
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.MeasureTheory.Constructions.HaarToSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.Analysis.Normed.Module.Normalize` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/SphericalProjective.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18476] Built XyeorexaFormalization.Upstream.HilbertWeakCompactness (7.2s)
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Analysis.Normed.Module.WeakDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Topology.Sequences` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18476] Ran XyeorexaFormalization.Upstream.HilbertWeakCompactness:irArts
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Analysis.Normed.Module.WeakDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Topology.Sequences` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/HilbertWeakCompactness.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18476] Built XyeorexaFormalization.Upstream.ProjectiveJacobian (7.3s)
+warning: XyeorexaFormalization/Upstream/ProjectiveJacobian.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/ProjectiveJacobian.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/ProjectiveJacobian.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/ProjectiveJacobian.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18476] Ran XyeorexaFormalization.Upstream.ProjectiveJacobian:irArts
+warning: XyeorexaFormalization/Upstream/ProjectiveJacobian.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/ProjectiveJacobian.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/ProjectiveJacobian.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/ProjectiveJacobian.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18476] Built XyeorexaFormalization.Orders (7.3s)
+warning: XyeorexaFormalization/Orders.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Analytic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Orders.lean: imports `Mathlib.Analysis.Analytic.Uniqueness` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Orders.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18476] Ran XyeorexaFormalization.Orders:irArts
+warning: XyeorexaFormalization/Orders.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Analytic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Orders.lean: imports `Mathlib.Analysis.Analytic.Uniqueness` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Orders.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18476] Built XyeorexaFormalization.Statement (9.2s)
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Constructions.HaarToSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Topology.Algebra.Star.Unitary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18476] Ran XyeorexaFormalization.Statement:irArts
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Constructions.HaarToSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Statement.lean: imports `Mathlib.Topology.Algebra.Star.Unitary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18476] Built XyeorexaFormalization.HermitianAlgebra (7.5s)
+warning: XyeorexaFormalization/HermitianAlgebra.lean: imports `Mathlib.Analysis.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/HermitianAlgebra.lean: imports `Mathlib.Analysis.Matrix.Hermitian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18265/18476] Ran XyeorexaFormalization.HermitianAlgebra:irArts
+warning: XyeorexaFormalization/HermitianAlgebra.lean: imports `Mathlib.Analysis.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/HermitianAlgebra.lean: imports `Mathlib.Analysis.Matrix.Hermitian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18266/18476] Built XyeorexaFormalization.Upstream.CompactSelfAdjointSquare (4.9s)
+⚠ [18268/18476] Built XyeorexaFormalization.VolumeSpec (4.7s)
+warning: XyeorexaFormalization/VolumeSpec.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/VolumeSpec.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18269/18476] Ran XyeorexaFormalization.VolumeSpec:irArts
+warning: XyeorexaFormalization/VolumeSpec.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/VolumeSpec.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18270/18476] Built XyeorexaFormalization.DoubleCapSpec (4.7s)
+⚠ [18272/18476] Built XyeorexaFormalization.OtherStatements (4.7s)
+warning: XyeorexaFormalization/OtherStatements.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/OtherStatements.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18273/18476] Ran XyeorexaFormalization.OtherStatements:irArts
+warning: XyeorexaFormalization/OtherStatements.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/OtherStatements.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18274/18476] Built XyeorexaFormalization.MovingDerivatives (5.1s)
+warning: XyeorexaFormalization/MovingDerivatives.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MovingDerivatives.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MovingDerivatives.lean: imports `Mathlib.Analysis.Calculus.Deriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MovingDerivatives.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18275/18476] Ran XyeorexaFormalization.MovingDerivatives:irArts
+warning: XyeorexaFormalization/MovingDerivatives.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MovingDerivatives.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MovingDerivatives.lean: imports `Mathlib.Analysis.Calculus.Deriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MovingDerivatives.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18276/18476] Built XyeorexaFormalization.Rays (5.1s)
+warning: XyeorexaFormalization/Rays.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18277/18476] Ran XyeorexaFormalization.Rays:irArts
+warning: XyeorexaFormalization/Rays.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18278/18476] Built XyeorexaFormalization.Upstream.RadialChange (5.5s)
+warning: XyeorexaFormalization/Upstream/RadialChange.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/RadialChange.lean: imports `Mathlib.MeasureTheory.Function.LocallyIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18279/18476] Ran XyeorexaFormalization.Upstream.RadialChange:irArts
+warning: XyeorexaFormalization/Upstream/RadialChange.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/RadialChange.lean: imports `Mathlib.MeasureTheory.Function.LocallyIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18280/18476] Built XyeorexaFormalization.Upstream.WeakIndicatorLimits (5.5s)
+warning: XyeorexaFormalization/Upstream/WeakIndicatorLimits.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/WeakIndicatorLimits.lean: imports `Mathlib.MeasureTheory.Function.AEEqOfIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/WeakIndicatorLimits.lean: imports `Mathlib.MeasureTheory.Measure.SeparableMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18281/18476] Ran XyeorexaFormalization.Upstream.WeakIndicatorLimits:irArts
+warning: XyeorexaFormalization/Upstream/WeakIndicatorLimits.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/WeakIndicatorLimits.lean: imports `Mathlib.MeasureTheory.Function.AEEqOfIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/WeakIndicatorLimits.lean: imports `Mathlib.MeasureTheory.Measure.SeparableMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18282/18476] Built XyeorexaFormalization.MeanOrder (5.4s)
+warning: XyeorexaFormalization/MeanOrder.lean: imports `Mathlib.MeasureTheory.Measure.OpenPos` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MeanOrder.lean: imports `Mathlib.MeasureTheory.Function.LocallyIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MeanOrder.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MeanOrder.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18283/18476] Ran XyeorexaFormalization.MeanOrder:irArts
+warning: XyeorexaFormalization/MeanOrder.lean: imports `Mathlib.MeasureTheory.Measure.OpenPos` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MeanOrder.lean: imports `Mathlib.MeasureTheory.Function.LocallyIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MeanOrder.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/MeanOrder.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18284/18476] Built XyeorexaFormalization.Basic (2.1s)
+⚠ [18286/18476] Built XyeorexaFormalization.Upstream.CompactFeatureOperator (2.9s)
+warning: XyeorexaFormalization/Upstream/CompactFeatureOperator.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/CompactFeatureOperator.lean: imports `Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/CompactFeatureOperator.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18287/18476] Ran XyeorexaFormalization.Upstream.CompactFeatureOperator:irArts
+warning: XyeorexaFormalization/Upstream/CompactFeatureOperator.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/CompactFeatureOperator.lean: imports `Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/CompactFeatureOperator.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18288/18476] Built XyeorexaFormalization.Upstream.IncidenceRounding (2.0s)
+warning: XyeorexaFormalization/Upstream/IncidenceRounding.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18289/18476] Ran XyeorexaFormalization.Upstream.IncidenceRounding:irArts
+warning: XyeorexaFormalization/Upstream/IncidenceRounding.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18290/18476] Built XyeorexaFormalization.Upstream.ProjectiveArea (2.9s)
+⚠ [18292/18476] Built XyeorexaFormalization.HermitianPositive (2.0s)
+warning: XyeorexaFormalization/HermitianPositive.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18293/18476] Ran XyeorexaFormalization.HermitianPositive:irArts
+warning: XyeorexaFormalization/HermitianPositive.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18294/18476] Built XyeorexaFormalization.CellMass (3.1s)
+warning: XyeorexaFormalization/CellMass.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/CellMass.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18295/18476] Ran XyeorexaFormalization.CellMass:irArts
+warning: XyeorexaFormalization/CellMass.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/CellMass.lean: imports `Mathlib.Data.Matrix.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18296/18476] Built XyeorexaFormalization.Upstream.ContinuousKernelOperator (2.2s)
+warning: XyeorexaFormalization/Upstream/ContinuousKernelOperator.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18297/18476] Ran XyeorexaFormalization.Upstream.ContinuousKernelOperator:irArts
+warning: XyeorexaFormalization/Upstream/ContinuousKernelOperator.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18298/18476] Built XyeorexaFormalization.Upstream.CouplingOperator (2.5s)
+✔ [18300/18476] Built XyeorexaFormalization.FrameLaw (6.9s)
+✔ [18302/18476] Built XyeorexaFormalization.Upstream.ConstantMarginalBound (2.1s)
+⚠ [18304/18476] Built XyeorexaFormalization.FrameDual (20s)
+warning: XyeorexaFormalization/FrameDual.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18305/18476] Ran XyeorexaFormalization.FrameDual:irArts
+warning: XyeorexaFormalization/FrameDual.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18306/18476] Built XyeorexaFormalization.Incidence (2.1s)
+✔ [18308/18476] Built XyeorexaFormalization.Upstream.IntegratedDensity (6.1s)
+⚠ [18310/18476] Built XyeorexaFormalization.CapLaw (21s)
+warning: XyeorexaFormalization/CapLaw.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18311/18476] Ran XyeorexaFormalization.CapLaw:irArts
+warning: XyeorexaFormalization/CapLaw.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18312/18476] Built XyeorexaFormalization.Upstream.KernelMeasureBound (2.1s)
+warning: XyeorexaFormalization/Upstream/KernelMeasureBound.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/KernelMeasureBound.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18313/18476] Ran XyeorexaFormalization.Upstream.KernelMeasureBound:irArts
+warning: XyeorexaFormalization/Upstream/KernelMeasureBound.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Upstream/KernelMeasureBound.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18314/18476] Built XyeorexaFormalization.CellScalar (22s)
+warning: XyeorexaFormalization/CellScalar.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18315/18476] Ran XyeorexaFormalization.CellScalar:irArts
+warning: XyeorexaFormalization/CellScalar.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18316/18476] Built XyeorexaFormalization.Montina (2.4s)
+✔ [18318/18476] Built XyeorexaFormalization.Optimizer (2.5s)
+✔ [18320/18476] Built XyeorexaFormalization.Upstream.SignedKernelBound (2.4s)
+✔ [18322/18476] Built XyeorexaFormalization.Generators (3.0s)
+✔ [18324/18476] Built XyeorexaFormalization.Caps (2.7s)
+✔ [18326/18476] Built XyeorexaFormalization.Tilt (2.7s)
+⚠ [18328/18476] Built XyeorexaFormalization.ZonalCompactness (2.9s)
+warning: XyeorexaFormalization/ZonalCompactness.lean: imports `Mathlib.MeasureTheory.Function.ContinuousMapDense` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/ZonalCompactness.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18329/18476] Ran XyeorexaFormalization.ZonalCompactness:irArts
+warning: XyeorexaFormalization/ZonalCompactness.lean: imports `Mathlib.MeasureTheory.Function.ContinuousMapDense` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/ZonalCompactness.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18330/18476] Built XyeorexaFormalization.Bounds (4.1s)
+⚠ [18332/18476] Built XyeorexaFormalization.Coordinates (5.1s)
+warning: XyeorexaFormalization/Coordinates.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18333/18476] Ran XyeorexaFormalization.Coordinates:irArts
+warning: XyeorexaFormalization/Coordinates.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18334/18476] Built XyeorexaFormalization.Curvature (2.4s)
+warning: XyeorexaFormalization/Curvature.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18335/18476] Ran XyeorexaFormalization.Curvature:irArts
+warning: XyeorexaFormalization/Curvature.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18336/18476] Built XyeorexaFormalization.Projective (2.7s)
+warning: XyeorexaFormalization/Projective.lean: imports `Mathlib.RingTheory.Complex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Projective.lean: imports `Mathlib.LinearAlgebra.Complex.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18337/18476] Ran XyeorexaFormalization.Projective:irArts
+warning: XyeorexaFormalization/Projective.lean: imports `Mathlib.RingTheory.Complex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Projective.lean: imports `Mathlib.LinearAlgebra.Complex.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18338/18476] Built XyeorexaFormalization.CapQuadratic (2.8s)
+✔ [18340/18476] Built XyeorexaFormalization.Integrated (4.7s)
+✔ [18342/18476] Built XyeorexaFormalization.Axial (2.7s)
+✔ [18344/18476] Built XyeorexaFormalization.AreaModel (2.7s)
+✔ [18346/18476] Built XyeorexaFormalization.Diagonal (4.7s)
+✔ [18348/18476] Built XyeorexaFormalization.CapProbability (4.9s)
+⚠ [18350/18476] Built XyeorexaFormalization.RealTest (4.6s)
+warning: XyeorexaFormalization/RealTest.lean: imports `Mathlib.Analysis.InnerProductSpace.Positive` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18351/18476] Ran XyeorexaFormalization.RealTest:irArts
+warning: XyeorexaFormalization/RealTest.lean: imports `Mathlib.Analysis.InnerProductSpace.Positive` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18352/18476] Built XyeorexaFormalization.AnalyticArea (2.9s)
+warning: XyeorexaFormalization/AnalyticArea.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/AnalyticArea.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/AnalyticArea.lean: imports `Mathlib.MeasureTheory.Integral.BoundedContinuousFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/AnalyticArea.lean: imports `Mathlib.Topology.ContinuousMap.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18353/18476] Ran XyeorexaFormalization.AnalyticArea:irArts
+warning: XyeorexaFormalization/AnalyticArea.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/AnalyticArea.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/AnalyticArea.lean: imports `Mathlib.MeasureTheory.Integral.BoundedContinuousFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/AnalyticArea.lean: imports `Mathlib.Topology.ContinuousMap.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18354/18476] Built XyeorexaFormalization.Ellipsoid (4.7s)
+✔ [18356/18476] Built XyeorexaFormalization.ClosedCaps (4.6s)
+⚠ [18358/18476] Built XyeorexaFormalization.Moment (4.7s)
+warning: XyeorexaFormalization/Moment.lean: imports `Mathlib.MeasureTheory.Integral.Layercake` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Moment.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18359/18476] Ran XyeorexaFormalization.Moment:irArts
+warning: XyeorexaFormalization/Moment.lean: imports `Mathlib.MeasureTheory.Integral.Layercake` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Moment.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18360/18476] Built XyeorexaFormalization.FrameDirections (4.3s)
+⚠ [18362/18476] Built XyeorexaFormalization.HermitianFlow (12s)
+warning: XyeorexaFormalization/HermitianFlow.lean: imports `Mathlib.Analysis.Matrix.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/HermitianFlow.lean: imports `Mathlib.Analysis.Normed.Algebra.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/HermitianFlow.lean: imports `Mathlib.LinearAlgebra.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18363/18476] Ran XyeorexaFormalization.HermitianFlow:irArts
+warning: XyeorexaFormalization/HermitianFlow.lean: imports `Mathlib.Analysis.Matrix.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/HermitianFlow.lean: imports `Mathlib.Analysis.Normed.Algebra.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/HermitianFlow.lean: imports `Mathlib.LinearAlgebra.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18364/18476] Built XyeorexaFormalization.OuterVolume (5.4s)
+⚠ [18366/18476] Built XyeorexaFormalization.AxialDerivative (5.2s)
+warning: XyeorexaFormalization/AxialDerivative.lean: imports `Mathlib.LinearAlgebra.Matrix.SchurComplement` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18367/18476] Ran XyeorexaFormalization.AxialDerivative:irArts
+warning: XyeorexaFormalization/AxialDerivative.lean: imports `Mathlib.LinearAlgebra.Matrix.SchurComplement` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18368/18476] Built XyeorexaFormalization.Axis (5.3s)
+✔ [18370/18476] Built XyeorexaFormalization.RadialDensity (5.3s)
+✔ [18372/18476] Built XyeorexaFormalization.FrameIntegrals (5.4s)
+✔ [18374/18476] Built XyeorexaFormalization.ObjectiveForm (4.2s)
+✔ [18376/18476] Built XyeorexaFormalization.Schur (4.4s)
+✔ [18378/18476] Built XyeorexaFormalization.Variation (4.4s)
+⚠ [18380/18476] Built XyeorexaFormalization.Tangent (7.3s)
+warning: XyeorexaFormalization/Tangent.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Tangent.lean: imports `Mathlib.Analysis.CStarAlgebra.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Tangent.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18381/18476] Ran XyeorexaFormalization.Tangent:irArts
+warning: XyeorexaFormalization/Tangent.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Tangent.lean: imports `Mathlib.Analysis.CStarAlgebra.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/Tangent.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18382/18476] Built XyeorexaFormalization.GradientAxis (6.6s)
+warning: XyeorexaFormalization/GradientAxis.lean: imports `Mathlib.Analysis.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/GradientAxis.lean: imports `Mathlib.Analysis.Matrix.Hermitian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/GradientAxis.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18383/18476] Ran XyeorexaFormalization.GradientAxis:irArts
+warning: XyeorexaFormalization/GradientAxis.lean: imports `Mathlib.Analysis.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/GradientAxis.lean: imports `Mathlib.Analysis.Matrix.Hermitian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/GradientAxis.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18384/18476] Built XyeorexaFormalization.Dilation (4.8s)
+✔ [18386/18476] Built XyeorexaFormalization.Attainment (4.8s)
+✔ [18388/18476] Built XyeorexaFormalization.OrderContraction (4.0s)
+✔ [18390/18476] Built XyeorexaFormalization.Witness (5.1s)
+✔ [18392/18476] Built XyeorexaFormalization.EigenEvaluation (5.1s)
+✔ [18394/18476] Built XyeorexaFormalization.DoubleCapComparison (3.7s)
+✔ [18396/18476] Built XyeorexaFormalization.Gram (4.4s)
+✔ [18398/18476] Built XyeorexaFormalization.WitnessCompact (6.4s)
+✔ [18400/18476] Built XyeorexaFormalization.Transport (3.0s)
+⚠ [18402/18476] Built XyeorexaFormalization.GramLift (4.6s)
+warning: XyeorexaFormalization/GramLift.lean: imports `Mathlib.Analysis.Normed.Operator.Banach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18403/18476] Ran XyeorexaFormalization.GramLift:irArts
+warning: XyeorexaFormalization/GramLift.lean: imports `Mathlib.Analysis.Normed.Operator.Banach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18404/18476] Built XyeorexaFormalization.GramLaw (4.7s)
+⚠ [18406/18476] Built XyeorexaFormalization.BornBound (3.4s)
+warning: XyeorexaFormalization/BornBound.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18407/18476] Ran XyeorexaFormalization.BornBound:irArts
+warning: XyeorexaFormalization/BornBound.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18408/18476] Built XyeorexaFormalization.Paired (4.2s)
+✔ [18410/18476] Built XyeorexaFormalization.SharpCell (4.5s)
+✔ [18412/18476] Built XyeorexaFormalization.Spectral (4.6s)
+✔ [18414/18476] Built XyeorexaFormalization.RayOrbit (6.1s)
+✔ [18416/18476] Built XyeorexaFormalization.FiberLaw (6.3s)
+✔ [18418/18476] Built XyeorexaFormalization.Stationary (4.0s)
+⚠ [18420/18476] Built XyeorexaFormalization.ExclusionCone (4.1s)
+warning: XyeorexaFormalization/ExclusionCone.lean: imports `Mathlib.Analysis.Convex.Cone.Extension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18421/18476] Ran XyeorexaFormalization.ExclusionCone:irArts
+warning: XyeorexaFormalization/ExclusionCone.lean: imports `Mathlib.Analysis.Convex.Cone.Extension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18422/18476] Built XyeorexaFormalization.Chart (6.3s)
+warning: XyeorexaFormalization/Chart.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18423/18476] Ran XyeorexaFormalization.Chart:irArts
+warning: XyeorexaFormalization/Chart.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18424/18476] Built XyeorexaFormalization.RaySample (4.6s)
+✔ [18426/18476] Built XyeorexaFormalization.Nonconstant (4.2s)
+✔ [18428/18476] Built XyeorexaFormalization.IntegratedVariation (5.1s)
+⚠ [18430/18476] Built XyeorexaFormalization.PairOrbit (7.4s)
+warning: XyeorexaFormalization/PairOrbit.lean: imports `Mathlib.MeasureTheory.Measure.HasOuterApproxClosed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/PairOrbit.lean: imports `Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18431/18476] Ran XyeorexaFormalization.PairOrbit:irArts
+warning: XyeorexaFormalization/PairOrbit.lean: imports `Mathlib.MeasureTheory.Measure.HasOuterApproxClosed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: XyeorexaFormalization/PairOrbit.lean: imports `Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18432/18476] Built XyeorexaFormalization.Exclusion (4.2s)
+⚠ [18434/18476] Built XyeorexaFormalization.CellRepresentation (4.2s)
+warning: XyeorexaFormalization/CellRepresentation.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18435/18476] Ran XyeorexaFormalization.CellRepresentation:irArts
+warning: XyeorexaFormalization/CellRepresentation.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18436/18476] Built XyeorexaFormalization.SamplePairing (3.8s)
+✔ [18438/18476] Built XyeorexaFormalization.PairedHessian (3.5s)
+✔ [18440/18476] Built XyeorexaFormalization.Duality (3.7s)
+✔ [18442/18476] Built XyeorexaFormalization.WeightedPair (4.2s)
+✔ [18444/18476] Built XyeorexaFormalization.HaarMean (4.6s)
+✔ [18446/18476] Built XyeorexaFormalization.Theorem2 (3.3s)
+✔ [18448/18476] Built XyeorexaFormalization.TwoStepRadial (4.9s)
+✔ [18450/18476] Built XyeorexaFormalization.MovingVolumes (4.0s)
+✔ [18452/18476] Built XyeorexaFormalization.AxialContinuation (5.3s)
+✔ [18454/18476] Built XyeorexaFormalization.ExactDual (3.7s)
+✔ [18456/18476] Built XyeorexaFormalization.ContactOrder (5.7s)
+✔ [18458/18476] Built XyeorexaFormalization.Cutoff (4.0s)
+✔ [18460/18476] Built XyeorexaFormalization.FlatDirections (4.2s)
+✔ [18462/18476] Built XyeorexaFormalization.CompactSquare (3.4s)
+✔ [18464/18476] Built XyeorexaFormalization.MomentOrder (3.0s)
+✔ [18466/18476] Built XyeorexaFormalization.SecondVariation (3.5s)
+✔ [18468/18476] Built XyeorexaFormalization.DimensionThree (3.6s)
+✔ [18470/18476] Built XyeorexaFormalization.Nonvanishing (3.5s)
+✔ [18472/18476] Built XyeorexaFormalization.DoubleCap (3.1s)
+✔ [18474/18476] Built XyeorexaFormalization (3.1s)
+Build completed successfully (18476 jobs).
+lake build > ../build.log 2>&1  305.18s user 286.46s system 548% cpu 1:47.92 total
+EXIT 0

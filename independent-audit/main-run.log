@@ -1,0 +1,232 @@
+'Xyeorexa.ray_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.basis_orbit_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.twoSet_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.sphere_frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.sphere_upper_of_twoSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.cap_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.sharp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.sharp_pair_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.montina_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.montina_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.montina_of_theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.funk_compact_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.compact_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.maximum_of_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.tilt_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.sharp_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.sharp_moment_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.twoSet_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.rigidity_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Cell.full_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Cell.full_product_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Cell.normalized_endpoint_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Cell.normalized_endpoint_product_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Ellipsoid.stretch_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Ellipsoid.section_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Ellipsoid.fixed_mass_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Ellipsoid.finite_positive_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Xyeorexa.theorem2 : Xyeorexa.Theorem2
+Xyeorexa.twoSet_reduction (j : ℕ) (hk : IsCompactOperator ⇑(Xyeorexa.funk (j + 1) ∘SL Xyeorexa.funk (j + 1)))
+  (hnz : Xyeorexa.Nonvanishing (j + 1)) (hv : Xyeorexa.SecondVariation (j + 1)) : Xyeorexa.TwoSet (j + 1)
+Xyeorexa.interior_rigidity (j : ℕ) (hk : IsCompactOperator ⇑(Xyeorexa.funk (j + 1) ∘SL Xyeorexa.funk (j + 1)))
+  (hnz : Xyeorexa.Nonvanishing (j + 1)) (hv : Xyeorexa.SecondVariation (j + 1)) : Xyeorexa.Rigidity j
+Xyeorexa.full_reduction (hk : ∀ (j : ℕ), IsCompactOperator ⇑(Xyeorexa.funk (j + 1) ∘SL Xyeorexa.funk (j + 1)))
+  (hnz : ∀ (j : ℕ), Xyeorexa.Nonvanishing (j + 1)) (hv : ∀ (j : ℕ), Xyeorexa.SecondVariation (j + 1)) :
+  Xyeorexa.FullProjectiveClaim ∧ Xyeorexa.MontinaConjecture
+Xyeorexa.stationarity (n : ℕ) : Xyeorexa.Stationarity n
+Xyeorexa.montina_of_theorem3 (ht : Xyeorexa.Theorem3) : Xyeorexa.MontinaConjecture
+'Xyeorexa.Exclusion.finite_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Cell.commonMass_eq_sInf_finite_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.hermitian_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.cap_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.finite_sdp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Ellipsoid.compact_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Ellipsoid.compact_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.fixed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.finite_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Xyeorexa.finite_dual_max {d : ℕ} [NeZero d] {F : Set (Xyeorexa.Ray d)} (hf : F.Finite) (hne : F.Nonempty) :
+  IsGreatest (Xyeorexa.dualTraces F) (Xyeorexa.commonMass F)
+Xyeorexa.critical_mass_zero {n : ℕ} (z : Xyeorexa.UnitVec (n + 2)) :
+  Xyeorexa.commonMass (Xyeorexa.rayCap z (1 / (↑n + 2))) = 0
+'Xyeorexa.finite_dual_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.critical_mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.centeredPair_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.reconstruct_of_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.gen_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.explicit_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.explicit_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.explicit_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.ray_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.gram_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.gram_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.pair_quasi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.pair_zero_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.stationarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.interior_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.full_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+THEOREM 2 DEPENDENCY CHECK PASSED for 270 project declarations
+Auditing module XyeorexaFormalization.Statement
+Auditing module XyeorexaFormalization.OtherStatements
+Auditing module XyeorexaFormalization.Basic
+Auditing module XyeorexaFormalization.Rays
+Auditing module XyeorexaFormalization.FrameLaw
+Auditing module XyeorexaFormalization.Incidence
+Auditing module XyeorexaFormalization.Montina
+Auditing module XyeorexaFormalization.Bounds
+Auditing module XyeorexaFormalization.CapLaw
+Auditing module XyeorexaFormalization.Coordinates
+Auditing module XyeorexaFormalization.Diagonal
+Auditing module XyeorexaFormalization.Ellipsoid
+Auditing module XyeorexaFormalization.Caps
+Auditing module XyeorexaFormalization.CapProbability
+Auditing module XyeorexaFormalization.CellScalar
+Auditing module XyeorexaFormalization.OuterVolume
+Auditing module XyeorexaFormalization.Schur
+Auditing module XyeorexaFormalization.Witness
+Auditing module XyeorexaFormalization.WitnessCompact
+Auditing module XyeorexaFormalization.CellMass
+Auditing module XyeorexaFormalization.BornBound
+Auditing module XyeorexaFormalization.Spectral
+Auditing module XyeorexaFormalization.ExclusionCone
+Auditing module XyeorexaFormalization.Exclusion
+Auditing module XyeorexaFormalization.ClosedCaps
+Auditing module XyeorexaFormalization.SharpCell
+Auditing module XyeorexaFormalization.Duality
+Auditing module XyeorexaFormalization.CellRepresentation
+Auditing module XyeorexaFormalization.CapQuadratic
+Auditing module XyeorexaFormalization.Theorem2
+Auditing module XyeorexaFormalization.ExactDual
+Auditing module XyeorexaFormalization.FrameDual
+Auditing module XyeorexaFormalization.HermitianAlgebra
+Auditing module XyeorexaFormalization.HermitianPositive
+Auditing module XyeorexaFormalization.Generators
+Auditing module XyeorexaFormalization.Integrated
+Auditing module XyeorexaFormalization.Upstream.SphericalProjective
+Auditing module XyeorexaFormalization.Upstream.RadialChange
+Auditing module XyeorexaFormalization.Projective
+Auditing module XyeorexaFormalization.Axial
+Auditing module XyeorexaFormalization.Upstream.HilbertWeakCompactness
+Auditing module XyeorexaFormalization.Upstream.WeakIndicatorLimits
+Auditing module XyeorexaFormalization.Upstream.IncidenceRounding
+Auditing module XyeorexaFormalization.Upstream.CouplingOperator
+Auditing module XyeorexaFormalization.Upstream.CompactSelfAdjointSquare
+Auditing module XyeorexaFormalization.Optimizer
+Auditing module XyeorexaFormalization.Tilt
+Auditing module XyeorexaFormalization.Curvature
+Auditing module XyeorexaFormalization.Moment
+Auditing module XyeorexaFormalization.Upstream.CompactParametricIntegral
+Auditing module XyeorexaFormalization.AxialDerivative
+Auditing module XyeorexaFormalization.Axis
+Auditing module XyeorexaFormalization.Variation
+Auditing module XyeorexaFormalization.Dilation
+Auditing module XyeorexaFormalization.Attainment
+Auditing module XyeorexaFormalization.Gram
+Auditing module XyeorexaFormalization.Transport
+Auditing module XyeorexaFormalization.GramLift
+Auditing module XyeorexaFormalization.GramLaw
+Auditing module XyeorexaFormalization.Paired
+Auditing module XyeorexaFormalization.Stationary
+Auditing module XyeorexaFormalization.VolumeSpec
+Auditing module XyeorexaFormalization.RadialDensity
+Auditing module XyeorexaFormalization.RayOrbit
+Auditing module XyeorexaFormalization.PairOrbit
+Auditing module XyeorexaFormalization.RaySample
+Auditing module XyeorexaFormalization.SamplePairing
+Auditing module XyeorexaFormalization.WeightedPair
+Auditing module XyeorexaFormalization.TwoStepRadial
+Auditing module XyeorexaFormalization.Upstream.CompactFeatureOperator
+Auditing module XyeorexaFormalization.Upstream.ContinuousKernelOperator
+Auditing module XyeorexaFormalization.Upstream.ConstantMarginalBound
+Auditing module XyeorexaFormalization.Upstream.KernelMeasureBound
+Auditing module XyeorexaFormalization.Upstream.SignedKernelBound
+Auditing module XyeorexaFormalization.ZonalCompactness
+Auditing module XyeorexaFormalization.Cutoff
+Auditing module XyeorexaFormalization.FiberLaw
+Auditing module XyeorexaFormalization.CompactSquare
+Auditing module XyeorexaFormalization.Nonconstant
+Auditing module XyeorexaFormalization.Upstream.ProjectiveJacobian
+Auditing module XyeorexaFormalization.HermitianFlow
+Auditing module XyeorexaFormalization.RealTest
+Auditing module XyeorexaFormalization.FrameDirections
+Auditing module XyeorexaFormalization.FrameIntegrals
+Auditing module XyeorexaFormalization.SecondTest
+Auditing module XyeorexaFormalization.ObjectiveForm
+Auditing module XyeorexaFormalization.Upstream.ProjectiveArea
+Auditing module XyeorexaFormalization.Upstream.IntegratedDensity
+Auditing module XyeorexaFormalization.IntegratedVariation
+Auditing module XyeorexaFormalization.EigenEvaluation
+Auditing module XyeorexaFormalization.PairedHessian
+Auditing module XyeorexaFormalization.GradientAxis
+Auditing module XyeorexaFormalization.SecondVariation
+Auditing module XyeorexaFormalization.DoubleCapSpec
+Auditing module XyeorexaFormalization.DoubleCapComparison
+Auditing module XyeorexaFormalization.DimensionThree
+Auditing module XyeorexaFormalization.AreaModel
+Auditing module XyeorexaFormalization.Chart
+Auditing module XyeorexaFormalization.Orders
+Auditing module XyeorexaFormalization.MeanOrder
+Auditing module XyeorexaFormalization.HaarMean
+Auditing module XyeorexaFormalization.ContactOrder
+Auditing module XyeorexaFormalization.AxialContinuation
+Auditing module XyeorexaFormalization.MovingDerivatives
+Auditing module XyeorexaFormalization.MovingVolumes
+Auditing module XyeorexaFormalization.Tangent
+Auditing module XyeorexaFormalization.FlatDirections
+Auditing module XyeorexaFormalization.OrderContraction
+Auditing module XyeorexaFormalization.MomentOrder
+Auditing module XyeorexaFormalization.AnalyticArea
+Auditing module XyeorexaFormalization.Nonvanishing
+Auditing module XyeorexaFormalization.DoubleCap
+Auditing module XyeorexaFormalization
+AXIOM AUDIT PASSED for 1628 declarations in 113 modules
+'Xyeorexa.fiber_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.rho_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.funk_sq_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.twoStep_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.square_cutoff_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.square_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.incidence_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.axial_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.volume_image_derivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.contact_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.negHessian_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.grad_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.second_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.reduction_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Xyeorexa.reduction_nonvanishing (hnz : ∀ (j : ℕ), Xyeorexa.Nonvanishing (j + 1)) :
+  Xyeorexa.FullProjectiveClaim ∧ Xyeorexa.MontinaConjecture
+'Xyeorexa.double_cap_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.sphere_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.dimension_three_not_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.massFn_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Orders.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Orders.raise_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.Orders.mean_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.linearGain_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.contact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.along_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.area_not_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Xyeorexa.nonvanishing {n : ℕ} (hn : 0 < n) : Xyeorexa.Nonvanishing n
+Xyeorexa.projective_and_montina : Xyeorexa.FullProjectiveClaim ∧ Xyeorexa.MontinaConjecture
+Xyeorexa.theorem3 : Xyeorexa.Theorem3
+Xyeorexa.rigidity (j : ℕ) : Xyeorexa.Rigidity j
+Xyeorexa.montina : Xyeorexa.MontinaConjecture
+Xyeorexa.theorem3_direct : DoubleCapSpec.twoSets
+Xyeorexa.montina_original : DoubleCapSpec.sphere
+'Xyeorexa.massFn_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.tangent_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.tracelessHermitian_eq_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.HermitianAlgebra.firstMass_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.moment_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.projective_and_montina' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.montina' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.theorem3_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xyeorexa.montina_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOUBLE-CAP DEPENDENCY CHECK PASSED for 1116 project declarations
+lake env lean Main.lean  1.99s user 2.76s system 114% cpu 4.156 total

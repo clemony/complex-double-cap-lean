@@ -1,0 +1,88 @@
+def Xyeorexa.σ : (d : ℕ) → MeasureTheory.Measure (UnitVec d) :=
+fun d =>
+  have S := MeasureTheory.volume.toSphere;
+  (S Set.univ)⁻¹ • S
+def Xyeorexa.projector : {d : ℕ} → UnitVec d → Fin d → Fin d → ℂ :=
+fun {d} x i j => (↑x).ofLp i * star ((↑x).ofLp j)
+def Xyeorexa.μ : (d : ℕ) → MeasureTheory.Measure (Ray d) :=
+fun d => MeasureTheory.Measure.map ray (σ d)
+def Xyeorexa.pair : (n : ℕ) → ↥(Frame (n + 2)) → Ray (n + 2) × Ray (n + 2) :=
+fun n U => (column 0 U, column 1 U)
+def Xyeorexa.ν : (n : ℕ) → MeasureTheory.Measure (Ray (n + 2) × Ray (n + 2)) :=
+fun n => MeasureTheory.Measure.map (pair n) (haar (n + 2))
+def Xyeorexa.TwoSet : ℕ → Prop :=
+fun n =>
+  ∀ (A B : Set (Ray (n + 2))),
+    MeasureTheory.NullMeasurableSet A (μ (n + 2)) →
+      MeasureTheory.NullMeasurableSet B (μ (n + 2)) →
+        (ν n) (A ×ˢ B) = 0 → (μ (n + 2)).real A ^ (1 / (↑n + 1)) + (μ (n + 2)).real B ^ (1 / (↑n + 1)) ≤ 1
+def Xyeorexa.SharpPair : ℕ → Prop :=
+fun n =>
+  ∀ (z : UnitVec (n + 2)),
+    ∀ r ∈ Set.Icc 0 1,
+      IsOpen (rayCap z r) ∧
+        IsOpen (rayCap z (1 - r)) ∧
+          (ν n) (rayCap z r ×ˢ rayCap z (1 - r)) = 0 ∧
+            (μ (n + 2)).real (rayCap z r) = r ^ (n + 1) ∧ (μ (n + 2)).real (rayCap z (1 - r)) = (1 - r) ^ (n + 1)
+def Xyeorexa.Rigidity : ℕ → Prop :=
+fun j =>
+  ∀ (A B : Set (Ray (j + 3))),
+    MeasureTheory.NullMeasurableSet A (μ (j + 3)) →
+      MeasureTheory.NullMeasurableSet B (μ (j + 3)) →
+        (ν (j + 1)) (A ×ˢ B) = 0 →
+          (μ (j + 3)).real A ∈ Set.Ioo 0 1 →
+            (μ (j + 3)).real B ∈ Set.Ioo 0 1 →
+              (μ (j + 3)).real A ^ (1 / (↑j + 2)) + (μ (j + 3)).real B ^ (1 / (↑j + 2)) = 1 →
+                ∃ z, ∃ r ∈ Set.Ioo 0 1, A =ᵐ[μ (j + 3)] rayCap z r ∧ B =ᵐ[μ (j + 3)] rayCap z (1 - r)
+def Xyeorexa.FullProjectiveClaim : Prop :=
+Theorem3 ∧ (∀ (n : ℕ), SharpPair n) ∧ ∀ (j : ℕ), Rigidity j
+def Xyeorexa.Avoids : {d : ℕ} → Set (UnitVec d) → Prop :=
+fun {d} S => ∀ x ∈ S, ∀ y ∈ S, inner ℂ ↑x ↑y ≠ 0
+def Xyeorexa.Montina : ℕ → Prop :=
+fun k =>
+  IsGreatest {a | ∃ S, MeasureTheory.NullMeasurableSet S (σ (k + 1)) ∧ Avoids S ∧ (σ (k + 1)).real S = a} ((1 / 2) ^ k)
+def Xyeorexa.MontinaConjecture : Prop :=
+∀ (k : ℕ), Montina k
+def Xyeorexa.SphereComparison : Prop :=
+Theorem3 → MontinaConjecture
+def DoubleCapSpec.twoSets : Prop :=
+∀ (d : ℕ) (hd : 2 ≤ d) (A B : Set (Ray d)),
+  MeasureTheory.NullMeasurableSet A (μ d) →
+    MeasureTheory.NullMeasurableSet B (μ d) →
+      (haar d) {U | ray (act U (basisPoint ⟨0, ⋯⟩)) ∈ A ∧ ray (act U (basisPoint ⟨1, ⋯⟩)) ∈ B} = 0 →
+        (μ d).real A ^ (1 / (↑d - 1)) + (μ d).real B ^ (1 / (↑d - 1)) ≤ 1
+def DoubleCapSpec.sphere : Prop :=
+∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (z : UnitVec N),
+      have C := {x | 1 / 2 < ‖inner ℂ ↑z ↑x‖ ^ 2};
+      have volumes :=
+        {a | ∃ S, MeasureTheory.NullMeasurableSet S (σ N) ∧ (∀ x ∈ S, ∀ y ∈ S, inner ℂ ↑x ↑y ≠ 0) ∧ (σ N).real S = a};
+      IsOpen C ∧ (∀ x ∈ C, ∀ y ∈ C, inner ℂ ↑x ↑y ≠ 0) ∧ sSup volumes = (σ N).real C ∧ (σ N).real C = (1 / 2) ^ (N - 1)
+def Xyeorexa.isPOVM : {d k : ℕ} → (Fin k → Mat d) → Prop :=
+fun {d k} E => (∀ (i : Fin k), Matrix.PosSemidef (E i)) ∧ ∑ i, E i = 1
+def Xyeorexa.born : {d : ℕ} → Ray d → Mat d → ℝ :=
+fun {d} x E => (E * Matrix.of ↑x).trace.re
+def Xyeorexa.massValues : {d : ℕ} → Set (Ray d) → Set ℝ :=
+fun {d} S => {a | ∃ k E, isPOVM E ∧ a = ∑ i, sInf ((fun x => born x (E i)) '' S)}
+def Xyeorexa.commonMass : {d : ℕ} → Set (Ray d) → ℝ :=
+fun {d} S => sInf (massValues S)
+def Xyeorexa.finitePositive : {d : ℕ} → Set (Ray d) → Prop :=
+fun {d} S => ∀ F ⊆ S, F.Finite → F.Nonempty → 0 < commonMass F
+def Xyeorexa.radiusSq : ℕ → ℝ → ℝ :=
+fun n m => ((√(↑n + 1 - m) - √(↑n * m)) / (↑n + 1)) ^ 2
+def Xyeorexa.FixedMass : ℕ → Prop :=
+fun n =>
+  ∀ m ∈ Set.Ioc 0 1,
+    (∀ (S : Set (Ray (n + 2))), S.Nonempty → m ≤ commonMass S → (μ (n + 2)).real S ≤ radiusSq (n + 1) m ^ (n + 1)) ∧
+      ∀ (z : UnitVec (n + 2)),
+        have C := closedRayCap z (radiusSq (n + 1) m);
+        C.Nonempty ∧ commonMass C = m ∧ (μ (n + 2)).real C = radiusSq (n + 1) m ^ (n + 1)
+def Xyeorexa.FiniteEndpoint : ℕ → Prop :=
+fun n =>
+  (∀ (S : Set (Ray (n + 2))), finitePositive S → (μ (n + 2)).real S ≤ (1 / (↑n + 2)) ^ (n + 1)) ∧
+    ∀ (z : UnitVec (n + 2)),
+      have C := rayCap z (1 / (↑n + 2));
+      finitePositive C ∧ (μ (n + 2)).real C = (1 / (↑n + 2)) ^ (n + 1)
+def Xyeorexa.Theorem2 : Prop :=
+∀ (n : ℕ), FixedMass n ∧ FiniteEndpoint n
