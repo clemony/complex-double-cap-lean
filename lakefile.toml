@@ -1,0 +1,10 @@
+name = "XyeorexaFormalization"
+version = "0.1.0"
+defaultTargets = ["xyeorexaformalization"]
+
+[[lean_lib]]
+name = "XyeorexaFormalization"
+
+[[lean_exe]]
+name = "xyeorexaformalization"
+root = "Main"
