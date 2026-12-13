@@ -4,7 +4,7 @@ This project independently formalizes the geometric claims in Xyeoréxa, revisio
 
 | Question | Result in this checkpoint |
 |---|---|
-| Theorem 3, §05, p. 6 | **Open for d ≥ 3.** Proved for d = 2. Complementary cap examples, the correct incidence law, admissibility of projective deformations, stationarity and the moment bound are proved in general. [Two premises remain](PROOF_STATUS.md#premises-of-full_reduction) for the inequality and interior rigidity. |
+| Theorem 3, §05, p. 6 | **Open for d ≥ 3.** Proved for d = 2. Complementary cap examples, the correct incidence law, admissibility of projective deformations, stationarity and the moment bound are proved in general. [One premise remains](PROOF_STATUS.md#premises-of-full_reduction) for the inequality and interior rigidity. |
 | [Montina, Conjecture 2 and (3), p. 2](https://arxiv.org/pdf/1110.5944v2#page=2) | The implication from Theorem 3 to the original sphere maximum is proved. The maximum is unconditionally proved in dimensions one and two. Attainment of the proposed value is proved in every dimension. |
 | Theorem 2, §§03–04, pp. 4–5 | **Proved for every d ≥ 2.** Both the fixed-mass bound and finite-subset endpoint include attainment. The critical open cap has zero common mass over the whole cap. The outer-measure estimates allow arbitrary sets. No open premise from Theorem 3 occurs in the proof. |
 
@@ -50,6 +50,6 @@ The [Phase I verification record](verification/verified.log) includes the comman
 
 * [Theorem2.lean](XyeorexaFormalization/Theorem2.lean) closes the geometric bound. Start with `Xyeorexa.theorem2 : Xyeorexa.Theorem2`. [ExactDual.lean](XyeorexaFormalization/ExactDual.lean) also proves the exact finite dual maximum and the zero-mass endpoint distinction.
 * [Stationary.lean](XyeorexaFormalization/Stationary.lean) closes the first-order condition and states `full_reduction` with its three premises. [Variation.lean](XyeorexaFormalization/Variation.lean) spells out the local hypotheses. [CapProbability.lean](XyeorexaFormalization/CapProbability.lean) proves the exact cap law. [Attainment.lean](XyeorexaFormalization/Attainment.lean) derives sharp pairs and the sphere implication.
-* [Integrated.lean](XyeorexaFormalization/Integrated.lean) proves equation (1) for the stated gradient and Hessian integrals using a concrete weighted family. Identifying the second integral with the full second derivative remains open.
+* [Integrated.lean](XyeorexaFormalization/Integrated.lean) proves equation (1) for the stated gradient and Hessian integrals using a concrete weighted family. [SecondVariation.lean](XyeorexaFormalization/SecondVariation.lean) combines the full negative Hessian test with the gradient eigenvector calculation.
 
 Adaptations from the real-sphere formalization LeanShadow have [source hashes, licensing and change notes](third_party/LeanShadow/README.md). No manuscript verification programs or external theorem certificates are used by the proofs. The project addresses the stated geometry and its implication for Montina. It does not attempt a Lean verification of the later communication protocols.

@@ -6,3 +6,4 @@ import XyeorexaFormalization.Stationary
 import XyeorexaFormalization.VolumeSpec
 import XyeorexaFormalization.CompactSquare
 import XyeorexaFormalization.Nonconstant
+import XyeorexaFormalization.SecondVariation

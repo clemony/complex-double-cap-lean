@@ -27,9 +27,11 @@ Statement + OtherStatements + Basic
    └─ Tilt + Curvature → strict comparison and equality algebra
 
 HermitianAlgebra + FrameDual + HermitianPositive → Generators → Integrated
-   └─ checked algebra for (1), intended input to the still-open second variation
+   └─ FrameIntegrals + ObjectiveForm → contracted negative Hessian
+HermitianFlow + IntegratedVariation → PairedHessian → contact_psd
+GradientAxis + EigenEvaluation + stationarity + contact_psd → second_variation
 
-maximizer + nonzero moment ? + second variation ? + moment bound + strict tilt
+maximizer + nonzero moment ? + second variation + moment bound + strict tilt
    → twoSet_reduction → TwoSet above dimension two, conditionally
    + stationarity + moment saturation → interior_rigidity, conditionally
    + dimension two + cap examples + sphere comparison → full_reduction
@@ -37,7 +39,7 @@ maximizer + nonzero moment ? + second variation ? + moment bound + strict tilt
 
 The comparison uses F on real-valued L² functions. The underlying space and all orthogonality tests are complex. The off-diagonal law is singular with respect to the product of the marginals. Its realization via the orthogonal component of a second independent sphere point does not discard the incidence condition. The latter is imposed **after** Gram–Schmidt. This distinction is needed for both the operator and the paired change of measure.
 
-The two logical entry points for conditional statements are [Attainment.lean](XyeorexaFormalization/Attainment.lean) and [Stationary.lean](XyeorexaFormalization/Stationary.lean). The older `rigidity_reduction` takes an explicit stationarity hypothesis. The later `interior_rigidity` supplies its proof. Both the inequality and the rigidity conclusion now use the same two open premises after applying square_compact. The upper bound on the original sphere requires only the two-set inequality once the quotient and cap work are in place.
+The two logical entry points for conditional statements are [Attainment.lean](XyeorexaFormalization/Attainment.lean) and [Stationary.lean](XyeorexaFormalization/Stationary.lean). The older `rigidity_reduction` takes an explicit stationarity hypothesis. The later `interior_rigidity` supplies its proof. Both the inequality and the rigidity conclusion now use the same open premise after applying square_compact and second_variation. The upper bound on the original sphere requires only the two-set inequality once the quotient and cap work are in place.
 
 ## Geometric volume
 

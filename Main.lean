@@ -131,3 +131,11 @@ run_cmd do
 #print axioms Xyeorexa.square_compact
 #print axioms Xyeorexa.incidence_compact
 #print axioms Xyeorexa.axial_nonconstant
+#print axioms Xyeorexa.HermitianAlgebra.volume_image_derivs
+#print axioms Xyeorexa.HermitianAlgebra.contact_psd
+#print axioms Xyeorexa.HermitianAlgebra.negHessian_contract
+#print axioms Xyeorexa.HermitianAlgebra.grad_axis
+#print axioms Xyeorexa.HermitianAlgebra.evaluation
+#print axioms Xyeorexa.second_variation
+#print axioms Xyeorexa.reduction_nonvanishing
+#check Xyeorexa.reduction_nonvanishing
