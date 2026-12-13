@@ -6,6 +6,8 @@ This package isolates the volume theorem in Xyeoréxa v1.2, printed pp. 4–5, w
 
 ## Reproduce
 
+In the standalone archive, check the included files with `shasum -a 256 -c SHA256SUMS` from its root. In the full project, use `python3 scripts/check_release.py` instead.
+
 Use Python 3 and elan with Git and Internet access to fetch pinned dependencies on the first run. From this directory run
 
 ```sh
@@ -29,3 +31,7 @@ For positive mass threshold m ≤ 1, the sharp outer measure is the (d−1)-st p
 [Theorem2.lean](XyeorexaFormalization/Theorem2.lean) assembles the proof from positive-functional extension, Hermitian representation, normalized compact intersections, the ellipsoid volume calculation and the sharp cap test. [ExactDual.lean](XyeorexaFormalization/ExactDual.lean) checks the finite dual optimum and the critical zero-mass example. Source attribution is in [third_party/LeanShadow](third_party/LeanShadow/README.md).
 
 The Lean audit permits only `propext` for propositional extensionality, `Classical.choice` for classical existence arguments, and `Quot.sound` for quotients. The bundled `leanchecker` replays individual project modules with imported dependencies. The separate [Nanoda run](verification/volume-nanoda.log) checks the exported dependency closure of five results using a Rust kernel and the same axiom allowlist. Exports remain under `.lake/replay/`. The toolchain, the compiled dependency cache and the accuracy of the human transcription still require trust or independent inspection. Logs alone do not certify the source.
+
+## Citation and license
+
+[CITATION.cff](CITATION.cff) identifies the parent project. Specify the standalone checkpoint `272e6c99011414afba5b53dc0130de1ee046816e` and the distribution revision used. See [LICENSE](LICENSE), [NOTICE](NOTICE) and the [license scope](LICENSING.md).

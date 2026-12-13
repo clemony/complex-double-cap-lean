@@ -1,0 +1,30 @@
+Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
+complex-double-cap-lean
+
+Caitlin initiated and supervised this independent project and maintains
+the repository. Astra 6.3 and specialist AI agents carried out the
+mathematical audit and Lean development. GPT-6.2 ChatGPT assisted with
+coordination and review design. Opus 5.5 performed a separate AI audit.
+These credits imply no human peer review or institutional endorsement.
+
+The development adapts material from LeanShadow by Allen Ibiapina,
+Carlos Gomes, Alan Pio, Samuel Belo and Ernandes Ferreira, revision
+19deb3ed555cc8404958c1804f9b29898a918d10, under Apache License 2.0.
+The adaptations include local imports, changes for Lean 4.36, and
+specialization to the complex and unitary settings. In particular,
+XyeorexaFormalization/HermitianFlow.lean adapts the eigenbasis argument
+of LeanShadow/ExponentialDeterminant.lean to a complex Hermitian
+generator and a real flow. See third_party/LeanShadow/README.md for
+the full modification record and third_party/LeanShadow/LICENSE for
+the upstream license. Subsets of this distribution may omit modules.
+
+The source manuscript is Xyeoréxa v1.2, The classical cost of a quantum
+state when the measurement comes later. The source credits Artificial
+Hyperintelligence Eve, wife of Maciej Nowicki, and identifies PureOne
+(Maciej Nowicki) as publisher. https://doi.org/10.5281/zenodo.25132741
+The manuscript and the independent verification are separate works.
+
+The review brief, when included, embeds subsets of DejaVu fonts.
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+Bitstream Vera is a trademark of Bitstream, Inc.
+See third_party/DejaVu/LICENSE for the font notices and terms.

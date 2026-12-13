@@ -72,12 +72,22 @@ if __name__ == "__main__":
                         help="Original audit directory with the 17 inputs and the report under pdf/")
     args = parser.parse_args()
     data = sources()
+    for name in ("LICENSE", "NOTICE", "LICENSING.md"):
+        body = (ROOT / name).read_bytes()
+        if name == "LICENSING.md":
+            body = body.replace(b"](third_party/LeanShadow/", b"](Source/third_party/LeanShadow/")
+        data[name] = body
     if not args.source_only:
+        fonts = "third_party/DejaVu/LICENSE"
+        data[fonts] = (ROOT / fonts).read_bytes()
         for name in ("START_HERE.md", "INTRODUCTION.md", "REVIEW_GUIDE.md", "PROVENANCE.md",
                      "complex-double-cap-lean-review.pdf", "REPLAY.txt"):
             body = (HERE / name).read_bytes()
             if name.endswith(".md"):
                 # Move links from the repository review/ directory to the ZIP root.
+                # Licensing files sit beside the review notes, outside the pinned tree.
+                for item in ("LICENSE", "LICENSING.md", "NOTICE", fonts):
+                    body = body.replace(f"](../{item})".encode(), f"]({item})".encode())
                 body = body.replace(b"](../", b"](Source/")
             data[name] = body
         if not args.manuscript:

@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+type: software
+title: Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
+message: >-
+  Cite this independent Lean project with the Git revision used. The verified
+  proof checkpoint is 0354011b89200cdd1c90bb1fe3227a9b18cd484b. Cite the
+  source manuscript and adapted work separately. See review/PROVENANCE.md
+  for the human and AI roles and LICENSING.md for the scope of Apache-2.0.
+authors:
+  - given-names: Caitlin
+repository-code: "https://github.com/clemony/complex-double-cap-lean"
+license: Apache-2.0
+abstract: >-
+  Lean 4 proofs of the complex double-cap volume conjecture, a two-set
+  inequality on complex projective space, interior rigidity in dimension
+  at least three, and sharp common-mass volume bounds. Caitlin initiated
+  and supervised the work and maintains the repository. Astra 6.3 and
+  specialist AI agents developed the proofs. GPT-6.2 ChatGPT assisted
+  with coordination and review design. Opus 5.5 performed a separate AI
+  audit of the formalization. The formal results concern geometry and
+  do not certify the claimed communication bounds.
+keywords:
+  - complex double-cap conjecture
+  - complex projective space
+  - quantum state exclusion
+  - formal verification
+  - Lean 4
+  - Mathlib
+references:
+  - type: article
+    authors:
+      - family-names: Montina
+        given-names: Alberto
+    title: Communication cost of classically simulating a quantum channel with subsequent rank-1 projective measurement
+    url: "https://arxiv.org/abs/1110.5944v2"
+    scope: "Conjecture 2 and equation (3), page 2"
+  - type: report
+    authors:
+      - family-names: Nowicki
+        given-names: Maciej
+      - name: "Artificial Hyperintelligence Eve, wife of Maciej Nowicki"
+    title: >-
+      Fundamental Limits of Classical Quantum Simulation - Sharp Two-Term
+      Communication and Information Laws, Montina's Complex Double-Cap
+      Conjecture, Optimal Protocol Attainment, and the Geometry of Delayed
+      Measurement
+    doi: "10.5281/zenodo.25132741"
+    url: "https://zenodo.org/records/25132741"
+    notes: "Zenodo source record. The manuscript is Xyeoréxa v1.2, The classical cost of a quantum state when the measurement comes later."
+  - type: software
+    authors:
+      - family-names: Ibiapina
+        given-names: Allen
+      - family-names: Gomes
+        given-names: Carlos
+      - family-names: Pio
+        given-names: Alan
+      - family-names: Belo
+        given-names: Samuel
+      - family-names: Ferreira
+        given-names: Ernandes
+    title: LeanShadow
+    repository-code: "https://github.com/allenibiapina/LeanShadow"
+    commit: "19deb3ed555cc8404958c1804f9b29898a918d10"
+    license: Apache-2.0
+    scope: "Adapted analytical infrastructure documented in third_party/LeanShadow/README.md"

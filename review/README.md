@@ -1,32 +1,28 @@
-# Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
+# Independent expert review materials
 
-## Independent expert review materials
+The [three-page brief](complex-double-cap-lean-review.pdf) combines the [technical introduction](INTRODUCTION.md) and the [specialist guide](REVIEW_GUIDE.md). The [reading instructions](START_HERE.md) describe the layout in the private packet. The [provenance record](PROVENANCE.md) distinguishes the source manuscript, AI contributions, human oversight and limits of the audits.
 
-Prepared 13 December 2026. The [three-page PDF](complex-double-cap-lean-review.pdf) combines the [introduction](INTRODUCTION.md) and the [specialist guide](REVIEW_GUIDE.md). The [entry point](START_HERE.md) describes the layout inside the distribution ZIP. The [attribution record](PROVENANCE.md) distinguishes authorship of the research from review, implementation and coordination.
+## Private review packet
 
-## Distribution check
+The packet is a separate distribution for invited criticism. Its extra contents have distinct licensing considerations. [Release notes](../RELEASE.md) distinguish the package revisions. The repository itself includes neither the source manuscript nor the original informal report.
 
-The purpose-built archive is `complex-double-cap-lean-review.zip`. Its SHA-256 is `f72743a5ecb761e23e3a6714d07bfbb951547d8650d6888446672a81a5402350`. It is prepared for privately invited criticism. No publication, external contact or change to repository visibility was part of this preparation.
-
-| Item | Finding |
+| Check | Result for the licensing revision of the packet |
 |---|---|
-| Proof identity | All 145 files at `0354011b89200cdd1c90bb1fe3227a9b18cd484b` match their extracted counterparts. The supplemental audit comes from `f77a80e7539b72e5f5222e774f5871e8af8cb44b`. Its isolated comparisons do not enter the original library. |
-| Review archive | Two builds produced identical bytes. The outer manifest covers 191 files. The two inner inventories cover 144 proof files and 17 historical audit inputs. The original 16-page informal report was checked separately against its initial archive. |
-| Fresh test | All 166 files under `Source/` match the input archive used for the clean rebuild. All nine dependency revisions matched the lock and showed no tracked changes. See [selected output](REPLAY.txt). The short comparator command was tested separately and reproduced the archived output. |
-| Limits | This run used cached dependencies on Apple Silicon. The prior Opus report describes a separate from-source dependency build and a full Lean replay. No new cross-platform or clean-network installation test was performed. |
-| Navigation | The distribution’s 339 relative Markdown file targets were checked, including source line anchors where specified. The original informal README refers to a prior output path. Use `audit/pdf/Xyeorexa-audit.pdf` in the ZIP. |
-| Privacy | The private repository URL in two Opus reports is withheld only in distribution copies. The Git history, working directories, account paths, compiled products, local package checkouts, outreach drafts and contact list are excluded. The package retains the steward’s first name, requested AI disclosures, public attribution and platform versions used for verification. The public PDF keeps its embedded content credentials. A pattern scan and inspection of PDF metadata and links found no further private contact or machine identifiers. These checks are not a guarantee against reidentification. |
-| Licensing | The unchanged reference PDF has its own Zenodo license. Adapted code retains its Apache 2.0 notices. The repository has no project-wide license for its original materials. No new terms are assigned. Choose terms and review third-party obligations before a public release. |
+| Identity | `complex-double-cap-lean-review.zip`, SHA-256 `142d4f4dd45f5c4dd4922ad9687b230c1a4dbf10f4c453f203dc9466b7d9dc6d`. Two builds matched on the preparation host. |
+| Proof tree | All 145 files at `0354011b89200cdd1c90bb1fe3227a9b18cd484b` match their extracted counterparts. The 21 supplemental files come from `f77a80e7539b72e5f5222e774f5871e8af8cb44b`. Two copies of the Opus reports omit a private URL. No supplemental files enter the library. |
+| Inventories | The outer manifest covers 195 other files. Inner inventories cover 144 original project files and 17 historical audit inputs. The packager separately verifies the 16-page report and the unmodified reference PDF. |
+| Navigation | All 349 relative Markdown links in the extracted packet resolve, including 181 line anchors and nine headings. The earlier informal README mentions an old output path in prose. Use `audit/pdf/Xyeorexa-audit.pdf` inside the packet. |
+| Evidence | [Selected output](REPLAY.txt) records the clean project rebuild with cached dependencies. The 166 files under `Source/` have the same bytes as that packet. The [release record](../RELEASE.md) describes the additional checks. |
+| Scope | The archive omits Git history, working directories, dependency caches, compiled products and private correspondence. The steward’s first name, AI credits, public source attributions, reference PDF metadata and verification platforms remain. Consult the [license boundaries](../LICENSING.md) before any redistribution. |
 
-The ZIP preserves the historical proof inventories. The current repository manifest reflects the new title and volume packaging. The files under `Source/`, `Reference/` and `audit/` match the earlier packet byte for byte. [SHA256SUMS](SHA256SUMS) in this directory covers the added materials and uses paths relative to the repository root.
+## Rebuild locally
 
-## Rebuild the distribution locally
-
-Run from a checkout containing both commits above. The publisher’s [Zenodo copy](https://zenodo.org/records/25132741/files/Xyeorexa.pdf) is separate from the 35-page PDF originally supplied for review. The archived audit directory is a sibling of the repository. The packaging script uses the standard library, verifies the source digests and requires an unused ZIP output name. It draws inputs from an explicit list.
+To check the **repository** review files, run `shasum -a 256 -c review/SHA256SUMS` from the repository root. Its entries use repository-relative paths. To reproduce the **private packet**, use a Git checkout containing both commits, the exact [Zenodo PDF](https://zenodo.org/records/25132741/files/Xyeorexa.pdf), and the separate historical audit directory. A repository-only checkout can reproduce the formal results without those external inputs.
 
 ```sh
-shasum -a 256 -c review/SHA256SUMS
 python3 review/package.py review-copy.zip --manuscript path/to/Zenodo-Xyeorexa.pdf --audit ../audit
 ```
 
-To recreate the typeset brief after editing the Markdown, use `python3 review/render.py path/to/dejavu-fonts` with ReportLab 4.4.9 and the DejaVu Serif, Sans and Sans Mono TTF families. The prebuilt PDF suffices for packaging. Local release outputs live outside Git under `../output/`. The professional contact research and unsent drafts remain outside Git under `../outreach-private/`.
+The script uses the standard library and requires an unused output filename. The `--source-only` option builds a smaller historical source packet without the external inputs or reviewer brief. In the full packet, paths to the proof files are adjusted for the `Source/` prefix. All files use fixed archive metadata. ZIP compression can vary across implementations, so compare the included file hashes as well.
+
+To regenerate the typeset brief, run `python3 review/render.py path/to/dejavu-fonts` with ReportLab 4.4.9 and DejaVu 2.37 Serif, Sans and Sans Mono TTFs. The [font license](../third_party/DejaVu/LICENSE) accompanies the prebuilt brief.
