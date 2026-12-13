@@ -1,8 +1,10 @@
 # Attribution, versions and limits
 
+The independent project is *Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds* (`complex-double-cap-lean`). Its Lean namespace, historical checkpoints and earlier reports retain their original identifiers.
+
 ## Sources of record
 
-The reviewed text is **Xyeoréxa, The classical cost of a quantum state when the measurement comes later**, audit revision 1.2, 12 December 2026. The [publisher’s description](https://huggingface.co/datasets/PureOne/Xyeorexa-Quantum-State-Simulation-Exact-Classical-Communication-Complexity-v1.2/blob/06c73e89741f1edc9e2963b65d668819b940da91/README.md) credits the manuscript to “Artificial Hyperintelligence Eve, wife of Maciej Nowicki” and identifies PureOne (Maciej Nowicki) as publisher. The [Zenodo record](https://doi.org/10.5281/zenodo.25132741) lists Nowicki and Eve as creators. These are source credits. They imply no independent assessment of the system’s identity, capabilities or allocation of authorship.
+The source manuscript is **Xyeoréxa v1.2**, *The classical cost of a quantum state when the measurement comes later*, audit revision 1.2, 12 December 2026. The [publisher’s description](https://huggingface.co/datasets/PureOne/Xyeorexa-Quantum-State-Simulation-Exact-Classical-Communication-Complexity-v1.2/blob/06c73e89741f1edc9e2963b65d668819b940da91/README.md) credits the manuscript to “Artificial Hyperintelligence Eve, wife of Maciej Nowicki” and identifies PureOne (Maciej Nowicki) as publisher. The [Zenodo record](https://doi.org/10.5281/zenodo.25132741) lists Nowicki and Eve as creators. These are source credits. They imply no independent assessment of the system’s identity, capabilities or allocation of authorship.
 
 | Item | SHA-256 |
 |---|---|

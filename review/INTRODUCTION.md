@@ -1,6 +1,6 @@
-# Complex orthogonality and state exclusion
+# Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
 
-The [Xyeoréxa draft](https://doi.org/10.5281/zenodo.25132741) (revision 1.2, 12 December 2026) asks how many classical bits suffice to sample one outcome of a finite measurement chosen after a quantum state is encoded. Two geometric bounds enter its proposed answer. The Lean project proves the geometric statements below. The cost asymptotics, protocols and numerical programs remain outside its proof.
+The [Xyeoréxa v1.2 manuscript](https://doi.org/10.5281/zenodo.25132741) (12 December 2026) asks how many classical bits suffice to sample one outcome of a finite measurement chosen after a quantum state is encoded. Two geometric bounds enter its proposed answer. The Lean project proves the geometric statements below. The cost asymptotics, protocols and numerical programs remain outside its proof.
 
 The manuscript credits “Artificial Hyperintelligence Eve, wife of Maciej Nowicki”. Maciej Nowicki published the AI-generated draft as PureOne. Caitlin initiated and oversaw this separate verification project. Its [provenance record](PROVENANCE.md) distinguishes the manuscript, AI-assisted proof development and subsequent audit.
 

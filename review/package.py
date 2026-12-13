@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 PROOF = "0354011b89200cdd1c90bb1fe3227a9b18cd484b"
 AUDIT = "f77a80e7539b72e5f5222e774f5871e8af8cb44b"
-TOP = "Xyeorexa-review/"
+TOP = "complex-double-cap-lean/"
 
 
 def snapshot(rev, *paths):
@@ -46,7 +46,7 @@ def sources():
 
 def write_zip(data, path):
     forbidden = re.compile(rb"(?i)(/users/|/home/|/private/var/|github_pat_|ghp_[a-z0-9]{32}|"
-                           rb"BEGIN [A-Z ]*PRIVATE KEY|github\.com/[^/\s]+/XyeorexaFormalization\b)")
+                           rb"BEGIN [A-Z ]*PRIVATE KEY|github\.com/[^/\s]+/(?:XyeorexaFormalization|complex-double-cap-lean)\b)")
     if any(forbidden.search(body) for body in data.values()):
         raise ValueError("Review archive contents before distribution")
     data["SHA256SUMS"] = inventory(data)
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     data = sources()
     if not args.source_only:
         for name in ("START_HERE.md", "INTRODUCTION.md", "REVIEW_GUIDE.md", "PROVENANCE.md",
-                     "Xyeorexa-review.pdf", "REPLAY.txt"):
+                     "complex-double-cap-lean-review.pdf", "REPLAY.txt"):
             body = (HERE / name).read_bytes()
             if name.endswith(".md"):
                 # Move links from the repository review/ directory to the ZIP root.

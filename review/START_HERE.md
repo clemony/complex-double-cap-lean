@@ -1,10 +1,12 @@
-# Xyeoréxa · Independent review packet
+# Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
 
-**Review question.** Do the Lean theorems capture the geometric statements on printed pp. 4–8 of Xyeoréxa 1.2 and [Montina’s Conjecture 2, p. 2](https://arxiv.org/pdf/1110.5944v2#page=2)? A counterexample to the intended interpretation, missing hypothesis or earlier reference is welcome. The communication theorems have no formal certification here.
+Independent review packet for `complex-double-cap-lean`. The source directory preserves the original proof checkpoint, including its historical README, module names and declaration names.
+
+**Review question.** Do the Lean theorems capture the geometric statements on printed pp. 4–8 of Xyeoréxa v1.2 and [Montina’s Conjecture 2, p. 2](https://arxiv.org/pdf/1110.5944v2#page=2)? A counterexample to the intended interpretation, missing hypothesis or earlier reference is welcome. The communication theorems have no formal certification here.
 
 ## First reading without installing Lean
 
-1. Open the [three-page brief](Xyeorexa-review.pdf). The first two pages give the [technical introduction](INTRODUCTION.md). Page 3 is the [specialist guide](REVIEW_GUIDE.md), also available here with links to source lines.
+1. Open the [three-page brief](complex-double-cap-lean-review.pdf). The first two pages give the [technical introduction](INTRODUCTION.md). Page 3 is the [specialist guide](REVIEW_GUIDE.md), also available here with links to source lines.
 2. In the ZIP, compare `Reference/Xyeorexa.pdf` with the short [sphere and incidence statements](../XyeorexaFormalization/DoubleCapSpec.lean) or the [volume targets](../XyeorexaFormalization/VolumeSpec.lean). [Comparator output](../independent-audit/comparator-run.log) and [exported terms](../independent-audit/nanoda/nanoda-audit.log) are readable without a toolchain.
 3. Record any discrepancy before consulting the [statement comparison](../STATEMENTS.md), [proof decisions](../DECISIONS.md), [audit notes](../independent-audit/README.md) or [attribution and limits](PROVENANCE.md). The original informal report in `audit/pdf/Xyeorexa-audit.pdf` predates the Lean work.
 
@@ -18,7 +20,7 @@ The library uses Lean `v4.36.0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd8
 
 ## Reproduce from the extracted ZIP
 
-Run the following in `Xyeorexa-review/` in a POSIX shell. On systems with GNU coreutils, `sha256sum -c` also works. The outer inventory covers every file except itself. The two inner checks cover the original proof and 17 informal audit inputs respectively. The outer inventory also covers the original 16-page report. Checksums detect changes relative to the supplied inventories.
+Run the following in `complex-double-cap-lean/` in a POSIX shell. On systems with GNU coreutils, `sha256sum -c` also works. The outer inventory covers every file except itself. The two inner checks cover the original proof and 17 informal audit inputs respectively. The outer inventory also covers the original 16-page report. Checksums detect changes relative to the supplied inventories.
 
 ```sh
 shasum -a 256 -c SHA256SUMS

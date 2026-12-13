@@ -32,8 +32,9 @@ ink = "#162E3E"
 teal = "#006863"
 quiet = "#475F6A"
 rule = "#9EB4B7"
-c = Canvas(str(doc / "Xyeorexa-review.pdf"), pagesize=A4, invariant=1, pageCompression=1)
-c.setTitle("Xyeoréxa | Complex orthogonality and state exclusion")
+c = Canvas(str(doc / "complex-double-cap-lean-review.pdf"), pagesize=A4, invariant=1, pageCompression=1)
+project_title = (doc / "INTRODUCTION.md").read_text().splitlines()[0].removeprefix("# ")
+c.setTitle(project_title)
 c.setAuthor("Independent review project")
 c.setSubject("Technical introduction and specialist reading guide for proof revision 0354011")
 c.setCreator("Independent review project")
@@ -97,13 +98,15 @@ def draw_page(i, chunk, settings):
     title = chunk.splitlines()[0].removeprefix("# ")
     c.bookmarkPage(f"page{i}")
     c.addOutlineEntry(title, f"page{i}", level=0)
-    label(L,H-38,"XYEORÉXA   /   INDEPENDENT REVIEW", "Label",8.5,teal)
+    label(L,H-38,"COMPLEX-DOUBLE-CAP-LEAN   /   INDEPENDENT REVIEW", "Label",8.5,teal)
     label(R,H-38,["TECHNICAL INTRODUCTION    /    1 OF 2","TECHNICAL INTRODUCTION    /    2 OF 2",
                  "SPECIALIST GUIDE"][i-1], "Sans",8.3,quiet,True)
     line(H-48)
-    size = min(23.3, width / pdfmetrics.stringWidth(title, "Text", 1))
-    label(L,H-84,title,"Text",size,ink)
-    y = H-100
+    lines = title.replace("Double-Cap Conjecture", "Double-Cap\nConjecture").splitlines()
+    size = min(23.3, width / max(pdfmetrics.stringWidth(s, "Text", 1) for s in lines))
+    for row, part in enumerate(lines):
+        label(L, H-84-25*row, part, "Text", size, ink)
+    y = H-100-25*(len(lines)-1)
     for j, row in enumerate(body(chunk, *settings)):
         if len(row)==2:
             s, section_gap = row

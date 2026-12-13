@@ -1,6 +1,10 @@
-# Xyeoréxa in Lean 4
+# Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
 
-This is an independent formalization of the two geometric theorems in Xyeoréxa 1.2 and their implications for [Montina’s Conjecture 2, p. 2](https://arxiv.org/pdf/1110.5944v2#page=2). The [statement review](STATEMENTS.md) identifies the reference PDF by SHA-256. The page numbers here are printed page numbers. For the relevant sections, subtract one to find the corresponding PDF page.
+This independent Lean 4 project formalizes [Montina’s Conjecture 2](https://arxiv.org/pdf/1110.5944v2#page=2), a stronger two-set inequality on complex projective space and sharp volume bounds for quantum state exclusion.
+
+**Start with the [technical introduction and specialist guide](review/complex-double-cap-lean-review.pdf)** or the [instructions for independent review](review/START_HERE.md). The source manuscript is [*Xyeoréxa v1.2*](https://doi.org/10.5281/zenodo.25132741), *The classical cost of a quantum state when the measurement comes later*. The [provenance record](review/PROVENANCE.md) distinguishes the manuscript’s contributors from the verification team and discloses the use of AI. The [statement review](STATEMENTS.md) identifies the supplied PDF. Citations use printed pages.
+
+The repository is `complex-double-cap-lean`. The historical Lean library `XyeorexaFormalization` and namespace `Xyeorexa` retain their names so the checked imports and declaration references remain stable.
 
 | Claim | Formal result |
 |---|---|
@@ -73,7 +77,7 @@ python3 -u scripts/verify.py --volume --replay --jobs 2
 python3 -u scripts/nanoda.py --volume
 ```
 
-To build a separate source archive, run `python3 scripts/package_volume.py Xyeorexa-Volume.zip` with an unused output filename. It verifies all 35 recorded inputs against the [standalone log](verification/volume.log) and includes just the 30 required library modules. The [volume export check](verification/volume-nanoda.log) covers the theorem, both parts, exact finite duality and the zero-mass endpoint distinction.
+To build a separate source archive, run `python3 scripts/package_volume.py complex-double-cap-lean-volume.zip` with an unused output filename. It verifies all 35 recorded inputs against the [standalone log](verification/volume.log) and includes just the 30 required library modules. The [volume export check](verification/volume-nanoda.log) covers the theorem, both parts, exact finite duality and the zero-mass endpoint distinction.
 
 ## Scope
 

@@ -29,5 +29,5 @@ imports = [line for line in files["Volume.lean"].decode().splitlines()
 files["XyeorexaFormalization.lean"] = ("\n".join(imports) + "\n").encode()
 with ZipFile(sys.argv[1], "x", compression=ZIP_DEFLATED) as archive:
     for name in sorted(files):
-        archive.writestr("Xyeorexa-Volume/" + name, files[name])
+        archive.writestr("complex-double-cap-lean-volume/" + name, files[name])
 print(f"Packaged {len(files)} files in {sys.argv[1]}")

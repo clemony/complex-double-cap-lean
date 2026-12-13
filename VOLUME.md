@@ -1,6 +1,8 @@
-# Independent Theorem 2 review
+# Sharp Geometric Volume Bounds
 
-This package isolates the volume theorem in Xyeoréxa 1.2, printed pp. 4–5, with the finite-measurement convention on p. 3. The reference PDF has SHA-256 `63c2b049583e0feeb4f28f923ef572e62544e4d91d5b093cce640236e2e0b5e0`. The 30 library modules and the driver, build metadata and verification script are pinned by [verification/volume.log](verification/volume.log) from the `theorem2-standalone` milestone. No optimization over avoiding pairs, second-variation argument or compactness of the incidence operator is needed.
+Standalone Theorem 2 review from *Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds*.
+
+This package isolates the volume theorem in Xyeoréxa v1.2, printed pp. 4–5, with the finite-measurement convention on p. 3. The reference PDF has SHA-256 `63c2b049583e0feeb4f28f923ef572e62544e4d91d5b093cce640236e2e0b5e0`. The 30 library modules and the driver, build metadata and verification script are pinned by [verification/volume.log](verification/volume.log) from the `theorem2-standalone` milestone. No optimization over avoiding pairs, second-variation argument or compactness of the incidence operator is needed.
 
 ## Reproduce
 

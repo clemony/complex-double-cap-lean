@@ -1,10 +1,12 @@
-# Independent expert review materials
+# Formal Verification of the Complex Double-Cap Conjecture and Sharp Geometric Volume Bounds
 
-Prepared 13 December 2026. The [three-page PDF](Xyeorexa-review.pdf) combines the [introduction](INTRODUCTION.md) and the [specialist guide](REVIEW_GUIDE.md). The [entry point](START_HERE.md) describes the layout inside the distribution ZIP. The [attribution record](PROVENANCE.md) distinguishes authorship of the research from review, implementation and coordination.
+## Independent expert review materials
+
+Prepared 13 December 2026. The [three-page PDF](complex-double-cap-lean-review.pdf) combines the [introduction](INTRODUCTION.md) and the [specialist guide](REVIEW_GUIDE.md). The [entry point](START_HERE.md) describes the layout inside the distribution ZIP. The [attribution record](PROVENANCE.md) distinguishes authorship of the research from review, implementation and coordination.
 
 ## Distribution check
 
-The purpose-built archive is `Xyeorexa-Expert-Review.zip`. Its SHA-256 is `4ef42ccfafbbd3181f3468fda1da96b3bec94ab9ba08145cc8cd77b69e968405`. It is prepared for privately invited criticism. No publication, external contact or change to repository visibility was part of this preparation.
+The purpose-built archive is `complex-double-cap-lean-review.zip`. Its SHA-256 is `f72743a5ecb761e23e3a6714d07bfbb951547d8650d6888446672a81a5402350`. It is prepared for privately invited criticism. No publication, external contact or change to repository visibility was part of this preparation.
 
 | Item | Finding |
 |---|---|
@@ -16,7 +18,7 @@ The purpose-built archive is `Xyeorexa-Expert-Review.zip`. Its SHA-256 is `4ef42
 | Privacy | The private repository URL in two Opus reports is withheld only in distribution copies. The Git history, working directories, account paths, compiled products, local package checkouts, outreach drafts and contact list are excluded. The package retains the steward’s first name, requested AI disclosures, public attribution and platform versions used for verification. The public PDF keeps its embedded content credentials. A pattern scan and inspection of PDF metadata and links found no further private contact or machine identifiers. These checks are not a guarantee against reidentification. |
 | Licensing | The unchanged reference PDF has its own Zenodo license. Adapted code retains its Apache 2.0 notices. The repository has no project-wide license for its original materials. No new terms are assigned. Choose terms and review third-party obligations before a public release. |
 
-The existing repository inventories remain unchanged. They describe their respective checkpoints. [SHA256SUMS](SHA256SUMS) in this directory covers the added materials and uses paths relative to the repository root.
+The ZIP preserves the historical proof inventories. The current repository manifest reflects the new title and volume packaging. The files under `Source/`, `Reference/` and `audit/` match the earlier packet byte for byte. [SHA256SUMS](SHA256SUMS) in this directory covers the added materials and uses paths relative to the repository root.
 
 ## Rebuild the distribution locally
 
