@@ -1,0 +1,38 @@
+Expert packet verification, 13 December 2026
+Proof tree 0354011b89200cdd1c90bb1fe3227a9b18cd484b
+Audit supplement f77a80e7539b72e5f5222e774f5871e8af8cb44b
+
+Selected output from a clean project rebuild in an extracted source archive.
+The nine pinned dependencies used an existing cache. No compiled project modules were supplied.
+The source hashes and replay coverage were compared with the Phase II record.
+
+python3 -u scripts/verify.py --replay --jobs 2
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (18476 jobs).
+VOLUME AUDIT PASSED for 441 imported project declarations
+Comparator.lean passed
+THEOREM 2 DEPENDENCY CHECK PASSED for 270 project declarations
+AXIOM AUDIT PASSED for 1628 declarations in 113 modules
+DOUBLE-CAP DEPENDENCY CHECK PASSED for 1116 project declarations
+REPLAY PASSED for 112 mathematical modules
+
+python3 -u scripts/nanoda.py
+74e7faea42520da5eec78805b6a8a2c441317a79c4b696db191b0ab597197fc5  all.ndjson  (547755222 bytes)
+Checked 70657 declarations with no errors
+NANODA REPLAY PASSED for 16 named results and their dependencies
+
+python3 -u independent-audit/replay.py
+660797ec3742dc7843fc10269293ace19766382b0eb14f0186d5f50270d67540 IndependentSpec.lean
+'Audit.montinaRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.twoSetRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.rigidityRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.theorem2RawUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.theorem2RawAttain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.sharpPairRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AuditSpec
+Exporting 30 roots and their dependencies
+530304fa9c54dc7232f30d916ad4e4f2390caaec79acf1914d6cd0207935f85f audit.ndjson
+Checked 70788 declarations with no errors for the 30 roots and their dependencies.
+
+These are excerpts. The full recorded Phase II and audit logs are under Source/.
+This packaging check did not rerun the from-source Mathlib build or the full --fresh replay.
