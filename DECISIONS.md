@@ -42,3 +42,13 @@ For sharpness, a weighted quadratic inequality on a cap can be summed over the r
 ## Verification policy
 
 A proof of an implication may pass all axiom checks while its premises remain open. The status table separates these. The proof assistant checks implications as stated. The links between Lean specifications and the literature, and the list of remaining mathematical steps, are human review. No manuscript test output is a proof dependency.
+
+## Phase II
+
+### B1. Two independent draws at one center
+
+Write s = 1−|⟨x,y⟩|². The law ρⱼ on the sphere of complex dimension j+2 has CDF r^(j+1) on [0,1]. Integrating the excess from the moment argument gives the truncated first moment. Multiplication by (j+2)s/(j+1) changes ρⱼ to ρⱼ₊₁. The reciprocal is legitimate almost everywhere because ρⱼ gives zero mass to the origin. A normalized transverse draw has the smaller sphere law by an explicit block unitary and Haar averaging.
+
+The joint law requires two further arguments. First, symmetry of F turns its squared pairing into the pairing of two conditional means. Testing on indicators and applying Fubini identifies those means for actual L² equivalence classes. Second, simultaneous unitary invariance and the orbit classification by s identify the resulting pair law uniquely. The arbitrary normalization convention on a zero residual has null exceptional set.
+
+The cutoff at s = δ has row and column L¹ error bounded by ρⱼ([0,δ]) = δ^(j+1). The signed kernel estimate gives the same bound in operator norm. In dimension three this is δ. For context, the uncut squared kernel there has integral ∫₀¹ (2s)/(2s)² ds = ∞. That divergence computation is informal. The Lean proof uses the explicit norm limit and requires only L¹.

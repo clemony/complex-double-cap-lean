@@ -122,3 +122,12 @@ run_cmd do
       count := count + 1
   unless count > 0 do throwError "No project declarations found"
   logInfo m!"AXIOM AUDIT PASSED for {count} declarations in {modules} modules"
+
+#print axioms Xyeorexa.fiber_law
+#print axioms Xyeorexa.rho_density
+#print axioms Xyeorexa.funk_sq_pairing
+#print axioms Xyeorexa.twoStep_density
+#print axioms Xyeorexa.square_cutoff_error
+#print axioms Xyeorexa.square_compact
+#print axioms Xyeorexa.incidence_compact
+#print axioms Xyeorexa.axial_nonconstant

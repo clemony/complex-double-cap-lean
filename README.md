@@ -4,7 +4,7 @@ This project independently formalizes the geometric claims in Xyeoréxa, revisio
 
 | Question | Result in this checkpoint |
 |---|---|
-| Theorem 3, §05, p. 6 | **Open for d ≥ 3.** Proved for d = 2. Complementary cap examples, the correct incidence law, admissibility of projective deformations, stationarity and the moment bound are proved in general. [Three premises](PROOF_STATUS.md#three-remaining-premises) suffice for the remaining inequality and interior rigidity. |
+| Theorem 3, §05, p. 6 | **Open for d ≥ 3.** Proved for d = 2. Complementary cap examples, the correct incidence law, admissibility of projective deformations, stationarity and the moment bound are proved in general. [Two premises remain](PROOF_STATUS.md#premises-of-full_reduction) for the inequality and interior rigidity. |
 | [Montina, Conjecture 2 and (3), p. 2](https://arxiv.org/pdf/1110.5944v2#page=2) | The implication from Theorem 3 to the original sphere maximum is proved. The maximum is unconditionally proved in dimensions one and two. Attainment of the proposed value is proved in every dimension. |
 | Theorem 2, §§03–04, pp. 4–5 | **Proved for every d ≥ 2.** Both the fixed-mass bound and finite-subset endpoint include attainment. The critical open cap has zero common mass over the whole cap. The outer-measure estimates allow arbitrary sets. No open premise from Theorem 3 occurs in the proof. |
 
