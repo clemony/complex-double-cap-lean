@@ -1,0 +1,17 @@
+bfc6418312b47730265c98d30b8b70eed2df9f4041641ac59389c1d232d488e2  ../audit/README.md
+b9da1e0f39c0ab4dd3613f453c2b6e6522cf3a68c15ec8978f0d089bc8ba1e41  ../audit/Xyeorexa-audit.tex
+805e471e8dd278650b9cc51f400a47a4d454fc6a522db14b371711949bc0b00e  ../audit/comparison.json
+cf08422c42be49840e76e52aad81de84df8b92308a37604d944ac70572b9412d  ../audit/dependencies.pdf
+9f29820f50a627bb8ce789a4a03eb0275b9f629339cffeed5d725b64085a8882  ../audit/dependencies.py
+2309645f729d193f985a766366c08b5cea298e7b366c13252b2c13103d4e4e77  ../audit/independent.json
+c3997440d107fffd51178ac9963cd4683552f8092817f817abb1e453b15d1bbc  ../audit/independent_checks.py
+6e5ec48aee01b56d087eeda4fd94e9998b65c0223f3174f12e38248eeef6a19d  ../audit/provenance.json
+3cccc0929a9a74749576bfba19f532fe82cbab3f680ae369642dc36de3a09899  ../audit/replay.py
+19da5e5a894bdc1a9116d55bf72aa432e9721e11d50b8c9c950ae785b74b048c  ../audit/replay/algebra.json
+72455026ebd88b6c94c01af7a81609d6d730e69f6a70b03bccea1c19b2c4b1df  ../audit/replay/exact_decoder.json
+9c06d0e3b0600b8f0fa111a65cf9f244ec8f4957b421d0fa373e34c6a31755c9  ../audit/replay/extensions.json
+d58fc5648af52f50c94bc36459f7a2c0eb627f2ccebeb9ef44aceedbff3584ab  ../audit/replay/finite_game.json
+798e36e4c12cfb9531f4e25e28fb6cdac9e86f16e246c7020a416cd3f00ce469  ../audit/replay/matrix_check.json
+9a40e9ce8bbdb692075b6365fcf67ad0265375d252f75bd0867b9a7b0bb4699d  ../audit/replay/noncommuting.json
+f358a163a10dfb7a70eabe082db5534eea707c61b817d2ead6458b870e7aa8fb  ../audit/replay/results.json
+14f22e8a55897f13a5f45250f18e82d3fc4d9ed938feda2f3fde08b3a4bbd94f  ../audit/replay/symbolic.json

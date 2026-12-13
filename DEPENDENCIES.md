@@ -16,7 +16,7 @@ Statement + OtherStatements + Basic
    │         weak limits + positive supports ←───────────┘
    │             → closed downward mass region → maximizer given a violation
    │
-   ├─ Caps + Coordinates + CapLaw → Attainment → exact cap masses and sharp pairs
+   ├─ Caps + Coordinates + CapLaw → CapProbability → Attainment → sharp pairs
    │                                  ├─ lower bound in Montina
    │                                  └─ Gram + GramLaw → conditional pair representation
    │
@@ -68,7 +68,9 @@ The fixed-mass proof uses only the needed finite implication `m ≤ commonMass F
 
 The supplemental [ExactDual.lean](XyeorexaFormalization/ExactDual.lean) proves the dual maximum directly from the finite extension and a trace characterization of positive semidefiniteness. The separate theorem `critical_mass_zero` uses both sharp bounds and strict decrease of the radius. Neither result is a premise of `theorem2`.
 
-[Main.lean](Main.lean) traverses the types and values of project constants reachable from `Xyeorexa.theorem2`, following Lean's `ConstantInfo.getUsedConstantsAsSet`. It requires the declared theorem target, the functional extension, Hermitian representation and cap test to appear. It rejects occurrences of `TwoSet`, `Theorem3`, `Montina`, `Nonvanishing`, `SecondVariation`, `Stationarity`, `funk` or `Rigidity`. The verified traversal reached 270 project declarations. The external libraries predate these local definitions and cannot import them. This syntactic check supports the separation of the two proofs. It cannot rule out an equivalent restatement by meaning. The explicit mathematical construction and hypothesis review matter for that question.
+[Main.lean](Main.lean) traverses the types and values of project constants reachable from `Xyeorexa.theorem2`, following Lean's `ConstantInfo.getUsedConstantsAsSet`. It requires the declared theorem target, the functional extension, Hermitian representation and cap test to appear. It rejects occurrences of `TwoSet`, `Theorem3`, `Montina`, `Nonvanishing`, `SecondVariation`, `Stationarity`, `funk` or `Rigidity`. The Phase I traversal reached 270 project declarations. The external libraries predate these local definitions and cannot import them. This syntactic check supports the separation of the two proofs. It cannot rule out an equivalent restatement by meaning. The explicit mathematical construction and hypothesis review matter for that question.
+
+The `--volume` entry point discovers the import closure of [Volume.lean](Volume.lean) from the two specified build targets. It compares this against the modules actually loaded, checks all their axioms, hashes only the relevant sources, build metadata and verification script, and optionally replays precisely that closure. Shared descriptions of orthogonality and basic sphere lemmas occur among these imports. The later operator, optimizer, stationarity and reduction modules are absent. The status of Theorem 3 cannot change the proof in this checkpoint.
 
 ## Trust and verification
 

@@ -1,5 +1,5 @@
 import XyeorexaFormalization.Ellipsoid
-import XyeorexaFormalization.Attainment
+import XyeorexaFormalization.CapProbability
 import XyeorexaFormalization.CellScalar
 
 /-! From diagonal coordinate constraints to outer measure, including zero factors. -/

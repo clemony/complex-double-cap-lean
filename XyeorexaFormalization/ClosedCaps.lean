@@ -1,4 +1,4 @@
-import XyeorexaFormalization.Moment
+import XyeorexaFormalization.CapProbability
 
 noncomputable section
 open Set MeasureTheory

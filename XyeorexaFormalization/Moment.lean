@@ -1,4 +1,4 @@
-import XyeorexaFormalization.Caps
+import XyeorexaFormalization.CapProbability
 import XyeorexaFormalization.Curvature
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -12,9 +12,6 @@ noncomputable section
 open Set MeasureTheory Filter
 namespace Xyeorexa
 variable {n : ℕ}
-
-def CapDistribution (n : ℕ) : Prop :=
-  ∀ r ∈ Icc (0:ℝ) 1, (σ (n+2)).real (cap (n+1) r) = r^(n+1)
 
 def excess {d : ℕ} (z : UnitVec d) (r : ℝ) (x : UnitVec d) : ℝ :=
   max (overlap z x - (1-r)) 0

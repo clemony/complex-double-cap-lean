@@ -3,3 +3,4 @@ import XyeorexaFormalization.Bounds
 import XyeorexaFormalization.ExactDual
 import XyeorexaFormalization.Integrated
 import XyeorexaFormalization.Stationary
+import XyeorexaFormalization.VolumeSpec

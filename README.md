@@ -10,6 +10,16 @@ This project independently formalizes the geometric claims in Xyeoréxa, revisio
 
 Start with [PROOF_STATUS.md](PROOF_STATUS.md) for a result-by-result account, [STATEMENTS.md](STATEMENTS.md) for the quantifiers and measures, [DEPENDENCIES.md](DEPENDENCIES.md) for the proof graph and trust assumptions, [DECISIONS.md](DECISIONS.md) for proof choices and [ROADMAP.md](ROADMAP.md) for the research plan.
 
+## Review Theorem 2 alone
+
+The annotated local tag `phase-i-verified` retains the initial checkout and its logs. The tag `theorem2-standalone` isolates the geometric result. With the pinned dependencies available, run
+
+```sh
+python3 -u scripts/verify.py --volume --replay --jobs 2
+```
+
+The minimal Lean commands are `lake build XyeorexaFormalization.VolumeSpec XyeorexaFormalization.ExactDual` followed by `lake env lean Volume.lean`. [VolumeSpec](XyeorexaFormalization/VolumeSpec.lean) restates the score, extremal statements and witnesses from the manuscript. [Volume.lean](Volume.lean) checks definitional equality, the two sharpness conclusions and the imported axioms. Its transitive imports omit the optimizer, the variations and the incidence operator. The [standalone record](verification/volume.log) includes 441 declarations and separate replay of 30 modules. The [original audit manifest](verification/original-audit.sha256) describes the untouched sibling directory, outside this repository.
+
 ## Reproduce the checks
 
 Use a machine with Git, Python 3, elan, network access for the first dependency fetch, and space for the Lean and Mathlib caches. Run these commands from the directory containing `lakefile.toml`. The first Lean command can install the pinned toolchain via elan. The existing checkout here already has its cache.
@@ -34,12 +44,12 @@ lake env lean Main.lean
 
 [Comparator.lean](Comparator.lean) imports only the specification and prints the measures and propositions. [Main.lean](Main.lean) typechecks key results against those definitions, prints theorem types and axiom reports, walks local dependencies of Theorem 2, and scans declarations across the library. [scripts/verify.py](scripts/verify.py) additionally checks that every project module is included, verifies source hashes before and after the run and optionally invokes Lean's `leanchecker` in a separate process for each mathematical module. The library root contains imports only. Lake may recommend the newer module system for Mathlib imports. Those are build warnings.
 
-The [verification record](verification/verified.log) includes the commands' results, audit coverage, replay status and SHA-256 hashes. It records one run. Re-execution from source is the way to verify it independently. The account of the package-level checker failure and the limits of the replacement checks is in [DEPENDENCIES.md](DEPENDENCIES.md#trust-and-verification).
+The [Phase I verification record](verification/verified.log) includes the commands' results, audit coverage, replay status and SHA-256 hashes. It records one run. Re-execution from source is the way to verify it independently. The account of the package-level checker failure and the limits of the replacement checks is in [DEPENDENCIES.md](DEPENDENCIES.md#trust-and-verification).
 
 ## Reading the proofs
 
 * [Theorem2.lean](XyeorexaFormalization/Theorem2.lean) closes the geometric bound. Start with `Xyeorexa.theorem2 : Xyeorexa.Theorem2`. [ExactDual.lean](XyeorexaFormalization/ExactDual.lean) also proves the exact finite dual maximum and the zero-mass endpoint distinction.
-* [Stationary.lean](XyeorexaFormalization/Stationary.lean) closes the first-order condition and states `full_reduction` with its three premises. [Variation.lean](XyeorexaFormalization/Variation.lean) spells out the local hypotheses. [Attainment.lean](XyeorexaFormalization/Attainment.lean) includes the exact cap law and the sphere implication.
+* [Stationary.lean](XyeorexaFormalization/Stationary.lean) closes the first-order condition and states `full_reduction` with its three premises. [Variation.lean](XyeorexaFormalization/Variation.lean) spells out the local hypotheses. [CapProbability.lean](XyeorexaFormalization/CapProbability.lean) proves the exact cap law. [Attainment.lean](XyeorexaFormalization/Attainment.lean) derives sharp pairs and the sphere implication.
 * [Integrated.lean](XyeorexaFormalization/Integrated.lean) proves equation (1) for the stated gradient and Hessian integrals using a concrete weighted family. Identifying the second integral with the full second derivative remains open.
 
 Adaptations from the real-sphere formalization LeanShadow have [source hashes, licensing and change notes](third_party/LeanShadow/README.md). No manuscript verification programs or external theorem certificates are used by the proofs. The project addresses the stated geometry and its implication for Montina. It does not attempt a Lean verification of the later communication protocols.
