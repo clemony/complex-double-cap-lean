@@ -6,6 +6,9 @@ the repository. Astra 6.3 and specialist AI agents carried out the
 mathematical audit and Lean development. GPT-6.2 ChatGPT assisted with
 coordination and review design. Opus 5.5 performed a separate AI audit.
 These credits imply no human peer review or institutional endorsement.
+Caitlin authorizes public redistribution of the Opus 5.5 audit and its
+accompanying verification artifacts to the extent permitted by applicable
+rights. See LICENSING.md for this separate authorization.
 
 The development adapts material from LeanShadow by Allen Ibiapina,
 Carlos Gomes, Alan Pio, Samuel Belo and Ernandes Ferreira, revision

@@ -31,7 +31,22 @@ def sources():
     previous = proof.pop("verification/SHA256SUMS")
     if sorted(inventory(proof).splitlines()) != sorted(previous.splitlines()):
         raise ValueError("Pinned Phase II inventory mismatch")
-    proof["verification/SHA256SUMS"] = previous
+    # Keep the original inventory alongside the one used by the extracted tree.
+    flow = "XyeorexaFormalization/HermitianFlow.lean"
+    annotated = (ROOT / flow).read_bytes()
+    new = sha256(annotated).hexdigest()
+    if (new != "3bc924e55b9ef849b25ee30d8213f3bd308391fed5bb75470c8f85362a977760"
+            or annotated.split(b"\n", 3)[-1] != proof[flow]):
+        raise ValueError("Expected only the verified three-line LeanShadow notice")
+    old = sha256(proof[flow]).hexdigest()
+    proof[flow] = annotated
+    current = previous.replace(f"{old}  {flow}".encode(), f"{new}  {flow}".encode())
+    if sorted(current.splitlines()) != sorted(inventory(proof).splitlines()):
+        raise ValueError("Annotated proof inventory mismatch")
+    proof["verification/SHA256SUMS"] = current
+    proof["verification/phase-ii-original.sha256"] = previous
+    replay = "verification/attribution-replay.txt"
+    proof[replay] = (ROOT / replay).read_bytes()
     extra = snapshot(AUDIT, "independent-audit", "verification/opus-replay.log")
     if set(proof) & set(extra):
         raise ValueError("Supplement would change a proof file")
@@ -87,7 +102,8 @@ if __name__ == "__main__":
                 # Move links from the repository review/ directory to the ZIP root.
                 # Licensing files sit beside the review notes, outside the pinned tree.
                 for item in ("LICENSE", "LICENSING.md", "NOTICE", fonts):
-                    body = body.replace(f"](../{item})".encode(), f"]({item})".encode())
+                    for sep in (")", "#"):
+                        body = body.replace(f"](../{item}{sep}".encode(), f"]({item}{sep}".encode())
                 body = body.replace(b"](../", b"](Source/")
             data[name] = body
         if not args.manuscript:

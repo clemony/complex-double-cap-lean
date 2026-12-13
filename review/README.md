@@ -6,14 +6,14 @@ The [three-page brief](complex-double-cap-lean-review.pdf) combines the [technic
 
 The packet is a separate distribution for invited criticism. Its extra contents have distinct licensing considerations. [Release notes](../RELEASE.md) distinguish the package revisions. The repository itself includes neither the source manuscript nor the original informal report.
 
-| Check | Result for the licensing revision of the packet |
+| Check | Attribution revision |
 |---|---|
-| Identity | `complex-double-cap-lean-review.zip`, SHA-256 `142d4f4dd45f5c4dd4922ad9687b230c1a4dbf10f4c453f203dc9466b7d9dc6d`. Two builds matched on the preparation host. |
-| Proof tree | All 145 files at `0354011b89200cdd1c90bb1fe3227a9b18cd484b` match their extracted counterparts. The 21 supplemental files come from `f77a80e7539b72e5f5222e774f5871e8af8cb44b`. Two copies of the Opus reports omit a private URL. No supplemental files enter the library. |
-| Inventories | The outer manifest covers 195 other files. Inner inventories cover 144 original project files and 17 historical audit inputs. The packager separately verifies the 16-page report and the unmodified reference PDF. |
-| Navigation | All 349 relative Markdown links in the extracted packet resolve, including 181 line anchors and nine headings. The earlier informal README mentions an old output path in prose. Use `audit/pdf/Xyeorexa-audit.pdf` inside the packet. |
-| Evidence | [Selected output](REPLAY.txt) records the clean project rebuild with cached dependencies. The 166 files under `Source/` have the same bytes as that packet. The [release record](../RELEASE.md) describes the additional checks. |
-| Scope | The archive omits Git history, working directories, dependency caches, compiled products and private correspondence. The steward’s first name, AI credits, public source attributions, reference PDF metadata and verification platforms remain. Consult the [license boundaries](../LICENSING.md) before any redistribution. |
+| Identity | `complex-double-cap-lean-review.zip`, SHA-256 `9ca1c95fc2f9197b3462e27a230d8eff7109ebac0765150854bee72da173c8cd`. Two builds matched on the preparation host. |
+| Proof tree | The packager verifies the original 145 files of `0354011b89200cdd1c90bb1fe3227a9b18cd484b`. It adds the [LeanShadow credit](../XyeorexaFormalization/HermitianFlow.lean#L1) and updates the corresponding line in the proof inventory. The 21 supplemental files come from `f77a80e7539b72e5f5222e774f5871e8af8cb44b`. The two report copies withhold the original URL. |
+| Inventories | The outer manifest covers 197 other files. Inner inventories cover 144 annotated project files and 17 historical audit inputs. The original Phase II inventory and the new replay record are included separately. The packager verifies the 16-page report and the unmodified reference PDF. |
+| Navigation | All 354 relative Markdown links in the extracted packet resolve, including 182 line anchors and 12 headings. The earlier informal README mentions an old output path in prose. Use `audit/pdf/Xyeorexa-audit.pdf` inside the packet. |
+| Evidence | Compare the [earlier excerpts](REPLAY.txt) with the [annotated replay](../verification/attribution-replay.txt). All 120 proof inputs in the new packet match the new run. See the [release record](../RELEASE.md). |
+| Scope | The archive omits Git history, working directories, dependency caches, compiled products and private correspondence. It retains the steward’s first name, AI credits, public source attributions, reference PDF metadata and verification platforms. The [Opus authorization](../LICENSING.md#opus-55-redistribution) covers the specified audit. The informal audit and manuscript have separate rights considerations. |
 
 ## Rebuild locally
 

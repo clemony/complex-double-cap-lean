@@ -1,0 +1,53 @@
+Attribution replay, 13 December 2026
+
+Base proof tree 0354011b89200cdd1c90bb1fe3227a9b18cd484b
+Audit integration f77a80e7539b72e5f5222e774f5871e8af8cb44b
+Only the first three lines of XyeorexaFormalization/HermitianFlow.lean were added.
+The body after those lines and the other 119 Phase II inputs matched the historical digests.
+Original SHA-256   f0c8e71800bc8ecf795d9ead509e2d66d3c5212193310851384e30ff9a61db50
+Annotated SHA-256  3bc924e55b9ef849b25ee30d8213f3bd308391fed5bb75470c8f85362a977760
+Sorted 120 input rows, UTF-8, two spaces after each hash, LF after each path
+SHA-256            2556a7804715e58c8f33447b5f8e97d3e46e0492085156f54a758ccc4c480821
+
+Selected output from fresh project builds with nine pinned dependencies and the installed
+Lean toolchain. The three Rust export digests matched the archived records. The six audit
+comparisons use the project proofs. The numerical checks reproduced their recorded output.
+These checks did not rebuild Mathlib from source or replay every imported module in Lean.
+
+python3 -u scripts/verify.py --replay --jobs 2
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (18476 jobs).
+VOLUME AUDIT PASSED for 441 imported project declarations
+Comparator.lean passed
+THEOREM 2 DEPENDENCY CHECK PASSED for 270 project declarations
+AXIOM AUDIT PASSED for 1628 declarations in 113 modules
+DOUBLE-CAP DEPENDENCY CHECK PASSED for 1116 project declarations
+REPLAY PASSED for 112 mathematical modules
+
+python3 -u scripts/nanoda.py
+74e7faea42520da5eec78805b6a8a2c441317a79c4b696db191b0ab597197fc5  all.ndjson  (547755222 bytes)
+Checked 70657 declarations with no errors
+NANODA REPLAY PASSED for 16 named results and their dependencies
+
+python3 -u independent-audit/replay.py
+660797ec3742dc7843fc10269293ace19766382b0eb14f0186d5f50270d67540 IndependentSpec.lean
+'Audit.montinaRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.twoSetRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.rigidityRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.theorem2RawUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.theorem2RawAttain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.sharpPairRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AuditSpec
+Exporting 30 roots and their dependencies
+530304fa9c54dc7232f30d916ad4e4f2390caaec79acf1914d6cd0207935f85f audit.ndjson
+Checked 70788 declarations with no errors for the 30 roots and their dependencies.
+
+In the extracted standalone volume archive
+python3 -u scripts/verify.py --volume --replay --jobs 2
+VOLUME AUDIT PASSED for 441 imported project declarations
+REPLAY PASSED for 30 mathematical modules
+
+python3 -u scripts/nanoda.py --volume
+f9ea66282e2540b3415955878c48f9622b28e718be0015eaff9e0bd3b724ac71  volume.ndjson  (468844107 bytes)
+Checked 64171 declarations with no errors
+NANODA REPLAY PASSED for 5 named results and their dependencies

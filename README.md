@@ -19,7 +19,7 @@ Start with the [three-page brief](review/complex-double-cap-lean-review.pdf) or 
 
 ## What the checks establish
 
-The verified proof checkpoint is **`0354011b89200cdd1c90bb1fe3227a9b18cd484b`**. [DoubleCap.lean](XyeorexaFormalization/DoubleCap.lean#L8) supplies compactness, nonvanishing and the full second variation to [`full_reduction`](XyeorexaFormalization/Stationary.lean). [Proof choices](DECISIONS.md) explains the alternative analytic argument. No uniqueness of sphere maximizers, communication protocol, computational certificate from the manuscript or priority claim is certified here.
+The verified proof checkpoint is **`0354011b89200cdd1c90bb1fe3227a9b18cd484b`**. The only difference in the 120 proof inputs here is a [three-line LeanShadow credit](XyeorexaFormalization/HermitianFlow.lean#L1). The [release checks](RELEASE.md#reproduction-and-evidence) cover the annotated version. [DoubleCap.lean](XyeorexaFormalization/DoubleCap.lean#L8) supplies compactness, nonvanishing and the full second variation to [`full_reduction`](XyeorexaFormalization/Stationary.lean). [Proof choices](DECISIONS.md) explains the alternative analytic argument. No uniqueness of sphere maximizers, communication protocol, computational certificate from the manuscript or priority claim is certified here.
 
 * **Lean** audited 1,628 project declarations in 113 modules and replayed all 112 mathematical modules. The remaining module contains imports only. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * **Nanoda**, a separate Rust kernel, checked the exported dependencies of 16 named results, 70,657 declarations in all. [Verification records](verification/README.md) and the [trust assumptions](DEPENDENCIES.md#trust-and-verification) distinguish project replay, imported dependencies and export fidelity.
@@ -61,4 +61,4 @@ To build that source subset, use `python3 scripts/package_volume.py complex-doub
 
 Use [CITATION.cff](CITATION.cff) and identify the Git revision inspected. Cite the manuscript and [LeanShadow](third_party/LeanShadow/README.md) separately. See the [release record](RELEASE.md) for checkpoint IDs, inventory boundaries and archive differences. The historical library `XyeorexaFormalization` and namespace `Xyeorexa` retain their names.
 
-[Apache 2.0](LICENSE) applies to the project's original contributions where rights permit. Read the [scope and exclusions](LICENSING.md) and [NOTICE](NOTICE) for third-party software, fonts, the separately supplied audit and source materials.
+[Apache 2.0](LICENSE) applies to the project's original contributions where rights permit. The [Opus 5.5 audit authorization](LICENSING.md#opus-55-redistribution) permits public redistribution within applicable rights. See [LICENSING.md](LICENSING.md) and [NOTICE](NOTICE) for the scope, credits and other materials.

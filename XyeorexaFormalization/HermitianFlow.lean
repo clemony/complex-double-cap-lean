@@ -1,3 +1,6 @@
+/- The determinant argument adapts LeanShadow/ExponentialDeterminant.lean by
+   Ibiapina, Gomes, Pio, Belo and Ferreira (Apache-2.0). We use a complex
+   Hermitian eigenbasis and a real flow. See third_party/LeanShadow/README.md. -/
 import XyeorexaFormalization.Projective
 import XyeorexaFormalization.Integrated
 import XyeorexaFormalization.Upstream.ProjectiveJacobian

@@ -8,15 +8,24 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MAIN, REVIEW = "verification/SHA256SUMS", "review/SHA256SUMS"
 ROW = re.compile(r"([0-9a-f]{64})  (.+)")
+FLOW = "XyeorexaFormalization/HermitianFlow.lean"
+ORIGINAL = "f0c8e71800bc8ecf795d9ead509e2d66d3c5212193310851384e30ff9a61db50"
+ANNOTATED = "3bc924e55b9ef849b25ee30d8213f3bd308391fed5bb75470c8f85362a977760"
 
 
-def check(name, digest):
+def check(name, digest, *, phase_ii=False):
     path = ROOT / name
     if Path(name).is_absolute() or ".." in Path(name).parts:
         sys.exit(f"Invalid inventory path: {name}")
     if not path.is_file() or path.resolve() != path:
         sys.exit(f"Missing or indirect inventory path: {name}")
-    if sha256(path.read_bytes()).hexdigest() != digest:
+    data = path.read_bytes()
+    if phase_ii and name == FLOW:
+        # Pin the complete annotated file before comparing its body to the archived input.
+        if digest != ORIGINAL or sha256(data).hexdigest() != ANNOTATED:
+            sys.exit(f"Unexpected attribution revision: {name}")
+        data = data.split(b"\n", 3)[-1]
+    if sha256(data).hexdigest() != digest:
         sys.exit(f"Digest mismatch: {name}")
 
 
@@ -31,7 +40,7 @@ def records(filename, log=False):
         digest, name = row.groups()
         if name in result or Path(name).as_posix() != name:
             sys.exit(f"Repeated or noncanonical path in {filename}: {name}")
-        check(name, digest)
+        check(name, digest, phase_ii=filename == "verification/phase-ii.log")
         result[name] = digest
     return result
 
@@ -55,13 +64,18 @@ def main():
     phase = records("verification/phase-ii.log", log=True)
     volume = records("verification/volume.log", log=True)
     if (len(phase) != 120 or len(volume) != 35 or not volume.items() <= phase.items()
-            or not set(phase) <= files):
+            or not set(phase) <= files or phase.get(FLOW) != ORIGINAL or FLOW in volume):
         sys.exit("Unexpected Phase II or standalone input coverage.")
+    rows = "".join(f"{primary[n]}  {n}\n" for n in sorted(phase))
+    replay = (ROOT / "verification/attribution-replay.txt").read_text(encoding="utf-8")
+    if sha256(rows.encode("utf-8")).hexdigest() not in replay.split():
+        sys.exit("The 120 current input hashes differ from the annotated replay record.")
     spec = "independent-audit/independent-lean/IndependentSpec.lean"
     audit = (ROOT / "verification/opus-replay.log").read_text(encoding="utf-8")
     if f"{primary[spec]} IndependentSpec.lean" not in audit.splitlines():
         sys.exit("Audit statement source differs from the recorded replay.")
-    print("Matched 120 Phase II inputs, the 35-input volume subset and the audit specification.")
+    print("Matched 119 unchanged Phase II inputs and the exact annotated HermitianFlow file.")
+    print("The body after its three-line notice, all 35 volume inputs and the audit specification match.")
     print("This checks file integrity. Run the proof replay separately.")
 
 

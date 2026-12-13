@@ -15,6 +15,10 @@ The reports in this directory concern the source files in the parent directory. 
 
 The tags are local. [Full commit IDs and archive boundaries](../RELEASE.md) allow historical checkout when the objects are available. The current repository has two inventories, both relative to its root. Check both with `python3 scripts/check_release.py` or use `shasum -a 256 -c verification/SHA256SUMS` followed by `shasum -a 256 -c review/SHA256SUMS`. The standalone and private archives have their own instructions. A checksum detects changes relative to an inventory and does not establish authorship.
 
+## Replay after attribution
+
+[The new replay record](attribution-replay.txt) identifies the inputs after adding the three-line [LeanShadow credit](../XyeorexaFormalization/HermitianFlow.lean#L1). Of the 120 inputs in [phase-ii.log](phase-ii.log), 119 remain byte-identical. The [release checker](../scripts/check_release.py) pins the complete annotated file and compares the body after the three lines with the earlier digest. The 35 standalone inputs remain identical. The earlier logs refer to their original trees.
+
 ## Independent audit of Phase II
 
 The [Opus 5.5 report](../independent-audit/AUDIT_REPORT.md) refers to `0354011`. The [integration replay](opus-replay.log) records a separate local run of `python3 -u independent-audit/replay.py` against that proof tree. It includes the Lean warnings and axiom reports. The comparison export matched the auditor’s file byte for byte. The [guide](../independent-audit/README.md) documents the additional results, their scope and the archived files. This revision’s inventory includes these additions. The original inventory remains at `phase-ii-verified:verification/SHA256SUMS`.
