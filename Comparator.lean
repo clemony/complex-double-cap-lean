@@ -1,0 +1,25 @@
+import XyeorexaFormalization.Basic
+/-! Specification only. This file does not import solution modules. -/
+open Xyeorexa
+#print Xyeorexa.σ
+#print Xyeorexa.projector
+#print Xyeorexa.μ
+#print Xyeorexa.pair
+#print Xyeorexa.ν
+#print Xyeorexa.TwoSet
+#print Xyeorexa.SharpPair
+#print Xyeorexa.Rigidity
+#print Xyeorexa.FullProjectiveClaim
+#print Xyeorexa.Avoids
+#print Xyeorexa.Montina
+#print Xyeorexa.MontinaConjecture
+#print Xyeorexa.SphereComparison
+#print Xyeorexa.isPOVM
+#print Xyeorexa.born
+#print Xyeorexa.massValues
+#print Xyeorexa.commonMass
+#print Xyeorexa.finitePositive
+#print Xyeorexa.radiusSq
+#print Xyeorexa.FixedMass
+#print Xyeorexa.FiniteEndpoint
+#print Xyeorexa.Theorem2
